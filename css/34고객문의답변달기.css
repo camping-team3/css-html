@@ -1,0 +1,31 @@
+/* 34고객문의답변달기.css - Admin Q&A Answer */
+
+.question-content-box {
+    background-color: var(--fh-bg-light);
+    border-radius: var(--fh-radius);
+    padding: 2rem;
+    position: relative;
+}
+
+.question-content-box::before {
+    content: 'Q';
+    position: absolute;
+    top: -1rem;
+    left: 2rem;
+    background: var(--fh-primary);
+    color: white;
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 900;
+    box-shadow: var(--fh-shadow);
+}
+
+.answer-form-box {
+    border: 2px solid var(--fh-primary-light);
+    border-radius: var(--fh-radius);
+    overflow: hidden;
+}

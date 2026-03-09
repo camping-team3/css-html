@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="utf-8"/>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+    <title>내가 적은 리뷰 - Forest Haven</title>
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Google Fonts & Icons -->
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet"/>
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+    <!-- Common CSS -->
+    <link href="css/common.css" rel="stylesheet"/>
+    <!-- Page Specific CSS -->
+    <link href="css/28내가적은리뷰.css" rel="stylesheet"/>
+    <style>
+        .fw-black { font-weight: 900; }
+        .line-clamp-2 {
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+        .btn-delete-custom {
+            background-color: #fef2f2 !important;
+            color: #dc2626 !important;
+            border: 1px solid #fee2e2 !important;
+            transition: all 0.2s;
+        }
+        .btn-delete-custom:hover {
+            background-color: #fee2e2 !important;
+            color: #b91c1c !important;
+        }
+        .btn-edit-custom {
+            background-color: rgba(44, 89, 38, 0.05) !important;
+            color: var(--fh-primary) !important;
+            border: 1px solid rgba(44, 89, 38, 0.1) !important;
+            transition: all 0.2s;
+        }
+        .btn-edit-custom:hover {
+            background-color: rgba(44, 89, 38, 0.1) !important;
+        }
+        .my-review-card {
+            border: 1px solid var(--fh-border) !important;
+            transition: all 0.3s ease !important;
+        }
+        .my-review-card:hover {
+            border-color: var(--fh-primary) !important;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.05) !important;
+            transform: translateY(-2px);
+        }
+    </style>
+</head>
+<body class="bg-light">
+    <div class="fh-wrapper">
+        <!-- Header -->
+        <header class="fh-navbar bg-white bg-opacity-80 backdrop-blur-md sticky-top">
+            <div class="navbar-brand">
+                <div class="brand-icon shadow-sm" style="background: var(--fh-primary); width: 40px; height: 40px; border-radius: 12px; display: flex; align-items: center; justify-content: center; color: white;">
+                    <span class="material-symbols-outlined fs-4">eco</span>
+                </div>
+                <h2 class="brand-name h5 fw-black m-0 ms-2" style="letter-spacing: -0.02em;">내 활동</h2>
+            </div>
+            <div class="navbar-actions d-flex align-items-center gap-3">
+                <button class="btn-icon bg-light rounded-circle border" style="width: 40px; height: 40px;"><span class="material-symbols-outlined fs-5 text-dark">notifications</span></button>
+                <button class="btn-icon bg-light rounded-circle border" style="width: 40px; height: 40px;"><span class="material-symbols-outlined fs-5 text-dark">settings</span></button>
+                <div class="user-avatar ms-2 shadow-sm border-2 border-primary border-opacity-10" style="width: 40px; height: 40px;">
+                    <img src="https://lh3.googleusercontent.com/aida-public/AB6AXuBfsl8Zts_40Rxoa9iOrPGQWG7E-bSFs8j8f9EosqtbsRFyNx74Ru-pqUG2PH5orlDgtzbqTF5ij7ZUfqMJXFXYYJeS0MNmFs7C_0ela0rG0wPKHWXMutKvKeR7NhTz20BnkuigvUSaRVKqm5A5ABZy7itHmrr8yp6VG32PX0FhfhJJemCO6JiDsW9RK_B1njesx2C4M6iVhVYsids3_OkFjkcsrmsw3GbcupxY3kDDxcNLHmE-tn7IlebK3hRB4tqRkRTg9OZlXZb6" alt="Profile">
+                </div>
+            </div>
+        </header>
+
+        <main class="container py-5" style="max-width: 1200px;">
+            <div class="row g-5">
+                <!-- Sidebar -->
+                <aside class="col-lg-3">
+                    <div class="sticky-top" style="top: 100px;">
+                        <div class="fh-card p-4 shadow-sm border-0 mb-4 text-center bg-white rounded-4">
+                            <div class="position-relative d-inline-block mb-3">
+                                <div class="user-avatar shadow-sm border-4 border-primary border-opacity-5" style="width: 80px; height: 80px;">
+                                    <img src="https://lh3.googleusercontent.com/aida-public/AB6AXuD-8SjLr_TceFQBu-_rwYPbUL52etA-_UsL9Gg8hoGe_GmQtwNwoPpCIqx6YhCr4S43ozkSCslrnr09vT6dqqcvG2aCFXJCny4VN5DbbZ_8iRndHdrvtLY4klxxBvvm9dTwaeut4yVrLoFBgNFl9zGM0r6IDiA7CDrNe1D1-q2vYWtbjFWbe2WAcM6KZs06ay93sNsp7PD8cRTY9PIsMbpYHc2Hmd2GCEp9h1xAiBfOX8Azhv33sOiTtHc3iAxBO15VDCV1v5NabuFh" alt="Profile">
+                                </div>
+                                <button class="btn btn-primary btn-sm rounded-circle position-absolute bottom-0 end-0 p-1 shadow-md border-2 border-white" style="width: 28px; height: 28px;"><span class="material-symbols-outlined fs-6" style="font-size: 14px;">edit</span></button>
+                            </div>
+                            <h3 class="h5 fw-bold text-dark m-0">김철수</h3>
+                            <p class="text-primary small fw-bold mt-1 opacity-75">일반 회원</p>
+                        </div>
+                        <nav class="fh-sidebar-nav p-2 bg-white rounded-4 shadow-sm border-0 d-flex flex-column gap-1">
+                            <a href="#" class="nav-item rounded-3">
+                                <span class="material-symbols-outlined">person</span>
+                                <span class="fw-bold small">회원 정보</span>
+                            </a>
+                            <a href="04마이페이지_예약내역.html" class="nav-item rounded-3">
+                                <span class="material-symbols-outlined">calendar_today</span>
+                                <span class="fw-bold small">예약 내역</span>
+                            </a>
+                            <a href="#" class="nav-item rounded-3">
+                                <span class="material-symbols-outlined">forum</span>
+                                <span class="fw-bold small">내가 적은 Q&A</span>
+                            </a>
+                            <a href="28내가적은리뷰.html" class="nav-item active rounded-3 shadow-sm">
+                                <span class="material-symbols-outlined">rate_review</span>
+                                <span class="fw-bold small">내가 적은 리뷰</span>
+                            </a>
+                        </nav>
+                    </div>
+                </aside>
+
+                <!-- Main Content -->
+                <section class="col-lg-9">
+                    <div class="d-flex justify-content-between align-items-end mb-5 border-bottom pb-4">
+                        <div>
+                            <h1 class="display-5 fw-black text-dark mb-1">내가 적은 리뷰</h1>
+                            <p class="text-secondary fw-medium m-0 small">작성하신 소중한 리뷰들을 모아볼 수 있습니다.</p>
+                        </div>
+                        <div class="d-flex gap-4 small fw-bold">
+                            <button class="btn btn-link text-primary p-0 text-decoration-none border-bottom border-primary border-3 rounded-0 pb-2">리뷰 (12)</button>
+                            <button class="btn btn-link text-secondary p-0 text-decoration-none pb-2 opacity-50">Q&A (5)</button>
+                        </div>
+                    </div>
+
+                    <div class="d-flex flex-column gap-4">
+                        <!-- Review 1 -->
+                        <div class="fh-card my-review-card shadow-sm border-0 p-4 bg-white rounded-4 transition-all hover-shadow">
+                            <div class="row g-4">
+                                <div class="col-auto">
+                                    <div class="rounded-4 overflow-hidden shadow-sm" style="width: 100px; height: 100px;">
+                                        <img src="https://placeholder.pics/svg/300" class="w-100 h-100 object-fit-cover" alt="Product">
+                                    </div>
+                                </div>
+                                <div class="col">
+                                    <div class="d-flex justify-content-between align-items-start mb-2">
+                                        <div>
+                                            <span class="text-primary text-uppercase fw-bold" style="font-size: 0.65rem; letter-spacing: 0.05em;">4인용 프리미엄 블랙 텐트</span>
+                                            <h4 class="h6 fw-bold text-dark mt-1 mb-0">배송도 빠르고 상품이 아주 마음에 듭니다!</h4>
+                                        </div>
+                                        <div class="text-warning d-flex gap-0.5">
+                                            <span class="material-symbols-outlined fs-6" style="font-variation-settings: 'FILL' 1;">star</span>
+                                            <span class="material-symbols-outlined fs-6" style="font-variation-settings: 'FILL' 1;">star</span>
+                                            <span class="material-symbols-outlined fs-6" style="font-variation-settings: 'FILL' 1;">star</span>
+                                            <span class="material-symbols-outlined fs-6" style="font-variation-settings: 'FILL' 1;">star</span>
+                                            <span class="material-symbols-outlined fs-6" style="font-variation-settings: 'FILL' 1;">star</span>
+                                        </div>
+                                    </div>
+                                    <p class="text-secondary small leading-relaxed line-clamp-2 mb-4">
+                                        디자인이 사진보다 실물이 훨씬 예뻐요. 착용감도 너무 푹신하고 좋습니다. 런닝할 때 발목을 잘 잡아주는 느낌이라 아주 만족합니다. 친구들에게도 추천했어요!
+                                    </p>
+                                    <div class="d-flex justify-content-between align-items-center pt-3 border-top">
+                                        <span class="text-secondary opacity-50 fw-bold" style="font-size: 0.65rem;">2023.11.15 작성됨</span>
+                                        <div class="d-flex gap-2">
+                                            <button class="btn btn-edit-custom px-3 py-1.5 fw-bold small border-0 d-flex align-items-center gap-1 rounded-3">
+                                                <span class="material-symbols-outlined fs-6">edit_note</span> 수정
+                                            </button>
+                                            <button class="btn btn-delete-custom px-3 py-1.5 fw-bold small border-0 d-flex align-items-center gap-1 rounded-3">
+                                                <span class="material-symbols-outlined fs-6">delete</span> 삭제
+                                            </button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- Review 2 -->
+                        <div class="fh-card my-review-card shadow-sm border-0 p-4 bg-white rounded-4 transition-all hover-shadow">
+                            <div class="row g-4">
+                                <div class="col-auto">
+                                    <div class="rounded-4 overflow-hidden shadow-sm" style="width: 100px; height: 100px;">
+                                        <img src="https://placeholder.pics/svg/300" class="w-100 h-100 object-fit-cover" alt="Product">
+                                    </div>
+                                </div>
+                                <div class="col">
+                                    <div class="d-flex justify-content-between align-items-start mb-2">
+                                        <div>
+                                            <span class="text-primary text-uppercase fw-bold" style="font-size: 0.65rem; letter-spacing: 0.05em;">4인용 프리미엄 블랙 텐트</span>
+                                            <h4 class="h6 fw-bold text-dark mt-1 mb-0">가죽 질감이 부드럽고 수납공간이 넉넉해요</h4>
+                                        </div>
+                                        <div class="text-warning d-flex gap-0.5">
+                                            <span class="material-symbols-outlined fs-6" style="font-variation-settings: 'FILL' 1;">star</span>
+                                            <span class="material-symbols-outlined fs-6" style="font-variation-settings: 'FILL' 1;">star</span>
+                                            <span class="material-symbols-outlined fs-6" style="font-variation-settings: 'FILL' 1;">star</span>
+                                            <span class="material-symbols-outlined fs-6" style="font-variation-settings: 'FILL' 1;">star</span>
+                                            <span class="material-symbols-outlined fs-6 opacity-25">star</span>
+                                        </div>
+                                    </div>
+                                    <p class="text-secondary small leading-relaxed line-clamp-2 mb-4">
+                                        데일리로 들기 너무 좋습니다. 가방이 생각보다 가벼워서 어깨에 무리가 덜 가네요. 다만 색상이 화면보다는 약간 어두운 베이지 느낌입니다.
+                                    </p>
+                                    <div class="d-flex justify-content-between align-items-center pt-3 border-top">
+                                        <span class="text-secondary opacity-50 fw-bold" style="font-size: 0.65rem;">2023.10.28 작성됨</span>
+                                        <div class="d-flex gap-2">
+                                            <button class="btn btn-edit-custom px-3 py-1.5 fw-bold small border-0 d-flex align-items-center gap-1 rounded-3">
+                                                <span class="material-symbols-outlined fs-6">edit_note</span> 수정
+                                            </button>
+                                            <button class="btn btn-delete-custom px-3 py-1.5 fw-bold small border-0 d-flex align-items-center gap-1 rounded-3">
+                                                <span class="material-symbols-outlined fs-6">delete</span> 삭제
+                                            </button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Pagination -->
+                    <nav class="d-flex justify-content-center mt-5">
+                        <ul class="pagination gap-2 border-0">
+                            <li class="page-item"><a class="page-link rounded-circle border-0 text-secondary bg-white shadow-sm p-2 d-flex align-items-center justify-content-center" style="width: 40px; height: 40px;" href="#"><span class="material-symbols-outlined fs-6">chevron_left</span></a></li>
+                            <li class="page-item active"><a class="page-link rounded-circle bg-primary border-0 fw-bold shadow-md d-flex align-items-center justify-content-center" style="width: 40px; height: 40px;" href="#">1</a></li>
+                            <li class="page-item"><a class="page-link rounded-circle border-0 text-dark fw-bold bg-white shadow-sm d-flex align-items-center justify-content-center" style="width: 40px; height: 40px;" href="#">2</a></li>
+                            <li class="page-item"><a class="page-link rounded-circle border-0 text-dark fw-bold bg-white shadow-sm d-flex align-items-center justify-content-center" style="width: 40px; height: 40px;" href="#">3</a></li>
+                            <li class="page-item"><a class="page-link rounded-circle border-0 text-secondary bg-white shadow-sm p-2 d-flex align-items-center justify-content-center" style="width: 40px; height: 40px;" href="#"><span class="material-symbols-outlined fs-6">chevron_right</span></a></li>
+                        </ul>
+                    </nav>
+                </section>
+            </div>
+        </main>
+
+        <!-- Floating Chatbot -->
+        <div class="position-fixed bottom-0 end-0 p-4" style="z-index: 1050;">
+            <button class="btn btn-primary rounded-circle shadow-lg d-flex align-items-center justify-content-center" style="width: 56px; height: 56px;">
+                <span class="material-symbols-outlined fs-2">smart_toy</span>
+            </button>
+        </div>
+    </div>
+</body>
+</html>

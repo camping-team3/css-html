@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+
+<html lang="ko"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#2c5926",
+                        "background-light": "#f6f7f6",
+                        "background-dark": "#161d15",
+                    },
+                    fontFamily: {
+                        "display": ["Plus Jakarta Sans", "Noto Sans KR", "sans-serif"]
+                    },
+                    borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+                },
+            },
+        }
+    </script>
+<title text="Forest Haven - Reservation Complete">예약 완료</title>
+</head>
+<body class="bg-background-light dark:bg-background-dark font-display text-slate-900 dark:text-slate-100 min-h-screen">
+<div class="relative flex h-auto min-h-screen w-full flex-col overflow-x-hidden">
+<div class="layout-container flex h-full grow flex-col">
+<!-- Navigation Bar -->
+<header class="flex items-center justify-between whitespace-nowrap border-b border-solid border-primary/10 px-6 md:px-10 py-4 bg-background-light dark:bg-background-dark">
+<div class="flex items-center gap-4 text-primary">
+<div class="size-8 flex items-center justify-center bg-primary text-white rounded-lg">
+<span class="material-symbols-outlined text-2xl">forest</span>
+</div>
+<h2 class="text-slate-900 dark:text-slate-100 text-xl font-bold leading-tight tracking-[-0.015em]">Forest Haven</h2>
+</div>
+<button class="flex size-10 cursor-pointer items-center justify-center overflow-hidden rounded-full bg-primary/10 text-primary hover:bg-primary/20 transition-colors">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+</header>
+<main class="flex-1 flex flex-col items-center px-4 py-10 md:py-16">
+<div class="w-full max-w-[600px] flex flex-col gap-8"><!-- Hero Section with Background -->
+<div class="relative w-full h-48 md:h-64 rounded-xl overflow-hidden mb-8">
+<div class="absolute inset-0 bg-cover bg-center" data-alt="Lush green forest camping site with tents" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuBzEEbMcN2N-IdgZaRNSkpy4MFHJLJ6nHHbVeLUQ63-DIUH-dFQFtV5zJvKfdcUt3Thid4JtNdYUCIZW1ruyBsaBS-WBWNHh2PsCaxfLa9ydFeLsWmlH7BT82hr2SRmK6CDIIzsr1UjsjYw1AJdyeOOSZDo-RNHN-ZU17CxkCuMwktoAGlXJWo_lJ7QtIkrp_ZmOoK1-VgXoHwzNtsNA0PlA_j89y2FeurR0_bijFfQhX-zHqBfFiXzaWjUcbNS8CT0MELdzRYmvmt7");'></div>
+<div class="absolute inset-0 bg-gradient-to-t from-primary/60 to-transparent"></div>
+<div class="absolute inset-0 flex items-center justify-center">
+<div class="bg-white dark:bg-background-dark p-4 rounded-full shadow-xl">
+<span class="material-symbols-outlined text-primary text-6xl block" style="font-variation-settings: 'FILL' 1">check_circle</span>
+</div>
+</div>
+</div>
+<!-- Confirmation Message -->
+<div class="text-center px-4 mb-8">
+<h1 class="text-slate-900 dark:text-slate-100 text-2xl md:text-3xl font-extrabold leading-tight mb-3">예약이 성공적으로 완료되었습니다!</h1>
+<p class="text-slate-600 dark:text-slate-400 text-base md:text-lg font-normal leading-relaxed">
+                            고객님의 예약이 확정되었습니다.<br class="hidden md:block"/> 숙소에서 뵙기를 고대하겠습니다.
+                        </p>
+</div>
+<!-- Reservation Details Card -->
+<div class="bg-white dark:bg-slate-800/50 border border-primary/10 rounded-xl overflow-hidden shadow-sm mb-8">
+<div class="p-6">
+<div class="flex items-center gap-2 mb-4">
+<span class="material-symbols-outlined text-primary text-xl">event_available</span>
+<h3 class="text-slate-900 dark:text-slate-100 text-lg font-bold">Reservation Details</h3>
+</div>
+<div class="space-y-4">
+<div class="flex flex-col md:flex-row md:items-center justify-between border-b border-primary/5 pb-3">
+<span class="text-slate-500 dark:text-slate-400 text-sm">Reservation ID</span>
+<span class="text-slate-900 dark:text-slate-100 font-semibold">R20231224-001</span>
+</div>
+<div class="flex flex-col md:flex-row md:items-center justify-between border-b border-primary/5 pb-3">
+<span class="text-slate-500 dark:text-slate-400 text-sm">Camping Site</span>
+<span class="text-slate-900 dark:text-slate-100 font-semibold">디럭스 가든뷰 킹룸</span>
+</div>
+<div class="flex flex-col md:flex-row md:items-center justify-between">
+<span class="text-slate-500 dark:text-slate-400 text-sm">Check-in / Out</span>
+<span class="text-slate-900 dark:text-slate-100 font-semibold">2023.12.24 (일) - 12.25 (월)</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Important Notice (Styled like SCREEN_7) -->
+<div class="bg-primary/5 border border-primary/20 rounded-xl p-6 mb-8">
+<div class="flex items-start gap-3">
+<span class="material-symbols-outlined text-primary mt-0.5">info</span>
+<div class="space-y-2">
+<p class="text-slate-900 dark:text-slate-100 font-bold text-base">알려드립니다.</p>
+<p class="text-slate-600 dark:text-slate-400 text-sm leading-relaxed">
+                무료 취소는 체크인 3일 전까지 가능합니다. 예약 확인 이메일이 발송되었으니 확인 부탁드립니다.<br/>
+<span class="font-semibold text-primary/80">기타 문의사항은 고객센터로 연락해주세요.</span>
+</p>
+</div>
+</div>
+</div>
+<!-- Action Buttons -->
+<div class="flex flex-col sm:flex-row gap-3 px-4">
+<button class="flex-1 bg-primary text-white font-bold py-4 rounded-xl hover:bg-primary/90 transition-all flex items-center justify-center gap-2">
+<span class="material-symbols-outlined text-xl">list_alt</span>
+                            예약 내역 확인
+                        </button>
+<button class="flex-1 bg-white dark:bg-slate-800 border-2 border-primary/20 text-primary dark:text-slate-200 font-bold py-4 rounded-xl hover:bg-primary/5 transition-all flex items-center justify-center gap-2">
+<span class="material-symbols-outlined text-xl">home</span>
+                            메인으로 가기
+                        </button>
+</div></div>
+</main>
+<!-- Footer -->
+<footer class="mt-auto py-10 border-t border-primary/10 text-center text-slate-400 text-sm">
+<p>© 2024 Forest Haven Camping. All rights reserved.</p>
+</footer>
+</div>
+</div>
+<!-- Floating Chatbot Button -->
+<div class="fixed bottom-6 right-6 z-50">
+<button class="size-14 bg-primary text-white rounded-full shadow-2xl flex items-center justify-center hover:scale-110 transition-transform">
+<span class="material-symbols-outlined text-3xl">smart_toy</span>
+</button>
+</div>
+</body></html>

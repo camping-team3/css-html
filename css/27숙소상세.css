@@ -1,0 +1,49 @@
+/* 27숙소상세.css - Accommodation Detail */
+
+.room-detail-hero {
+    margin-bottom: 2.5rem;
+}
+
+.fixed-bottom-bar {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background: rgba(255, 255, 255, 0.85);
+    backdrop-filter: blur(15px);
+    border-top: 1px solid var(--fh-border);
+    padding: 1.25rem 0;
+    z-index: 1000;
+}
+
+.review-item-card {
+    background: white;
+    border: 1px solid var(--fh-border);
+    border-radius: var(--fh-radius);
+    padding: 1.5rem;
+}
+
+.review-user-img {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+.review-photo-list img {
+    width: 100px;
+    height: 100px;
+    border-radius: 0.75rem;
+    object-fit: cover;
+    border: 1px solid var(--fh-border);
+}
+
+.rating-stars {
+    color: #fbbf24;
+    display: flex;
+    gap: 0.1rem;
+}
+
+.rating-stars .material-symbols-outlined {
+    font-size: 1rem;
+}

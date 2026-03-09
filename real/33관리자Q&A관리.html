@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+
+<html lang="ko"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>질의응답 관리 - 포레스트 헤이븐</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#2c5926",
+                        "background-light": "#f6f7f6",
+                        "background-dark": "#161d15",
+                    },
+                    fontFamily: {
+                        "display": ["Plus Jakarta Sans", "sans-serif"]
+                    },
+                    borderRadius: { "DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px" },
+                },
+            },
+        }
+    </script>
+<style>
+        body {
+            font-family: 'Plus Jakarta Sans', 'Noto Sans KR', sans-serif;
+        }
+    </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark font-display text-slate-900 dark:text-slate-100">
+<div class="relative flex h-auto min-h-screen w-full flex-col overflow-x-hidden">
+<div class="layout-container flex h-full grow flex-col">
+<!-- Top Navigation Bar -->
+<header class="flex items-center justify-between border-b border-primary/10 bg-white dark:bg-background-dark px-10 py-3 sticky top-0 z-50">
+<div class="flex items-center gap-8">
+<div class="flex items-center gap-4 text-primary">
+<div class="size-8 flex items-center justify-center bg-primary rounded-lg text-white">
+<span class="material-symbols-outlined">dashboard</span>
+</div>
+<h2 class="text-slate-900 dark:text-slate-100 text-lg font-bold leading-tight tracking-tight">관리자 대시보드</h2>
+</div>
+<label class="flex flex-col min-w-40 h-10 max-w-64">
+<div class="flex w-full flex-1 items-stretch rounded-lg h-full bg-primary/5 dark:bg-primary/10 border border-primary/10">
+<div class="text-primary/60 flex items-center justify-center pl-4">
+<span class="material-symbols-outlined text-xl">search</span>
+</div>
+<input class="form-input flex w-full min-w-0 flex-1 border-none bg-transparent focus:outline-0 focus:ring-0 h-full placeholder:text-primary/40 px-4 pl-2 text-base font-normal" placeholder="검색어를 입력하세요" value=""/>
+</div>
+</label>
+</div>
+<div class="flex flex-1 justify-end gap-6 items-center">
+<div class="flex gap-3">
+<button class="flex items-center justify-center rounded-lg h-10 w-10 bg-primary/5 dark:bg-primary/20 text-primary hover:bg-primary/10 transition-colors">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+<button class="flex items-center justify-center rounded-lg h-10 w-10 bg-primary/5 dark:bg-primary/20 text-primary hover:bg-primary/10 transition-colors">
+<span class="material-symbols-outlined">settings</span>
+</button>
+</div>
+<div class="h-8 w-px bg-primary/10 mx-2"></div>
+<div class="flex items-center gap-3">
+<div class="text-right">
+<p class="text-sm font-bold leading-none">관리자님</p>
+<p class="text-xs text-primary/60">최고 권한자</p>
+</div>
+<div class="bg-center bg-no-repeat aspect-square bg-cover rounded-full size-10 ring-2 ring-primary/20" data-alt="User profile avatar circle" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuDu7CPt2d_pS1OE1BR2iHC5vXN3uFT9huOZiR2YZKOmkFH7MNbqd5nHY0tZxKAPYWAujIJ6jdnnXBniq9h6mHwPmn3_uRe_gt4R8pMZ6fFzEV0LEr8erZL-uZw87LVWx1tiOyiL7BUhfK1GHaVEP28rSqfRveaC_MwBbu_GRCDfDa54ry0fZ6T0UFXAe4Rz5eC1MP_y9ayNXeaBmjnqPqsdxMawm4321x4IDlEyoRgCjkTOzhRO0X4SFDF95jkIzVJdOzpoNWCnBu9A");'></div>
+</div>
+</div>
+</header>
+<main class="flex flex-1">
+<!-- Sidebar -->
+<aside class="w-64 border-r border-primary/10 bg-white dark:bg-background-dark p-6 flex flex-col gap-8">
+<div class="flex flex-col gap-2">
+<p class="text-[10px] font-bold text-primary/40 uppercase tracking-widest px-3">Main Menu</p>
+<div class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-primary/70 hover:bg-primary/5 transition-colors cursor-pointer">
+<span class="material-symbols-outlined text-primary/50">home</span>
+<p class="text-sm font-medium">홈 대시보드</p>
+</div>
+<div class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-primary/70 hover:bg-primary/5 transition-colors cursor-pointer">
+<span class="material-symbols-outlined text-primary/50">calendar_month</span>
+<p class="text-sm font-medium">예약 통합 관리</p>
+</div>
+<div class="flex items-center gap-3 px-3 py-2.5 rounded-lg bg-primary text-white">
+<span class="material-symbols-outlined">question_answer</span>
+<p class="text-sm font-medium">Q&amp;A 관리</p>
+</div>
+</div>
+<div class="flex flex-col gap-2">
+<p class="text-[10px] font-bold text-primary/40 uppercase tracking-widest px-3">Operational</p>
+<div class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-primary/70 hover:bg-primary/5 transition-colors cursor-pointer">
+<span class="material-symbols-outlined text-primary/50">group</span>
+<p class="text-sm font-medium">사용자 관리</p>
+</div>
+<div class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-primary/70 hover:bg-primary/5 transition-colors cursor-pointer">
+<span class="material-symbols-outlined text-primary/50">bar_chart</span>
+<p class="text-sm font-medium">통계 리포트</p>
+</div>
+</div>
+<div class="mt-auto p-4 rounded-xl bg-primary/5 border border-primary/10">
+<p class="text-xs font-bold text-primary mb-1">시스템 상태</p>
+<div class="flex items-center gap-2">
+<div class="size-2 bg-green-500 rounded-full"></div>
+<p class="text-[10px] text-slate-500">v2.0.1 - 정상 작동중</p>
+</div>
+</div>
+</aside>
+<!-- Content Area -->
+<div class="flex-1 overflow-y-auto p-8 bg-background-light dark:bg-background-dark" id="main-content-area"><!-- Title and Filter -->
+<div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
+<div>
+<h2 class="text-3xl font-bold text-slate-900 dark:text-slate-100">질의응답 관리</h2>
+<p class="text-slate-500 dark:text-slate-400 mt-1">사용자들의 문의 사항을 실시간으로 확인하고 답변을 등록합니다.</p>
+</div>
+<div class="flex gap-2">
+<button class="px-4 py-2 bg-primary text-white text-sm font-semibold rounded-lg hover:bg-primary/90 transition-colors flex items-center gap-2">
+<span class="material-symbols-outlined text-[18px]">download</span>
+                            내보내기
+                        </button>
+</div>
+</div>
+<!-- Tabs/Filters -->
+<div class="flex items-center gap-2 mb-6 border-b border-slate-200 dark:border-slate-800">
+<button class="px-4 py-2 text-sm font-bold text-primary border-b-2 border-primary">전체</button>
+<button class="px-4 py-2 text-sm font-medium text-slate-500 hover:text-slate-700 dark:text-slate-400 dark:hover:text-slate-200">답변 대기</button>
+<button class="px-4 py-2 text-sm font-medium text-slate-500 hover:text-slate-700 dark:text-slate-400 dark:hover:text-slate-200">답변 완료</button>
+</div>
+<!-- Table Card -->
+<div class="bg-white dark:bg-background-dark/50 rounded-xl border border-primary/10 overflow-hidden shadow-sm shadow-primary/5">
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="bg-slate-50 dark:bg-slate-800/50">
+<th class="px-6 py-4 text-xs font-bold text-slate-500 uppercase tracking-wider">ID</th>
+<th class="px-6 py-4 text-xs font-bold text-slate-500 uppercase tracking-wider">문의 제목</th>
+<th class="px-6 py-4 text-xs font-bold text-slate-500 uppercase tracking-wider">작성자</th>
+<th class="px-6 py-4 text-xs font-bold text-slate-500 uppercase tracking-wider">등록일</th>
+<th class="px-6 py-4 text-xs font-bold text-slate-500 uppercase tracking-wider">상태</th>
+<th class="px-6 py-4 text-xs font-bold text-slate-500 uppercase tracking-wider">관리</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-slate-100 dark:divide-slate-800">
+<!-- Row 1 -->
+<tr class="hover:bg-primary/5 transition-colors">
+<td class="px-6 py-4 text-sm text-slate-500">105</td>
+<td class="px-6 py-4">
+<div class="flex flex-col">
+<span class="text-sm font-semibold text-slate-900 dark:text-slate-100">숲속의 집 예약 문의</span>
+<span class="text-xs text-slate-400">카테고리: 예약/결제</span>
+</div>
+</td>
+<td class="px-6 py-4 text-sm text-slate-600 dark:text-slate-400">김철수</td>
+<td class="px-6 py-4 text-sm text-slate-500">2023-10-24</td>
+<td class="px-6 py-4">
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-amber-100 text-amber-800 dark:bg-amber-900/30 dark:text-amber-400">
+                                            답변 대기
+                                        </span>
+</td>
+<td class="px-6 py-4">
+<button class="text-primary hover:text-primary/80 font-bold text-sm flex items-center gap-1 group">
+                                            상세보기
+                                            <span class="material-symbols-outlined text-[18px] group-hover:translate-x-1 transition-transform">chevron_right</span>
+</button>
+</td>
+</tr>
+<!-- Row 2 -->
+<tr class="hover:bg-primary/5 transition-colors">
+<td class="px-6 py-4 text-sm text-slate-500">104</td>
+<td class="px-6 py-4">
+<div class="flex flex-col">
+<span class="text-sm font-semibold text-slate-900 dark:text-slate-100">반려동물 동반 가능 여부</span>
+<span class="text-xs text-slate-400">카테고리: 시설안내</span>
+</div>
+</td>
+<td class="px-6 py-4 text-sm text-slate-600 dark:text-slate-400">이영희</td>
+<td class="px-6 py-4 text-sm text-slate-500">2023-10-23</td>
+<td class="px-6 py-4">
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-primary/10 text-primary">
+                                            답변 완료
+                                        </span>
+</td>
+<td class="px-6 py-4">
+<button class="text-slate-500 hover:text-primary font-bold text-sm flex items-center gap-1 group">
+                                            상세보기
+                                            <span class="material-symbols-outlined text-[18px] group-hover:translate-x-1 transition-transform">chevron_right</span>
+</button>
+</td>
+</tr>
+<!-- Row 3 -->
+<tr class="hover:bg-primary/5 transition-colors">
+<td class="px-6 py-4 text-sm text-slate-500">103</td>
+<td class="px-6 py-4">
+<div class="flex flex-col">
+<span class="text-sm font-semibold text-slate-900 dark:text-slate-100">환불 규정이 궁금합니다</span>
+<span class="text-xs text-slate-400">카테고리: 예약/결제</span>
+</div>
+</td>
+<td class="px-6 py-4 text-sm text-slate-600 dark:text-slate-400">박지민</td>
+<td class="px-6 py-4 text-sm text-slate-500">2023-10-22</td>
+<td class="px-6 py-4">
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-primary/10 text-primary">
+                                            답변 완료
+                                        </span>
+</td>
+<td class="px-6 py-4">
+<button class="text-slate-500 hover:text-primary font-bold text-sm flex items-center gap-1 group">
+                                            상세보기
+                                            <span class="material-symbols-outlined text-[18px] group-hover:translate-x-1 transition-transform">chevron_right</span>
+</button>
+</td>
+</tr>
+<!-- Row 4 -->
+<tr class="hover:bg-primary/5 transition-colors">
+<td class="px-6 py-4 text-sm text-slate-500">102</td>
+<td class="px-6 py-4">
+<div class="flex flex-col">
+<span class="text-sm font-semibold text-slate-900 dark:text-slate-100">단체 예약 할인 혜택</span>
+<span class="text-xs text-slate-400">카테고리: 프로모션</span>
+</div>
+</td>
+<td class="px-6 py-4 text-sm text-slate-600 dark:text-slate-400">최승우</td>
+<td class="px-6 py-4 text-sm text-slate-500">2023-10-21</td>
+<td class="px-6 py-4">
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-amber-100 text-amber-800 dark:bg-amber-900/30 dark:text-amber-400">
+                                            답변 대기
+                                        </span>
+</td>
+<td class="px-6 py-4">
+<button class="text-primary hover:text-primary/80 font-bold text-sm flex items-center gap-1 group">
+                                            상세보기
+                                            <span class="material-symbols-outlined text-[18px] group-hover:translate-x-1 transition-transform">chevron_right</span>
+</button>
+</td>
+</tr>
+<!-- Row 5 -->
+<tr class="hover:bg-primary/5 transition-colors border-b-0">
+<td class="px-6 py-4 text-sm text-slate-500">101</td>
+<td class="px-6 py-4">
+<div class="flex flex-col">
+<span class="text-sm font-semibold text-slate-900 dark:text-slate-100">주차 시설 안내 요청</span>
+<span class="text-xs text-slate-400">카테고리: 시설안내</span>
+</div>
+</td>
+<td class="px-6 py-4 text-sm text-slate-600 dark:text-slate-400">강다니엘</td>
+<td class="px-6 py-4 text-sm text-slate-500">2023-10-20</td>
+<td class="px-6 py-4">
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-primary/10 text-primary">
+                                            답변 완료
+                                        </span>
+</td>
+<td class="px-6 py-4">
+<button class="text-slate-500 hover:text-primary font-bold text-sm flex items-center gap-1 group">
+                                            상세보기
+                                            <span class="material-symbols-outlined text-[18px] group-hover:translate-x-1 transition-transform">chevron_right</span>
+</button>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<!-- Pagination -->
+<div class="px-6 py-4 bg-slate-50 dark:bg-slate-800/30 flex items-center justify-between border-t border-slate-100 dark:border-slate-800">
+<span class="text-xs text-slate-500 font-medium tracking-tight">전체 5건 중 1-5 표시</span>
+<div class="flex gap-1">
+<button class="size-8 flex items-center justify-center rounded border border-slate-200 dark:border-slate-700 text-slate-400 cursor-not-allowed">
+<span class="material-symbols-outlined text-[18px]">chevron_left</span>
+</button>
+<button class="size-8 flex items-center justify-center rounded bg-primary text-white text-xs font-bold">1</button>
+<button class="size-8 flex items-center justify-center rounded border border-slate-200 dark:border-slate-700 text-slate-400 cursor-not-allowed">
+<span class="material-symbols-outlined text-[18px]">chevron_right</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Footer Summary/Stats -->
+<div class="mt-8 grid grid-cols-1 md:grid-cols-3 gap-6">
+<div class="bg-white dark:bg-background-dark/50 p-6 rounded-xl border border-primary/10 flex items-center gap-4">
+<div class="size-12 rounded-full bg-primary/10 flex items-center justify-center text-primary">
+<span class="material-symbols-outlined text-[28px]">pending_actions</span>
+</div>
+<div>
+<p class="text-xs text-slate-500 font-bold uppercase tracking-wider">미처리 문의</p>
+<p class="text-2xl font-bold text-amber-600">2건</p>
+</div>
+</div>
+<div class="bg-white dark:bg-background-dark/50 p-6 rounded-xl border border-primary/10 flex items-center gap-4">
+<div class="size-12 rounded-full bg-primary/10 flex items-center justify-center text-primary">
+<span class="material-symbols-outlined text-[28px]">done_all</span>
+</div>
+<div>
+<p class="text-xs text-slate-500 font-bold uppercase tracking-wider">오늘 완료된 답변</p>
+<p class="text-2xl font-bold text-primary">12건</p>
+</div>
+</div>
+<div class="bg-white dark:bg-background-dark/50 p-6 rounded-xl border border-primary/10 flex items-center gap-4">
+<div class="size-12 rounded-full bg-primary/10 flex items-center justify-center text-primary">
+<span class="material-symbols-outlined text-[28px]">timer</span>
+</div>
+<div>
+<p class="text-xs text-slate-500 font-bold uppercase tracking-wider">평균 답변 시간</p>
+<p class="text-2xl font-bold text-slate-800 dark:text-slate-200">1시간 15분</p>
+</div>
+</div>
+</div></div>
+</main>
+</div>
+</div>
+</body></html>

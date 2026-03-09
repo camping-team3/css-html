@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+
+<html class="light" lang="ko"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "primary": "#2c5926",
+              "background-light": "#f6f7f6",
+              "background-dark": "#161d15",
+            },
+            fontFamily: {
+              "display": ["Plus Jakarta Sans", "Noto Sans KR", "sans-serif"]
+            },
+            borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+          },
+        },
+      }
+    </script>
+<style>
+        body {
+            font-family: "Plus Jakarta Sans", "Noto Sans KR", sans-serif;
+        }
+        .bg-forest-overlay {
+            background: linear-gradient(rgba(0, 0, 0, 0.4), rgba(0, 0, 0, 0.4)), url('https://images.unsplash.com/photo-1496080174650-637e3f22fa03?q=80&w=2000&auto=format&fit=crop');
+            background-size: cover;
+            background-position: center;
+        }
+    </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark text-slate-900 dark:text-slate-100 min-h-screen flex items-center justify-center p-4">
+<div class="flex w-full max-w-[1000px] bg-white dark:bg-zinc-900 rounded-xl overflow-hidden shadow-2xl min-h-[600px]">
+<!-- Left Side: Image/Brand Section -->
+<div class="hidden md:flex md:w-1/2 bg-forest-overlay flex-col justify-between p-10 text-white relative" data-alt="Peaceful misty forest at dawn with tall pine trees">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-3xl">forest</span>
+<span class="text-xl font-bold tracking-tight">Forest Haven</span>
+</div>
+<div class="z-10">
+<h1 class="text-4xl font-extrabold leading-tight mb-4">자연과 하나되는<br/>특별한 휴식</h1>
+<p class="text-slate-200 text-lg">포레스트 헤이븐에서 숲의 평온함을 느껴보세요.</p>
+</div>
+</div>
+<!-- Right Side: Login Form Section -->
+<div class="w-full md:w-1/2 flex flex-col p-8 md:p-12">
+<!-- Mobile Logo -->
+<div class="md:hidden flex items-center gap-2 mb-8 text-primary">
+<span class="material-symbols-outlined text-3xl">forest</span>
+<span class="text-xl font-bold tracking-tight">Forest Haven</span>
+</div>
+<div class="mb-8">
+<h2 class="text-2xl font-bold text-slate-900 dark:text-white mb-2">환영합니다!</h2>
+<p class="text-slate-500 dark:text-slate-400">포레스트 헤이븐 계정으로 로그인하세요.</p>
+</div>
+<!-- Login Form -->
+<form class="flex flex-col gap-5">
+<div>
+<label class="block text-sm font-semibold text-slate-700 dark:text-slate-300 mb-2">이메일 주소</label>
+<input class="w-full h-12 px-4 rounded-lg border border-slate-200 dark:border-zinc-700 bg-white dark:bg-zinc-800 text-slate-900 dark:text-white focus:ring-2 focus:ring-primary/50 focus:border-primary outline-none transition-all" placeholder="example@forest.com" type="email"/>
+</div>
+<div>
+<label class="block text-sm font-semibold text-slate-700 dark:text-slate-300 mb-2">비밀번호</label>
+<input class="w-full h-12 px-4 rounded-lg border border-slate-200 dark:border-zinc-700 bg-white dark:bg-zinc-800 text-slate-900 dark:text-white focus:ring-2 focus:ring-primary/50 focus:border-primary outline-none transition-all" placeholder="비밀번호를 입력하세요" type="password"/>
+</div>
+<div class="flex items-center justify-between text-sm">
+<label class="flex items-center gap-2 cursor-pointer group">
+<input class="w-4 h-4 rounded border-slate-300 text-primary focus:ring-primary" type="checkbox"/>
+<span class="text-slate-600 dark:text-slate-400 group-hover:text-primary transition-colors">로그인 상태 유지</span>
+</label>
+<a class="text-primary font-medium hover:underline" href="#">비밀번호를 잊으셨나요?</a>
+</div>
+<button class="w-full h-12 bg-primary text-white font-bold rounded-lg hover:bg-opacity-90 transition-all shadow-md shadow-primary/20" type="submit">
+                    로그인
+                </button>
+</form>
+<!-- Social Login Divider -->
+<div class="relative my-8">
+<div class="absolute inset-0 flex items-center">
+<div class="w-full border-t border-slate-200 dark:border-zinc-700"></div>
+</div>
+<div class="relative flex justify-center text-xs uppercase">
+<span class="bg-white dark:bg-zinc-900 px-3 text-slate-400">간편 로그인</span>
+</div>
+</div>
+<!-- Social Buttons -->
+<div class="grid grid-cols-3 gap-3 mb-8">
+<button class="flex items-center justify-center h-12 border border-slate-200 dark:border-zinc-700 rounded-lg hover:bg-slate-50 dark:hover:bg-zinc-800 transition-colors">
+<img alt="Kakao" class="w-6 h-6" data-alt="KakaoTalk yellow circular icon" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBd5jFIvsJdNhbh5eAmdyjJ1gTSznmrTNbqlyu0SukckRwbulWEj4ZOMOt2pQGq0P268JoTWrlCbegI5Wl33XENJgRJopF94iWxhdHgXblurpR7TPalwy0tvpKW5JLwK-FxCLdnS7aPGPm9KFtMQPblxs9jR1y3OlK4djkWZ9mqve72GDpKq5UVwsu8ZVHwnDG--mQZLjC0MPf96r8VRk7IsNGQP2-kNYsWNM-f7k6eL8oldEnALJVZlH6ujnGn7j8RvexedqgyXKHP"/>
+</button>
+<button class="flex items-center justify-center h-12 border border-slate-200 dark:border-zinc-700 rounded-lg hover:bg-slate-50 dark:hover:bg-zinc-800 transition-colors">
+<img alt="Naver" class="w-6 h-6" data-alt="Naver square green icon with white letter N" src="https://lh3.googleusercontent.com/aida-public/AB6AXuC3LYyThLTkj7suBdaEc-j5fnCq2Z7qDW53vS7cXbH7lTDnu0OTftgWE1OBItqisXqbf1VqHbuOWA5mAZydMIw0kM3djalxhPfXsWfXEmENKpxXtpcjgMh7gaGM9hF6ED6KVOFuJfcp3s4Wo-qtUscrkHGjik4RwWCCvOVVBk6b7NVrAUwkMmo6guQO3FfjnhkZoWA6Sc-0yYcsVjLzKoXJ872We5giS_3KfwIx8OXvhZ7kPo4MFtkHDJed8cPu4ywSkZ4u4TnCSP9z"/>
+</button>
+<button class="flex items-center justify-center h-12 border border-slate-200 dark:border-zinc-700 rounded-lg hover:bg-slate-50 dark:hover:bg-zinc-800 transition-colors">
+<img alt="Google" class="w-6 h-6" data-alt="Google colorful letter G logo" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCc7ULq8ZrrtpB3gcgoFUf6atZUjb0Gmsu-z5IOFIVqhjbyygrbjm1rzzDayiqUmReujDs11cZhedo9BK7ZL5lp9P_Sz6n2vsT472s-TegTJVltn27ZvSJ4YYamAE4h0FTz0ah0eA_RnMqS_rbdvhkDz8NohsddNYunW8fouuX0KOvJZHfcVc8qD8eqsDoWztfYnmLLDWSCdq0F8EIbg33xv1s6968nDDGuJ2qCWQsbTtjomCWgkMUEu_gOqo9Udi-mczWBc9UnEyHj"/>
+</button>
+</div>
+<!-- Bottom Links -->
+<div class="mt-auto flex flex-col items-center gap-4">
+<p class="text-sm text-slate-600 dark:text-slate-400">
+                    아직 회원이 아니신가요? 
+                    <a class="text-primary font-bold hover:underline ml-1" href="#">회원가입</a>
+</p>
+<a class="flex items-center gap-1 text-sm text-slate-400 hover:text-primary transition-colors" href="#">
+<span class="material-symbols-outlined text-lg">arrow_back</span>
+                    홈으로 돌아가기
+                </a>
+</div>
+</div>
+</div>
+</body></html>

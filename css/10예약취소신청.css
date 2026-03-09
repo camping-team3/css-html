@@ -1,0 +1,27 @@
+/* 10예약취소신청.css - Page Specific Styles */
+
+.reservation-info-card {
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+}
+
+@media (min-width: 576px) {
+    .reservation-info-card {
+        flex-direction: row;
+    }
+    .reservation-info-img {
+        width: 192px;
+    }
+}
+
+.reservation-info-img {
+    height: 180px;
+    background-position: center;
+    background-size: cover;
+}
+
+.warning-banner {
+    border-left: 4px solid var(--fh-primary);
+    background-color: var(--fh-primary-light);
+}

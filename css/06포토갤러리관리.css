@@ -1,0 +1,28 @@
+/* 06포토갤러리관리.css - Admin Specific Styles */
+
+.gallery-thumbnail {
+    width: 64px;
+    height: 48px;
+    border-radius: 0.5rem;
+    object-fit: cover;
+    border: 1px solid var(--fh-border);
+}
+
+.search-wrapper {
+    position: relative;
+    max-width: 400px;
+}
+
+.search-wrapper .material-symbols-outlined {
+    position: absolute;
+    left: 1rem;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--fh-text-muted);
+}
+
+.search-wrapper .form-control {
+    padding-left: 3rem;
+    background-color: var(--fh-bg-light);
+    border: none;
+}

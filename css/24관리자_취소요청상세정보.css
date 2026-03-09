@@ -1,0 +1,28 @@
+/* 24관리자_취소요청상세정보.css - Admin Cancellation Request Detail */
+
+.cancel-request-box {
+    background-color: #fef2f2;
+    border: 1px solid #fee2e2;
+    border-radius: var(--fh-radius);
+    padding: 2rem;
+}
+
+.cancel-reason-box {
+    background-color: white;
+    border: 1px solid #fee2e2;
+    border-radius: 0.5rem;
+    padding: 1.5rem;
+    font-style: italic;
+    color: #991b1b;
+}
+
+.refund-summary-item {
+    display: flex;
+    justify-content: space-between;
+    padding: 0.75rem 0;
+    border-bottom: 1px solid rgba(239, 68, 68, 0.1);
+}
+
+.refund-summary-item:last-child {
+    border-bottom: none;
+}

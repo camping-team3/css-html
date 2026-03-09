@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="utf-8"/>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+    <title>예약 내역 - Forest Haven</title>
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Google Fonts & Icons -->
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet"/>
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+    <!-- Common CSS -->
+    <link href="css/common.css" rel="stylesheet"/>
+    <!-- Page Specific CSS -->
+    <link href="css/04마이페이지_예약내역.css" rel="stylesheet"/>
+    <style>
+        .grayscale-img { filter: grayscale(0.8); opacity: 0.7; }
+        .fw-black { font-weight: 900; }
+        .text-xs { font-size: 0.75rem; }
+        .tracking-wider { letter-spacing: 0.05em; }
+    </style>
+</head>
+<body class="bg-light">
+    <div class="fh-wrapper">
+        <!-- Navigation Bar -->
+        <header class="fh-navbar bg-white bg-opacity-80 backdrop-blur-md">
+            <div class="navbar-brand">
+                <div class="brand-icon shadow-sm" style="background: var(--fh-primary);">
+                    <span class="material-symbols-outlined">auto_awesome</span>
+                </div>
+                <h2 class="brand-name">마이페이지</h2>
+            </div>
+            <div class="navbar-actions">
+                <div class="action-icons d-none d-md-flex gap-2">
+                    <button class="btn-icon"><span class="material-symbols-outlined">notifications</span></button>
+                    <button class="btn-icon"><span class="material-symbols-outlined">settings</span></button>
+                </div>
+                <div class="user-avatar ms-2 shadow-sm">
+                    <img src="https://lh3.googleusercontent.com/aida-public/AB6AXuBfsl8Zts_40Rxoa9iOrPGQWG7E-bSFs8j8f9EosqtbsRFyNx74Ru-pqUG2PH5orlDgtzbqTF5ij7ZUfqMJXFXYYJeS0MNmFs7C_0ela0rG0wPKHWXMutKvKeR7NhTz20BnkuigvUSaRVKqm5A5ABZy7itHmrr8yp6VG32PX0FhfhJJemCO6JiDsW9RK_B1njesx2C4M6iVhVYsids3_OkFjkcsrmsw3GbcupxY3kDDxcNLHmE-tn7IlebK3hRB4tqRkRTg9OZlXZb6" alt="User">
+                </div>
+            </div>
+        </header>
+
+        <div class="container py-5">
+            <div class="row g-4">
+                <!-- Sidebar Navigation -->
+                <aside class="col-lg-3">
+                    <div class="fh-card p-4 mb-4 border-primary border-opacity-10 shadow-sm">
+                        <div class="fh-profile-card border-0 mb-4 pb-0 text-center">
+                            <div class="position-relative d-inline-block mb-3">
+                                <div class="profile-img m-0" style="width: 80px; height: 80px;">
+                                    <img src="https://lh3.googleusercontent.com/aida-public/AB6AXuD-8SjLr_TceFQBu-_rwYPbUL52etA-_UsL9Gg8hoGe_GmQtwNwoPpCIqx6YhCr4S43ozkSCslrnr09vT6dqqcvG2aCFXJCny4VN5DbbZ_8iRndHdrvtLY4klxxBvvm9dTwaeut4yVrLoFBgNFl9zGM0r6IDiA7CDrNe1D1-q2vYWtbjFWbe2WAcM6KZs06ay93sNsp7PD8cRTY9PIsMbpYHc2Hmd2GCEp9h1xAiBfOX8Azhv33sOiTtHc3iAxBO15VDCV1v5NabuFh" alt="Profile">
+                                </div>
+                                <div class="position-absolute bottom-0 end-0 bg-primary text-white rounded-circle p-1 shadow-sm" style="width: 24px; height: 24px; display: flex; align-items: center; justify-content: center;">
+                                    <span class="material-symbols-outlined" style="font-size: 12px;">edit</span>
+                                </div>
+                            </div>
+                            <h3 class="h5 fw-bold text-dark m-0">홍길동</h3>
+                            <p class="text-primary small fw-medium">일반 회원</p>
+                        </div>
+                        <nav class="fh-sidebar-nav gap-1">
+                            <a href="#" class="nav-item">
+                                <span class="material-symbols-outlined">person</span>
+                                <span>회원 정보</span>
+                            </a>
+                            <a href="04마이페이지_예약내역.html" class="nav-item active">
+                                <span class="material-symbols-outlined">calendar_today</span>
+                                <span>예약 내역</span>
+                            </a>
+                            <a href="#" class="nav-item">
+                                <span class="material-symbols-outlined">forum</span>
+                                <span>내가 적은 Q&A</span>
+                            </a>
+                            <a href="28내가적은리뷰.html" class="nav-item">
+                                <span class="material-symbols-outlined">rate_review</span>
+                                <span>내가 적은 리뷰</span>
+                            </a>
+                        </nav>
+                    </div>
+                </aside>
+
+                <!-- Main Content Area -->
+                <main class="col-lg-9">
+                    <div class="d-flex flex-column gap-4">
+                        <!-- Item 1: Upcoming -->
+                        <div class="fh-card p-0 overflow-hidden shadow-sm border-primary border-opacity-10 transition-all hover-up">
+                            <div class="row g-0">
+                                <div class="col-md-auto">
+                                    <div class="reservation-img-box" style="width: 192px; height: 128px;">
+                                        <img src="https://lh3.googleusercontent.com/aida-public/AB6AXuAvFIuaJiOJbAjBDwTx3dkIBLrA5OFie1w264Jk0F4DcQJYUSJ5GyUlc-3KrVTsi4YdgCWQ59ItKh2sOxOCBQlBZDc1AdYRcRm3P6_1s1_b8wCVSCqPXOFRpGLJXZmbnFn8-YLwscQkzEoOWFUq1Dy3cNfK77nj77MSedzSY2TTkm6iNX1naOstolyd29OQCYwY2rpH_AlhcFRv39GCHHRFNy34Bd3q5A_ZkYRk-_7A6S-67cw72Fat8KmMjbOqwCDG9m_ycux9Hols" alt="Studio" class="w-100 h-100 object-fit-cover">
+                                    </div>
+                                </div>
+                                <div class="col-md p-4">
+                                    <div class="d-flex justify-content-between align-items-center mb-1">
+                                        <span class="text-xs fw-bold text-primary tracking-wider">RESERV-20231225A</span>
+                                        <span class="text-secondary opacity-50" style="font-size: 0.7rem;">예약일: 2023.11.20</span>
+                                    </div>
+                                    <h4 class="h6 fw-bold text-dark mb-2">프리미엄 스튜디오 촬영 - A 패키지</h4>
+                                    <div class="d-flex align-items-center gap-2 text-secondary small mb-4">
+                                        <span class="material-symbols-outlined text-primary fs-6">calendar_today</span>
+                                        <span class="fw-medium">2023.12.25 (일) | 14:00 - 17:00</span>
+                                    </div>
+                                    <div class="pt-3 border-top border-primary border-opacity-5 d-flex justify-content-between align-items-center">
+                                        <span class="h5 fw-black text-dark m-0">250,000원</span>
+                                        <div class="d-flex gap-2">
+                                            <button onclick="location.href='02예약변경신청.html'" class="btn btn-primary px-3 py-1.5 small fw-bold d-flex align-items-center gap-1 border-0">
+                                                <span class="material-symbols-outlined fs-6">edit_calendar</span> 예약 변경
+                                            </button>
+                                            <button onclick="location.href='10예약취소신청.html'" class="btn btn-light bg-white border border-secondary border-opacity-25 text-secondary px-3 py-1.5 small fw-bold d-flex align-items-center gap-1">
+                                                <span class="material-symbols-outlined fs-6">cancel</span> 예약 취소
+                                            </button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Item 2: Completed -->
+                        <div class="fh-card p-0 overflow-hidden shadow-sm border-primary border-opacity-10">
+                            <div class="row g-0">
+                                <div class="col-md-auto">
+                                    <div class="reservation-img-box grayscale-img" style="width: 192px; height: 128px;">
+                                        <img src="https://lh3.googleusercontent.com/aida-public/AB6AXuBj3qfUWxuyG8puTvaP8yai8gMhkdmEwb3kd8YKrUOIlwyAmQe0g7KGuKO-luOW6CDeQU3FzgquesdzTiINQvEfwq9xrdFeR4sQh0m1jnKik6Mpsst6kAOzuHOSQfCO08lPo9dBqzEt3MPFE6mdRfRZAKkEFMZ9pBoO3ejLOfWUOzdduRT_Ld16Ds5rZVD0A4CPt8ViGnA8NXamDdxxefPgUQjGl5BD4YWYx-p3PZ-zlAD-Vr5j2HL3tPfCFd7z5Mn8zAj5LLifpB2y" alt="Rooftop" class="w-100 h-100 object-fit-cover">
+                                    </div>
+                                </div>
+                                <div class="col-md p-4">
+                                    <div class="d-flex justify-content-between align-items-center mb-1">
+                                        <span class="text-xs fw-bold text-secondary tracking-wider">RESERV-20231105B</span>
+                                        <span class="text-secondary opacity-50" style="font-size: 0.7rem;">예약일: 2023.10.15</span>
+                                    </div>
+                                    <h4 class="h6 fw-bold text-dark mb-2">서초동 루프탑 가든 대여</h4>
+                                    <div class="d-flex align-items-center gap-2 text-secondary small mb-4">
+                                        <span class="material-symbols-outlined fs-6">calendar_today</span>
+                                        <span class="fw-medium">2023.11.05 (토) | 18:00 - 22:00</span>
+                                    </div>
+                                    <div class="pt-3 border-top border-primary border-opacity-5 d-flex justify-content-between align-items-center">
+                                        <span class="h5 fw-black text-dark m-0">180,000원</span>
+                                        <button onclick="location.href='11리뷰작성.html'" class="btn btn-light bg-white border border-primary border-opacity-20 text-primary px-4 py-1.5 small fw-bold d-flex align-items-center gap-1">
+                                            <span class="material-symbols-outlined fs-6">rate_review</span> 리뷰 작성하기
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Item 3: Review Done -->
+                        <div class="fh-card p-0 overflow-hidden shadow-sm border-primary border-opacity-10 opacity-75">
+                            <div class="row g-0">
+                                <div class="col-md-auto">
+                                    <div class="reservation-img-box grayscale-img" style="width: 192px; height: 128px;">
+                                        <img src="https://lh3.googleusercontent.com/aida-public/AB6AXuBpbUxSGTAuYd1_NI_fwD-5hg8ICyxD_zTCVyvuuA2vJq2lrZMLneIP3e53H6Nor9vX97UpZD9hsmoBWJfNCofhP78jAZdJ7ymwivKr63Eg_mt8xkPU_Y8QmqYVMKgb_ksHE1pomovZoJW0kzUf-1QB4Rkpv77ioo9LHU0exdnY6AWQvD5oD75BZuAWPd7HFYpt0VNudqtd89plt4O824811_RJyPQi90152WC1OlJ2E5Oe8lPLfhGh6fxhLfRKKc2WuD4-Ln6uiAOh" alt="Office" class="w-100 h-100 object-fit-cover">
+                                    </div>
+                                </div>
+                                <div class="col-md p-4">
+                                    <div class="d-flex justify-content-between align-items-center mb-1">
+                                        <span class="text-xs fw-bold text-secondary tracking-wider">RESERV-20231012C</span>
+                                        <span class="text-secondary opacity-50" style="font-size: 0.7rem;">예약일: 2023.09.28</span>
+                                    </div>
+                                    <h4 class="h6 fw-bold text-dark mb-2">강남 도심 오피스 일일 이용권</h4>
+                                    <div class="d-flex align-items-center gap-2 text-secondary small mb-4">
+                                        <span class="material-symbols-outlined fs-6">calendar_today</span>
+                                        <span class="fw-medium">2023.10.12 (금) | 09:00 - 18:00</span>
+                                    </div>
+                                    <div class="pt-3 border-top border-primary border-opacity-5 d-flex justify-content-between align-items-center">
+                                        <span class="h5 fw-black text-dark m-0">45,000원</span>
+                                        <div class="d-flex align-items-center gap-1 text-primary">
+                                            <span class="material-symbols-outlined fs-6" style="font-variation-settings: 'FILL' 1;">stars</span>
+                                            <span class="text-sm fw-bold">리뷰 작성 완료</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </main>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <footer class="bg-white border-top border-primary border-opacity-10 py-5 mt-5">
+            <div class="container">
+                <div class="row g-5">
+                    <div class="col-lg-6">
+                        <div class="d-flex align-items-center gap-2 mb-4 text-primary">
+                            <span class="material-symbols-outlined">forest</span>
+                            <span class="font-bold text-lg">Forest Haven</span>
+                        </div>
+                        <p class="text-secondary small max-w-xs">자연과 함께하는 완벽한 휴식처, 포레스트 헤이븐 캠핑장에서 잊지 못할 추억을 만드세요.</p>
+                    </div>
+                    <div class="col-lg-6 text-md-end">
+                        <div class="row g-4 justify-content-end text-start">
+                            <div class="col-auto">
+                                <h5 class="font-bold small text-dark mb-3">고객 지원</h5>
+                                <ul class="list-unstyled small text-secondary d-grid gap-2">
+                                    <li><a href="18공지사항.html" class="text-decoration-none text-reset hover-primary">공지사항</a></li>
+                                    <li><a href="#" class="text-decoration-none text-reset hover-primary">자주 묻는 질문</a></li>
+                                </ul>
+                            </div>
+                            <div class="col-auto">
+                                <h5 class="font-bold small text-dark mb-3">연락처</h5>
+                                <p class="small text-secondary m-0">010-1234-5678</p>
+                                <p class="small text-secondary m-0">help@foresthaven.kr</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="mt-5 pt-4 border-top text-center text-xs text-secondary opacity-50">
+                    © 2023 Forest Haven. All rights reserved.
+                </div>
+            </div>
+        </footer>
+
+        <!-- Floating Chatbot Button -->
+        <div class="fixed-bottom p-4 d-flex justify-content-end">
+            <button class="btn btn-primary rounded-circle shadow-lg p-0 d-flex align-items-center justify-content-center transition-all hover-scale" style="width: 56px; height: 56px;">
+                <span class="material-symbols-outlined fs-2">smart_toy</span>
+            </button>
+        </div>
+    </div>
+</body>
+</html>

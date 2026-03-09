@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+
+<html class="light" lang="ko"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#2c5926",
+                        "background-light": "#f6f7f6",
+                        "background-dark": "#161d15",
+                    },
+                    fontFamily: {
+                        "display": ["Plus Jakarta Sans", "Noto Sans KR", "sans-serif"]
+                    },
+                    borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+                },
+            },
+        }
+    </script>
+<style>
+        body {
+            font-family: 'Plus Jakarta Sans', 'Noto Sans KR', sans-serif;
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+    </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark text-slate-900 dark:text-slate-100">
+<div class="relative flex min-h-screen flex-col overflow-x-hidden">
+<!-- Top Navigation Bar -->
+<header class="sticky top-0 z-50 w-full border-b border-primary/10 bg-white/80 dark:bg-background-dark/80 backdrop-blur-md">
+<div class="mx-auto flex max-w-[1200px] items-center justify-between px-6 py-4">
+<div class="flex items-center gap-3">
+<div class="flex h-10 w-10 items-center justify-center rounded-xl bg-primary text-white">
+<span class="material-symbols-outlined text-2xl">eco</span>
+</div>
+<h2 class="text-xl font-bold tracking-tight text-primary">내 활동</h2>
+</div>
+<div class="flex items-center gap-3">
+<button class="flex h-10 w-10 items-center justify-center rounded-full bg-primary/10 text-primary transition-colors hover:bg-primary/20">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+<button class="flex h-10 w-10 items-center justify-center rounded-full bg-primary/10 text-primary transition-colors hover:bg-primary/20">
+<span class="material-symbols-outlined">settings</span>
+</button>
+<div class="ml-2 h-10 w-10 overflow-hidden rounded-full border-2 border-primary/20 bg-primary/10 shadow-sm">
+<img class="h-full w-full object-cover" data-alt="User profile avatar with friendly appearance" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBfsl8Zts_40Rxoa9iOrPGQWG7E-bSFs8j8f9EosqtbsRFyNx74Ru-pqUG2PH5orlDgtzbqTF5ij7ZUfqMJXFXYYJeS0MNmFs7C_0ela0rG0wPKHWXMutKvKeR7NhTz20BnkuigvUSaRVKqm5A5ABZy7itHmrr8yp6VG32PX0FhfhJJemCO6JiDsW9RK_B1njesx2C4M6iVhVYsids3_OkFjkcsrmsw3GbcupxY3kDDxcNLHmE-tn7IlebK3hRB4tqRkRTg9OZlXZb6"/>
+</div>
+</div>
+</div>
+</header>
+<main class="mx-auto flex w-full max-w-[1200px] flex-1 flex-col gap-8 p-6 md:flex-row">
+<!-- Sidebar -->
+<aside class="w-full shrink-0 md:w-64 lg:w-72">
+<div class="sticky top-24 flex flex-col gap-6">
+<!-- Profile Card -->
+<div class="flex flex-col items-center rounded-2xl border border-primary/10 bg-white p-6 shadow-sm dark:bg-slate-900">
+<div class="relative mb-4">
+<div class="h-20 w-20 overflow-hidden rounded-full border-4 border-primary/5">
+<img class="h-full w-full object-cover" data-alt="User profile main portrait" src="https://lh3.googleusercontent.com/aida-public/AB6AXuD-8SjLr_TceFQBu-_rwYPbUL52etA-_UsL9Gg8hoGe_GmQtwNwoPpCIqx6YhCr4S43ozkSCslrnr09vT6dqqcvG2aCFXJCny4VN5DbbZ_8iRndHdrvtLY4klxxBvvm9dTwaeut4yVrLoFBgNFl9zGM0r6IDiA7CDrNe1D1-q2vYWtbjFWbe2WAcM6KZs06ay93sNsp7PD8cRTY9PIsMbpYHc2Hmd2GCEp9h1xAiBfOX8Azhv33sOiTtHc3iAxBO15VDCV1v5NabuFh"/>
+</div>
+<div class="absolute bottom-0 right-0 rounded-full bg-primary p-1.5 text-white shadow-lg">
+<span class="material-symbols-outlined text-xs">edit</span>
+</div>
+</div>
+<h3 class="text-lg font-bold">김철수</h3>
+<p class="text-sm text-primary font-medium">일반 회원</p>
+</div>
+<!-- Navigation Menu -->
+<nav class="flex flex-col gap-1 rounded-2xl border border-primary/10 bg-white p-3 shadow-sm dark:bg-slate-900">
+<a class="flex items-center gap-3 rounded-xl px-4 py-3 text-slate-600 transition-colors hover:bg-primary/5 hover:text-primary dark:text-slate-400 dark:hover:text-primary" href="#">
+<span class="material-symbols-outlined">person</span>
+<span class="font-medium">회원 정보</span>
+</a>
+<a class="flex items-center gap-3 rounded-xl px-4 py-3 text-slate-600 transition-colors hover:bg-primary/5 hover:text-primary dark:text-slate-400 dark:hover:text-primary" href="#">
+<span class="material-symbols-outlined">calendar_today</span>
+<span class="font-medium">예약 내역</span>
+</a>
+<a class="flex items-center gap-3 rounded-xl px-4 py-3 text-slate-600 transition-colors hover:bg-primary/5 hover:text-primary dark:text-slate-400 dark:hover:text-primary" href="#">
+<span class="material-symbols-outlined">forum</span>
+<span class="font-medium">내가 적은 Q&amp;A</span>
+</a>
+<a class="flex items-center gap-3 rounded-xl bg-primary px-4 py-3 text-white shadow-md shadow-primary/20" href="#">
+<span class="material-symbols-outlined">rate_review</span>
+<span class="font-medium">내가 적은 리뷰</span>
+</a>
+</nav>
+</div>
+</aside>
+<!-- Main Content Section -->
+<section class="flex flex-1 flex-col gap-6">
+<div class="flex items-end justify-between border-b border-primary/10 pb-4">
+<div>
+<h1 class="text-3xl font-extrabold tracking-tight text-slate-900 dark:text-slate-100">내가 적은 리뷰</h1>
+<p class="mt-1 text-slate-500 dark:text-slate-400">작성하신 소중한 리뷰들을 모아볼 수 있습니다.</p>
+</div>
+<div class="flex gap-4 border-b border-transparent text-sm font-bold">
+<button class="border-b-2 border-primary pb-2 text-primary">리뷰 (12)</button>
+<button class="pb-2 text-slate-400 hover:text-slate-600">Q&amp;A (5)</button>
+</div>
+</div>
+<!-- Review List Container -->
+<div class="flex flex-col gap-4">
+<!-- Review Item 1 -->
+<div class="group relative rounded-2xl border border-primary/10 bg-white p-5 shadow-sm transition-all hover:border-primary/30 hover:shadow-md dark:bg-slate-900">
+<div class="flex flex-col gap-4 sm:flex-row sm:items-start">
+<div class="h-24 w-full shrink-0 overflow-hidden rounded-xl bg-primary/5 sm:w-24">
+<img class="h-full w-full object-cover" data-alt="Red stylish running shoes for sale" src="https://placeholder.pics/svg/300"/>
+</div>
+<div class="flex flex-1 flex-col">
+<div class="mb-1 flex items-center justify-between">
+<span class="text-xs font-semibold uppercase tracking-wider text-primary">4인용 프리미엄 블랙 텐트</span>
+<div class="flex items-center gap-0.5 text-yellow-500">
+<span class="material-symbols-outlined text-sm">star</span>
+<span class="material-symbols-outlined text-sm">star</span>
+<span class="material-symbols-outlined text-sm">star</span>
+<span class="material-symbols-outlined text-sm">star</span>
+<span class="material-symbols-outlined text-sm">star</span>
+</div>
+</div>
+<h4 class="mb-2 font-bold text-slate-900 dark:text-slate-100 line-clamp-1">배송도 빠르고 상품이 아주 마음에 듭니다!</h4>
+<p class="mb-4 text-sm text-slate-600 dark:text-slate-400 line-clamp-2">
+                                디자인이 사진보다 실물이 훨씬 예뻐요. 착용감도 너무 푹신하고 좋습니다. 런닝할 때 발목을 잘 잡아주는 느낌이라 아주 만족합니다. 친구들에게도 추천했어요!
+                            </p>
+<div class="flex items-center justify-between pt-2 border-t border-primary/5">
+<span class="text-xs text-slate-400">2023.11.15 작성됨</span>
+<div class="flex gap-2">
+<button class="flex items-center gap-1 rounded-lg bg-primary/5 px-3 py-1.5 text-sm font-semibold text-primary transition-colors hover:bg-primary/10 border border-primary/20">
+<span class="material-symbols-outlined text-base">edit_note</span>
+                                        수정
+                                    </button>
+<button class="flex items-center gap-1 rounded-lg bg-red-50 px-3 py-1.5 text-sm font-semibold text-red-600 transition-colors hover:bg-red-100 border border-red-200">
+<span class="material-symbols-outlined text-base">delete</span>
+                                        삭제
+                                    </button>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Review Item 2 -->
+<div class="group relative rounded-2xl border border-primary/10 bg-white p-5 shadow-sm transition-all hover:border-primary/30 hover:shadow-md dark:bg-slate-900">
+<div class="flex flex-col gap-4 sm:flex-row sm:items-start">
+<div class="h-24 w-full shrink-0 overflow-hidden rounded-xl bg-primary/5 sm:w-24">
+<img class="h-full w-full object-cover" data-alt="Minimalist leather handbag in beige" src="https://placeholder.pics/svg/300"/>
+</div>
+<div class="flex flex-1 flex-col">
+<div class="mb-1 flex items-center justify-between">
+<span class="text-xs font-semibold uppercase tracking-wider text-primary">4인용 프리미엄 블랙 텐트</span>
+<div class="flex items-center gap-0.5 text-yellow-500">
+<span class="material-symbols-outlined text-sm">star</span>
+<span class="material-symbols-outlined text-sm">star</span>
+<span class="material-symbols-outlined text-sm">star</span>
+<span class="material-symbols-outlined text-sm">star</span>
+<span class="material-symbols-outlined text-sm text-slate-300">star</span>
+</div>
+</div>
+<h4 class="mb-2 font-bold text-slate-900 dark:text-slate-100 line-clamp-1">가죽 질감이 부드럽고 수납공간이 넉넉해요</h4>
+<p class="mb-4 text-sm text-slate-600 dark:text-slate-400 line-clamp-2">
+                                데일리로 들기 너무 좋습니다. 가방이 생각보다 가벼워서 어깨에 무리가 덜 가네요. 다만 색상이 화면보다는 약간 어두운 베이지 느낌입니다.
+                            </p>
+<div class="flex items-center justify-between pt-2 border-t border-primary/5">
+<span class="text-xs text-slate-400">2023.10.28 작성됨</span>
+<div class="flex gap-2">
+<button class="flex items-center gap-1 rounded-lg bg-primary/5 px-3 py-1.5 text-sm font-semibold text-primary transition-colors hover:bg-primary/10 border border-primary/20">
+<span class="material-symbols-outlined text-base">edit_note</span>
+                                        수정
+                                    </button>
+<button class="flex items-center gap-1 rounded-lg bg-red-50 px-3 py-1.5 text-sm font-semibold text-red-600 transition-colors hover:bg-red-100 border border-red-200">
+<span class="material-symbols-outlined text-base">delete</span>
+                                        삭제
+                                    </button>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Review Item 3 (No Image Example) -->
+<div class="group relative rounded-2xl border border-primary/10 bg-white p-5 shadow-sm transition-all hover:border-primary/30 hover:shadow-md dark:bg-slate-900">
+<div class="flex flex-col gap-4">
+<div class="flex flex-1 flex-col">
+<div class="mb-1 flex items-center justify-between">
+<span class="text-xs font-semibold uppercase tracking-wider text-primary">4인용 프리미엄 블랙 텐트</span>
+<div class="flex items-center gap-0.5 text-yellow-500">
+<span class="material-symbols-outlined text-sm">star</span>
+<span class="material-symbols-outlined text-sm">star</span>
+<span class="material-symbols-outlined text-sm text-slate-300">star</span>
+<span class="material-symbols-outlined text-sm text-slate-300">star</span>
+<span class="material-symbols-outlined text-sm text-slate-300">star</span>
+</div>
+</div>
+<h4 class="mb-2 font-bold text-slate-900 dark:text-slate-100 line-clamp-1">사이즈가 조금 작게 나온 것 같아요</h4>
+<p class="mb-4 text-sm text-slate-600 dark:text-slate-400 line-clamp-2">
+                                재질은 정말 부드럽고 좋은데, 평소 L 입으시는 분들은 XL 사야할 것 같습니다. 교환하기 귀찮아서 그냥 입으려구요.
+                            </p>
+<div class="flex items-center justify-between pt-2 border-t border-primary/5">
+<span class="text-xs text-slate-400">2023.09.12 작성됨</span>
+<div class="flex gap-2">
+<button class="flex items-center gap-1 rounded-lg bg-primary/5 px-3 py-1.5 text-sm font-semibold text-primary transition-colors hover:bg-primary/10 border border-primary/20">
+<span class="material-symbols-outlined text-base">edit_note</span>
+                                        수정
+                                    </button>
+<button class="flex items-center gap-1 rounded-lg bg-red-50 px-3 py-1.5 text-sm font-semibold text-red-600 transition-colors hover:bg-red-100 border border-red-200">
+<span class="material-symbols-outlined text-base">delete</span>
+                                        삭제
+                                    </button>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Pagination -->
+<div class="flex justify-center py-8">
+<nav class="flex items-center gap-2">
+<button class="flex h-10 w-10 items-center justify-center rounded-lg border border-primary/10 bg-white text-slate-400 hover:text-primary dark:bg-slate-900">
+<span class="material-symbols-outlined">chevron_left</span>
+</button>
+<button class="h-10 w-10 rounded-lg bg-primary text-white font-bold">1</button>
+<button class="h-10 w-10 rounded-lg bg-white border border-primary/10 text-slate-600 hover:bg-primary/5 dark:bg-slate-900 dark:text-slate-400">2</button>
+<button class="h-10 w-10 rounded-lg bg-white border border-primary/10 text-slate-600 hover:bg-primary/5 dark:bg-slate-900 dark:text-slate-400">3</button>
+<button class="flex h-10 w-10 items-center justify-center rounded-lg border border-primary/10 bg-white text-slate-400 hover:text-primary dark:bg-slate-900">
+<span class="material-symbols-outlined">chevron_right</span>
+</button>
+</nav>
+</div>
+</section>
+</main>
+<!-- Floating Chatbot Button -->
+<div class="fixed bottom-8 right-8 z-[60]">
+<button class="group relative flex h-14 w-14 items-center justify-center rounded-full bg-primary text-white shadow-2xl transition-transform hover:scale-110 active:scale-95">
+<span class="material-symbols-outlined text-3xl">smart_toy</span>
+<div class="absolute -top-12 right-0 hidden whitespace-nowrap rounded-lg bg-slate-900 px-3 py-2 text-xs text-white group-hover:block dark:bg-primary">
+                무엇을 도와드릴까요?
+                <div class="absolute -bottom-1 right-5 h-2 w-2 rotate-45 bg-slate-900 dark:bg-primary"></div>
+</div>
+</button>
+</div>
+</div>
+</body></html>

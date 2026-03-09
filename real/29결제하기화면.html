@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+
+<html lang="ko"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#2c5926",
+                        "background-light": "#f6f7f6",
+                        "background-dark": "#161d15",
+                    },
+                    fontFamily: {
+                        "display": ["Plus Jakarta Sans", "Noto Sans KR", "sans-serif"]
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                },
+            },
+        }
+    </script>
+<title>Forest Haven - 결제하기</title>
+</head>
+<body class="bg-background-light dark:bg-background-dark font-display text-slate-900 dark:text-slate-100">
+<div class="relative flex min-h-screen flex-col overflow-x-hidden">
+<header class="sticky top-0 z-50 w-full border-b border-primary/10 bg-white/80 dark:bg-background-dark/80 backdrop-blur-md">
+<div class="mx-auto flex max-w-7xl items-center justify-between px-6 py-4">
+<div class="flex items-center gap-3">
+<div class="flex h-10 w-10 items-center justify-center rounded-xl bg-primary text-white">
+<span class="material-symbols-outlined">forest</span>
+</div>
+<h1 class="text-xl font-bold tracking-tight text-primary">Forest Haven</h1>
+</div>
+<div class="flex items-center gap-4">
+<button class="flex h-10 w-10 items-center justify-center rounded-full bg-primary/10 text-primary transition-colors hover:bg-primary/20">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+<div class="h-10 w-10 overflow-hidden rounded-full border-2 border-primary/20">
+<img class="h-full w-full object-cover" data-alt="사용자 프로필 이미지" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAyiCIj6R7XqlOfL4Z8HUlnwNDzRM8e6rEr96XrYRQlNfWKe7q_UVtxTVLY_yswmpKuJFguPF44WJo88oNkD8sjo9I-4EbPtl4G4B4g3Xg84yotJ-JwbyoLmI7ywtlzsjbf04K2fxIAj5HtR0gb5yBbGZOex0K8Qk0PSA_HU6Y8UFiGKQ4HhGJwAnxiEZIJRTIcx09RyxijilceFfHUeODRx-7SExGGfxe_BGg7r13WvdfrHzzzNNqH_Pa3PMV6pZwVrY3TXD_cTkvn"/>
+</div>
+</div>
+</div>
+</header>
+<main class="mx-auto w-full max-w-7xl flex-grow px-6 py-8">
+<div class="mb-8">
+<h2 class="text-3xl font-bold text-slate-900 dark:text-slate-50">결제하기</h2>
+<p class="mt-2 text-slate-600 dark:text-slate-400">예약 내역을 확인하고 결제 수단을 선택해 주세요.</p>
+</div>
+<div class="grid grid-cols-1 gap-8 lg:grid-cols-12">
+<div class="lg:col-span-7 space-y-6">
+<section class="rounded-2xl border border-primary/10 bg-white p-6 shadow-sm dark:bg-slate-900/50">
+<h3 class="mb-5 text-lg font-bold flex items-center gap-2">
+<span class="material-symbols-outlined text-primary">receipt_long</span>
+                            예약 요약
+                        </h3>
+<div class="flex flex-col gap-6 sm:flex-row">
+<div class="h-40 w-full overflow-hidden rounded-xl sm:w-56">
+<img class="h-full w-full object-cover" data-alt="숲 속 캠핑장 덱 A-1 전경" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBZ4ctAyqdw3ME68w9psGPbwAVD14PaaoeBGrbRbNFxrFN2YcW-g1QQzfIMLRioBkI7105rTyTwUUq64f2q6MQS-SD_fSYycpVdyxoIjiZOPEp5rH_WjNTOybUszI_o0tgUO_Oc4UYV7CTKDTzKWsCQyDG8usppaiAn_TkuzWbQouHSr796L-kKx-Fe12JOu5yitFjZqQuEiT1HZpCweW4Cr3a1NnY9SLsLcPr21Ws8EkCpWrO3l-b_SwX9cvHl-DFq0yjgzHbkgML0"/>
+</div>
+<div class="flex flex-1 flex-col justify-between py-1">
+<div>
+<span class="inline-block rounded-full bg-primary/10 px-3 py-1 text-xs font-semibold text-primary mb-2">프리미엄 사이트</span>
+<h4 class="text-xl font-bold">A-1 Deck (포레스트 뷰)</h4>
+<div class="mt-3 space-y-2">
+<div class="flex items-center gap-2 text-sm text-slate-600 dark:text-slate-400">
+<span class="material-symbols-outlined text-base">calendar_today</span>
+<span>2024.05.24(금) - 2024.05.25(토) (1박)</span>
+</div>
+<div class="flex items-center gap-2 text-sm text-slate-600 dark:text-slate-400">
+<span class="material-symbols-outlined text-base">group</span>
+<span>성인 2명</span>
+</div>
+</div>
+</div>
+<div class="mt-4 flex items-baseline justify-between border-t border-slate-100 pt-4 dark:border-slate-800">
+<span class="text-sm font-medium text-slate-500">총 결제 금액</span>
+<span class="text-2xl font-bold text-primary">150,000 KRW</span>
+</div>
+</div>
+</div>
+</section>
+<section class="rounded-2xl border border-primary/10 bg-white p-6 shadow-sm dark:bg-slate-900/50">
+<h3 class="mb-5 text-lg font-bold flex items-center gap-2">
+<span class="material-symbols-outlined text-primary">verified_user</span>
+                            약관 동의
+                        </h3>
+<div class="space-y-4">
+<label class="flex items-start gap-3 rounded-xl border border-slate-100 p-4 transition-colors hover:bg-slate-50 dark:border-slate-800 dark:hover:bg-slate-800/50">
+<input checked="" class="mt-1 h-5 w-5 rounded border-slate-300 text-primary focus:ring-primary" type="checkbox"/>
+<div class="text-sm">
+<p class="font-bold text-slate-900 dark:text-slate-100">전체 약관 동의</p>
+<p class="text-slate-500">아래 모든 항목에 동의합니다.</p>
+</div>
+</label>
+<div class="ml-2 space-y-3 px-2">
+<label class="flex items-center justify-between text-sm">
+<div class="flex items-center gap-3">
+<input checked="" class="h-4 w-4 rounded border-slate-300 text-primary focus:ring-primary" type="checkbox"/>
+<span class="text-slate-600 dark:text-slate-400">[필수] 이용 약관 동의</span>
+</div>
+<button class="text-xs text-slate-400 underline">보기</button>
+</label>
+<label class="flex items-center justify-between text-sm">
+<div class="flex items-center gap-3">
+<input checked="" class="h-4 w-4 rounded border-slate-300 text-primary focus:ring-primary" type="checkbox"/>
+<span class="text-slate-600 dark:text-slate-400">[필수] 개인정보 수집 및 이용 동의</span>
+</div>
+<button class="text-xs text-slate-400 underline">보기</button>
+</label>
+<label class="flex items-center justify-between text-sm">
+<div class="flex items-center gap-3">
+<input checked="" class="h-4 w-4 rounded border-slate-300 text-primary focus:ring-primary" type="checkbox"/>
+<span class="text-slate-600 dark:text-slate-400">[필수] 취소 및 환불 규정 동의</span>
+</div>
+<button class="text-xs text-slate-400 underline">보기</button>
+</label>
+</div>
+</div>
+</section>
+</div>
+<div class="lg:col-span-5">
+<div class="sticky top-24 space-y-6">
+<section class="rounded-2xl border border-primary/10 bg-white p-6 shadow-sm dark:bg-slate-900/50">
+<h3 class="mb-5 text-lg font-bold flex items-center gap-2">
+<span class="material-symbols-outlined text-primary">account_balance_wallet</span>
+                                결제 수단
+                            </h3>
+<div class="grid grid-cols-1 gap-3">
+<label class="relative flex cursor-pointer items-center gap-4 rounded-xl border-2 border-primary bg-primary/5 p-4 transition-all">
+<input checked="" class="hidden" name="payment" type="radio"/>
+<span class="material-symbols-outlined text-primary">credit_card</span>
+<div class="flex-1">
+<p class="font-bold text-slate-900 dark:text-slate-100">신용/체크카드</p>
+<p class="text-xs text-slate-500">일반 신용카드 결제</p>
+</div>
+<div class="flex h-5 w-5 items-center justify-center rounded-full bg-primary text-white">
+<span class="material-symbols-outlined text-[14px]">check</span>
+</div>
+</label>
+<label class="relative flex cursor-pointer items-center gap-4 rounded-xl border-2 border-slate-100 p-4 transition-all hover:bg-slate-50 dark:border-slate-800 dark:hover:bg-slate-800/50">
+<input class="hidden" name="payment" type="radio"/>
+<span class="material-symbols-outlined text-slate-400">account_balance</span>
+<div class="flex-1">
+<p class="font-bold text-slate-900 dark:text-slate-100">무통장 입금</p>
+<p class="text-xs text-slate-500">가상계좌 발급</p>
+</div>
+</label>
+<label class="relative flex cursor-pointer items-center gap-4 rounded-xl border-2 border-slate-100 p-4 transition-all hover:bg-slate-50 dark:border-slate-800 dark:hover:bg-slate-800/50">
+<input class="hidden" name="payment" type="radio"/>
+<div class="flex h-6 w-6 items-center justify-center rounded bg-[#FAE100] text-[#3C1E1E]">
+<span class="text-[10px] font-black italic">TALK</span>
+</div>
+<div class="flex-1">
+<p class="font-bold text-slate-900 dark:text-slate-100">카카오페이 / 네이버페이</p>
+<p class="text-xs text-slate-500">간편결제 서비스</p>
+</div>
+</label>
+</div>
+<div class="mt-8">
+<div class="flex justify-between py-2 text-slate-600 dark:text-slate-400">
+<span>객실 금액</span>
+<span>150,000 KRW</span>
+</div>
+<div class="flex justify-between py-2 text-slate-600 dark:text-slate-400">
+<span>할인 금액</span>
+<span class="text-primary">- 0 KRW</span>
+</div>
+<div class="mt-4 flex items-center justify-between border-t border-slate-100 pt-4 dark:border-slate-800">
+<span class="text-lg font-bold">최종 결제 금액</span>
+<span class="text-2xl font-extrabold text-primary">150,000 KRW</span>
+</div>
+<button class="mt-8 w-full rounded-xl bg-primary py-4 text-center text-lg font-bold text-white shadow-lg shadow-primary/20 transition-transform active:scale-[0.98]">
+                                    150,000 KRW 결제하기
+                                </button>
+<p class="mt-4 text-center text-xs text-slate-400">
+                                    상기 결제 내역을 확인하였으며 결제에 동의합니다.
+                                </p>
+</div>
+</section>
+</div>
+</div>
+</div>
+</main>
+<button class="fixed bottom-6 right-6 flex h-14 w-14 items-center justify-center rounded-full bg-primary text-white shadow-2xl transition-transform hover:scale-110 active:scale-95 z-50">
+<span class="material-symbols-outlined text-3xl">chat_bubble</span>
+</button>
+<footer class="mt-12 bg-white px-6 py-12 dark:bg-slate-950">
+<div class="mx-auto max-w-7xl">
+<div class="grid grid-cols-1 gap-8 md:grid-cols-4">
+<div class="col-span-1 md:col-span-2">
+<div class="flex items-center gap-2 text-primary">
+<span class="material-symbols-outlined">forest</span>
+<span class="text-lg font-bold">Forest Haven</span>
+</div>
+<p class="mt-4 text-sm text-slate-500 leading-relaxed max-w-sm">
+                            자연 속에서 온전한 휴식을 경험하세요. 포레스트 헤이븐은 당신에게 잊지 못할 숲 속의 밤을 선사합니다.
+                        </p>
+</div>
+<div>
+<h4 class="mb-4 text-sm font-bold uppercase tracking-wider text-slate-900 dark:text-slate-100">고객 지원</h4>
+<ul class="space-y-2 text-sm text-slate-500">
+<li><a class="hover:text-primary" href="#">공지사항</a></li>
+<li><a class="hover:text-primary" href="#">자주 묻는 질문</a></li>
+<li><a class="hover:text-primary" href="#">1:1 문의</a></li>
+</ul>
+</div>
+<div>
+<h4 class="mb-4 text-sm font-bold uppercase tracking-wider text-slate-900 dark:text-slate-100">소셜 미디어</h4>
+<div class="flex gap-4">
+<a class="text-slate-400 hover:text-primary" href="#"><span class="material-symbols-outlined">public</span></a>
+<a class="text-slate-400 hover:text-primary" href="#"><span class="material-symbols-outlined">camera</span></a>
+<a class="text-slate-400 hover:text-primary" href="#"><span class="material-symbols-outlined">alternate_email</span></a>
+</div>
+</div>
+</div>
+<div class="mt-12 border-t border-slate-100 pt-8 text-center text-xs text-slate-400 dark:border-slate-800">
+                    © 2024 Forest Haven. All rights reserved.
+                </div>
+</div>
+</footer>
+</div>
+</body></html>

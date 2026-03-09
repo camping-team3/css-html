@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="utf-8"/>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+    <title>리뷰 작성하기 - Forest Haven</title>
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Google Fonts & Icons -->
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet"/>
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+    <!-- Common CSS -->
+    <link href="css/common.css" rel="stylesheet"/>
+    <!-- Page Specific CSS -->
+    <link href="css/11리뷰작성.css" rel="stylesheet"/>
+</head>
+<body class="bg-light">
+    <div class="fh-wrapper">
+        <!-- Top Navigation Bar -->
+        <header class="fh-navbar">
+            <div class="navbar-brand">
+                <div class="brand-icon">
+                    <span class="material-symbols-outlined">forest</span>
+                </div>
+                <h2 class="brand-name">Forest Haven</h2>
+            </div>
+            <div class="navbar-actions">
+                <button class="btn-icon"><span class="material-symbols-outlined">notifications</span></button>
+                <div class="user-avatar shadow-sm">
+                    <img src="https://lh3.googleusercontent.com/aida-public/AB6AXuBp9H6vy-qyDkvC1n1lekWfwhWTV7T-6TM1Sd0exlI3AU4-ixeFLWjjr0qlC_7qRSQusNCiaMyyNXFMqy8IiACCqFJMMQYvytcbw76-A_SrT6-3rDhpZC2tTQMeClfox5E7ppr4ZII1ZrzIBOn6OZDfbkAinGRO99MFlEv-mqekANn7Zw6CH2Z7t6pxTC0ITa1KnS1rTZW69TufksohlbG_yprW0juX2_FNHnFIIbLkRM-RCODa8J6jCkfVhUcEWvntPTU0hvSmq-oZ" alt="User Avatar">
+                </div>
+            </div>
+        </header>
+
+        <div class="container py-5">
+            <div class="row g-4">
+                <!-- Sidebar -->
+                <aside class="col-lg-3 d-none d-lg-block">
+                    <div class="fh-card p-4 shadow-sm border-0">
+                        <div class="fh-profile-card">
+                            <div class="profile-section">
+                                <div class="profile-img">
+                                    <img src="https://lh3.googleusercontent.com/aida-public/AB6AXuCXBiI9UyqUj5QWlq1BfRXcJX-uRqToh13bjR1MzmGRUTV9XcsunbsmUUXg_4-GkzZF7iG2MDWpp-4J_IfmbGh3EomWiOAJk_-Cc653lm58D25tkQ72hljNNS_6LE_OE5_pGDxHofEr44mAC8k64XfbqORg1bzfQ9TbAgqwjF3l-VDGEg_asi2r5aROQvfH-H1MJ-y7lRHyZar9FKJrcL_F22pQc-iGdXEzed8eziJo5uKtd4-8LIdgHze1OsRyb13T40M4VJLtJFnY" alt="Profile">
+                                </div>
+                                <div class="profile-info">
+                                    <h3>김철수님</h3>
+                                    <p class="small fw-bold text-primary">실버 등급</p>
+                                </div>
+                            </div>
+                        </div>
+                        <nav class="fh-sidebar-nav">
+                            <a href="#" class="nav-item">
+                                <span class="material-symbols-outlined">person</span>
+                                <span>회원 정보</span>
+                            </a>
+                            <a href="04마이페이지_예약내역.html" class="nav-item">
+                                <span class="material-symbols-outlined">calendar_today</span>
+                                <span>예약 내역</span>
+                            </a>
+                            <a href="#" class="nav-item">
+                                <span class="material-symbols-outlined">contact_support</span>
+                                <span>나의 문의</span>
+                            </a>
+                            <a href="28내가적은리뷰.html" class="nav-item active">
+                                <span class="material-symbols-outlined">reviews</span>
+                                <span>나의 리뷰</span>
+                            </a>
+                        </nav>
+                    </div>
+                </aside>
+
+                <!-- Main Content -->
+                <main class="col-lg-9">
+                    <h1 class="display-6 fw-bold text-dark mb-4 px-2">리뷰 작성하기</h1>
+                    
+                    <div class="fh-card shadow-sm border-0 p-4 p-md-5">
+                        <!-- Unit Info -->
+                        <div class="bg-light bg-opacity-50 p-4 rounded-4 d-flex align-items-center gap-4 mb-5 border border-secondary border-opacity-10">
+                            <img src="https://lh3.googleusercontent.com/aida-public/AB6AXuA_4lpVhRh_fC7s176KoeKxzxjmDeV4PI0CmXFEDOiUk-_4BVklrL16ex8GISK3RjLCdQz6WzcChQVHSIFteiOU7x2Rt9zKDejsltgC0azDjecZFbOltpC1qLOatBfmVZAzTauApMJKIn3SBgbnNJW8m1NhZKF1vD3DNnbvnZcLepVCDzIjOppZihrTMpaUM3P8YPJhT2UZ2Ioce2adom1IJQjJL18xDqA-36kmd_3jWm61Gv1ODemCR2Vq5ZpUPGvvRz18h9Q4G4hC" alt="Unit" class="rounded-3 shadow-sm" style="width: 120px; height: 80px; object-fit: cover;">
+                            <div>
+                                <span class="stat-label mb-1">이용 시설</span>
+                                <h4 class="h5 fw-bold text-dark m-0">A-1 데크</h4>
+                                <p class="text-secondary small m-0 fw-medium">2023.10.15 - 2023.10.17 이용</p>
+                            </div>
+                        </div>
+
+                        <!-- Rating -->
+                        <div class="mb-5">
+                            <label class="form-label fw-bold text-dark small mb-3">별점 선택</label>
+                            <div class="star-rating">
+                                <span class="material-symbols-outlined filled">star</span>
+                                <span class="material-symbols-outlined filled">star</span>
+                                <span class="material-symbols-outlined filled">star</span>
+                                <span class="material-symbols-outlined filled">star</span>
+                                <span class="material-symbols-outlined opacity-25">star</span>
+                            </div>
+                        </div>
+
+                        <!-- Title Input -->
+                        <div class="mb-5">
+                            <label class="form-label fw-bold text-dark small mb-2" for="review-title">제목</label>
+                            <input type="text" id="review-title" class="form-control py-3 shadow-none border-secondary border-opacity-25 bg-light bg-opacity-50 fs-6" placeholder="제목을 입력해 주세요">
+                        </div>
+
+                        <!-- Content Editor -->
+                        <div class="mb-5">
+                            <label class="form-label fw-bold text-dark small mb-2">리뷰 내용</label>
+                            <div class="fh-editor-container bg-light bg-opacity-50 shadow-sm border-secondary border-opacity-25">
+                                <div class="fh-editor-toolbar bg-white">
+                                    <button class="btn btn-icon btn-sm"><span class="material-symbols-outlined fs-6">format_bold</span></button>
+                                    <button class="btn btn-icon btn-sm"><span class="material-symbols-outlined fs-6">format_italic</span></button>
+                                    <button class="btn btn-icon btn-sm"><span class="material-symbols-outlined fs-6">format_underlined</span></button>
+                                    <div class="vr mx-2 opacity-10"></div>
+                                    <button class="btn btn-icon btn-sm"><span class="material-symbols-outlined fs-6">format_list_bulleted</span></button>
+                                    <button class="btn btn-icon btn-sm"><span class="material-symbols-outlined fs-6">format_list_numbered</span></button>
+                                </div>
+                                <textarea class="fh-editor-content p-4 border-0 bg-transparent fs-6" rows="10" placeholder="캠핑장에서의 즐거웠던 추억을 공유해 주세요!"></textarea>
+                            </div>
+                        </div>
+
+                        <!-- Photo Upload -->
+                        <div class="mb-5">
+                            <label class="form-label fw-bold text-dark small mb-3">사진 첨부 (최대 3장)</label>
+                            <div class="d-flex flex-wrap gap-4">
+                                <div class="photo-upload-box">
+                                    <span class="material-symbols-outlined text-secondary fs-1 mb-1">add_a_photo</span>
+                                    <span class="small fw-bold text-secondary" style="font-size: 0.65rem;">사진 업로드</span>
+                                </div>
+                                <div class="photo-preview shadow-sm" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuDgpy8FSQev2aGuvF5PZn-o4h4Qq1y2eXI8Sk4uJ_G18akMo5q57Skv20ip7KFFD2CEiNcTBjJacU7yJyIA7KYNvTGU1GQg9IHANbuACiQYek-42D0CfgC3f7tvyg9V49u0IkZduUmP0Xu5gvEMEvNkaDBaPx_iDqvVAhxEN9Tk09pvUhUXnIibMG1y2N9W_trPPapHQCXZzZv82IcF0enYuSJThkpjHHyChWPAS1kos4uSbSTNWu46o2KNMajMqpVYxR8rS967tmDU');">
+                                    <button class="photo-remove-btn"><span class="material-symbols-outlined fs-6">close</span></button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Action Buttons -->
+                        <div class="d-flex gap-3 pt-4 border-top border-secondary border-opacity-10 mt-5">
+                            <button class="btn btn-primary flex-grow-1 py-3.5 fw-bold shadow-md border-0">등록하기</button>
+                            <button onclick="history.back()" class="btn btn-light px-5 py-3.5 fw-bold text-secondary border border-secondary border-opacity-10 bg-white">취소</button>
+                        </div>
+                    </div>
+                </main>
+            </div>
+        </div>
+
+        <!-- Floating Chatbot Button -->
+        <button class="btn-chatbot shadow-lg border-0">
+            <span class="material-symbols-outlined fs-2">chat_bubble</span>
+        </button>
+    </div>
+</body>
+</html>

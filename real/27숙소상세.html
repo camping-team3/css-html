@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+
+<html lang="ko"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#2c5926",
+                        "background-light": "#f6f7f6",
+                        "background-dark": "#161d15",
+                    },
+                    fontFamily: {
+                        "display": ["Plus Jakarta Sans", "Noto Sans KR", "sans-serif"]
+                    },
+                    borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+                },
+            },
+        }
+    </script>
+<style>
+        body { font-family: 'Plus Jakarta Sans', 'Noto Sans KR', sans-serif; }
+        .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24; }
+        .tooltip:hover .tooltip-text { visibility: visible; opacity: 1; }
+    </style>
+<style>
+    .carousel-container { position: relative; width: 100%; overflow: hidden; border-radius: 0.75rem; aspect-ratio: 16 / 9; }
+    .carousel-track { display: flex; transition: transform 0.5s ease-in-out; height: 100%; }
+    .carousel-slide { min-width: 100%; height: 100%; object-fit: cover; }
+    .carousel-btn { position: absolute; top: 50%; transform: translateY(-50%); background: rgba(255,255,255,0.2); backdrop-filter: blur(4px); color: white; border-radius: 50%; width: 40px; height: 40px; display: flex; items-center justify-center; transition: all 0.2s; z-index: 10; }
+    .carousel-btn:hover { background: rgba(255,255,255,0.4); }
+    .carousel-dots { position: absolute; bottom: 16px; left: 50%; transform: translateX(-50%); display: flex; gap: 8px; z-index: 10; }
+    .carousel-dot { width: 8px; height: 8px; border-radius: 50%; background: rgba(255,255,255,0.5); cursor: pointer; transition: all 0.2s; }
+    .carousel-dot.active { background: white; width: 24px; border-radius: 4px; }
+</style></head>
+<body class="bg-background-light dark:bg-background-dark text-slate-900 dark:text-slate-100">
+<div class="relative flex h-auto min-h-screen w-full flex-col group/design-root overflow-x-hidden">
+<div class="layout-container flex h-full grow flex-col">
+<!-- Header -->
+<header class="flex items-center justify-between whitespace-nowrap border-b border-solid border-primary/10 px-6 py-4 sticky top-0 bg-background-light/80 backdrop-blur-md z-40">
+<div class="flex items-center gap-4 text-primary">
+<button class="p-1">
+<span class="material-symbols-outlined">arrow_back</span>
+</button>
+<h2 class="text-lg font-bold leading-tight tracking-tight">숙소 상세</h2>
+</div>
+<div class="flex gap-3">
+<button class="flex items-center justify-center rounded-lg h-10 w-10 bg-primary/10 text-primary">
+<span class="material-symbols-outlined text-[20px]">share</span>
+</button>
+<button class="flex items-center justify-center rounded-lg h-10 w-10 bg-primary/10 text-primary">
+<span class="material-symbols-outlined text-[20px]">favorite</span>
+</button>
+</div>
+</header>
+<main class="flex flex-1 justify-center py-5">
+<div class="layout-content-container flex flex-col max-w-[960px] flex-1 px-4">
+<!-- Hero Image Section -->
+<div class="@container">
+<div class="@[480px]:py-3">
+<div class="carousel-container shadow-lg">
+<div class="carousel-track">
+<img alt="Luxury camping deck view 1" class="carousel-slide" src="https://placeholder.pics/svg/300"/>
+<img alt="Luxury camping deck view 2" class="carousel-slide" src="https://placeholder.pics/svg/300"/>
+<img alt="Luxury camping deck view 3" class="carousel-slide" src="https://placeholder.pics/svg/300"/>
+</div>
+<button class="carousel-btn left-4">
+<span class="material-symbols-outlined">chevron_left</span>
+</button>
+<button class="carousel-btn right-4">
+<span class="material-symbols-outlined">chevron_right</span>
+</button>
+<div class="carousel-dots">
+<span class="carousel-dot active"></span>
+<span class="carousel-dot"></span>
+<span class="carousel-dot"></span>
+</div>
+</div>
+</div>
+</div>
+<!-- Room Info -->
+<div class="flex flex-wrap justify-between gap-3 py-6 border-b border-primary/10">
+<div class="flex min-w-72 flex-col gap-2">
+<h1 class="text-3xl font-black leading-tight tracking-tight text-primary">A-1 데크</h1>
+<p class="text-slate-600 dark:text-slate-400 text-base font-medium">탁 트인 전망과 프라이빗한 휴식 공간</p>
+</div>
+</div>
+<!-- Details Grid -->
+<div class="py-6 grid grid-cols-1 md:grid-cols-2 gap-4">
+<div class="flex justify-between items-center p-4 bg-white dark:bg-slate-800 rounded-xl border border-primary/5">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-primary">group</span>
+<p class="text-slate-500 text-sm font-medium">수용 인원</p>
+</div>
+<p class="text-slate-900 dark:text-slate-100 text-sm font-bold">기준 2인 / 최대 4인</p>
+</div>
+<div class="flex justify-between items-center p-4 bg-white dark:bg-slate-800 rounded-xl border border-primary/5">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-primary">payments</span>
+<p class="text-slate-500 text-sm font-medium">가격</p>
+</div>
+<p class="text-primary text-sm font-bold">150,000원 ~</p>
+</div>
+</div>
+<!-- Amenities -->
+<div class="py-6">
+<h2 class="text-xl font-bold leading-tight mb-4 flex items-center gap-2">
+<span class="material-symbols-outlined">grid_view</span> 편의 시설
+                    </h2>
+<div class="flex flex-wrap gap-2">
+<span class="px-3 py-1.5 bg-primary/5 text-primary rounded-full text-sm font-medium">와이파이</span>
+<span class="px-3 py-1.5 bg-primary/5 text-primary rounded-full text-sm font-medium">에어컨</span>
+<span class="px-3 py-1.5 bg-primary/5 text-primary rounded-full text-sm font-medium">전용 데크</span>
+<span class="px-3 py-1.5 bg-primary/5 text-primary rounded-full text-sm font-medium">바비큐 그릴</span>
+<span class="px-3 py-1.5 bg-primary/5 text-primary rounded-full text-sm font-medium">전기차 충전</span>
+</div>
+</div>
+<!-- Reviews Section -->
+<div class="py-8 border-t border-primary/10">
+<div class="flex items-center justify-between mb-6">
+<h2 class="text-xl font-bold leading-tight flex items-center gap-2">
+<span class="material-symbols-outlined">rate_review</span> 이용 후기 <span class="text-primary text-sm">24</span>
+</h2>
+<!-- Disabled Review Button with Tooltip -->
+<div class="relative group tooltip">
+<button class="px-4 py-2 bg-slate-200 dark:bg-slate-700 text-slate-400 cursor-not-allowed rounded-lg text-sm font-bold flex items-center gap-2"><span class="material-symbols-outlined text-sm">edit</span> 후기 작성</button>
+<span class="tooltip-text invisible opacity-0 absolute bottom-full mb-2 left-1/2 -translate-x-1/2 w-64 bg-slate-800 text-white text-xs py-2 px-3 rounded text-center transition-all duration-200 z-50">이용 완료 고객만 마이페이지에서 작성 가능합니다<span class="absolute top-full left-1/2 -translate-x-1/2 border-8 border-transparent border-t-slate-800"></span></span>
+</div>
+</div>
+<!-- Review List -->
+<div class="space-y-6">
+<!-- Review Item 1 -->
+<div class="flex flex-col gap-3 p-5 bg-white dark:bg-slate-800 rounded-xl shadow-sm border border-primary/5">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full bg-cover bg-center" data-alt="사용자 프로필 이미지" style="background-image: url('https://placeholder.pics/svg/300');"></div>
+<div>
+<p class="font-bold text-sm">김*준</p>
+<div class="flex text-yellow-500">
+<span class="material-symbols-outlined text-xs fill-1">star</span>
+<span class="material-symbols-outlined text-xs fill-1">star</span>
+<span class="material-symbols-outlined text-xs fill-1">star</span>
+<span class="material-symbols-outlined text-xs fill-1">star</span>
+<span class="material-symbols-outlined text-xs fill-1">star</span>
+</div>
+</div>
+</div>
+<span class="text-slate-400 text-xs">2023.10.24</span>
+</div>
+<p class="text-slate-700 dark:text-slate-300 text-sm leading-relaxed">데크가 정말 넓고 뷰가 환상적입니다. 아침에 안개 낀 산 풍경을 보면서 커피 한 잔 하니 세상 행복하네요. 시설도 깨끗하게 잘 관리되어 있습니다.</p>
+<div class="flex gap-2 overflow-x-auto pb-2">
+<img alt="Review photo 1" class="w-20 h-20 rounded-lg object-cover" data-alt="리뷰 사진 산 풍경" src="https://placeholder.pics/svg/300"/>
+<img alt="Review photo 2" class="w-20 h-20 rounded-lg object-cover" data-alt="리뷰 사진 데크 내부" src="https://placeholder.pics/svg/300"/>
+</div>
+</div>
+<!-- Review Item 2 -->
+<div class="flex flex-col gap-3 p-5 bg-white dark:bg-slate-800 rounded-xl shadow-sm border border-primary/5">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full bg-cover bg-center" data-alt="사용자 프로필 이미지" style="background-image: url('https://placeholder.pics/svg/300');"></div>
+<div>
+<p class="font-bold text-sm">이*영</p>
+<div class="flex text-yellow-500">
+<span class="material-symbols-outlined text-xs fill-1">star</span>
+<span class="material-symbols-outlined text-xs fill-1">star</span>
+<span class="material-symbols-outlined text-xs fill-1">star</span>
+<span class="material-symbols-outlined text-xs fill-1">star</span>
+<span class="material-symbols-outlined text-xs">star</span>
+</div>
+</div>
+</div>
+<span class="text-slate-400 text-xs">2023.10.15</span>
+</div>
+<p class="text-slate-700 dark:text-slate-300 text-sm leading-relaxed">프라이빗한 느낌이 너무 좋았어요. 조용하게 힐링하고 싶은 분들께 강력 추천합니다! 밤에 별이 정말 많이 보여서 낭만적이었어요.</p>
+</div>
+</div>
+</div>
+<!-- Spacer for fixed bottom button -->
+<div class="h-24"></div>
+</div>
+</main>
+<!-- Bottom Fixed Button Area -->
+<div class="fixed bottom-0 left-0 right-0 bg-white/80 dark:bg-slate-900/80 backdrop-blur-md border-t border-primary/10 p-4 z-50">
+<div class="max-w-[960px] mx-auto flex gap-4 items-center">
+<div class="flex flex-col">
+<span class="text-xs text-slate-500">1박 요금</span>
+<span class="text-xl font-black text-primary">150,000원~</span>
+</div>
+<button class="flex-1 bg-primary hover:bg-primary/90 text-white rounded-xl h-14 font-bold text-lg transition-colors shadow-lg">
+                    예약하기
+                </button>
+</div>
+</div>
+<!-- Floating Chatbot Button -->
+<button class="fixed bottom-28 right-6 w-14 h-14 bg-primary text-white rounded-full shadow-2xl flex items-center justify-center z-50 transition-transform hover:scale-110">
+<span class="material-symbols-outlined text-[28px]">smart_toy</span>
+</button>
+</div>
+</div>
+</body></html>

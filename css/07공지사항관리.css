@@ -1,0 +1,34 @@
+/* 07공지사항관리.css - Admin Notice Management */
+
+.admin-tabs {
+    display: flex;
+    gap: 1rem;
+    border-bottom: 1px solid var(--fh-border);
+    margin-bottom: 2rem;
+}
+
+.admin-tab-item {
+    padding: 1rem 1.5rem;
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: var(--fh-text-muted);
+    cursor: pointer;
+    border-bottom: 2px solid transparent;
+    transition: all 0.2s;
+}
+
+.admin-tab-item:hover {
+    color: var(--fh-primary);
+}
+
+.admin-tab-item.active {
+    color: var(--fh-primary);
+    border-bottom-color: var(--fh-primary);
+}
+
+.pin-icon {
+    font-size: 14px;
+    vertical-align: middle;
+    margin-left: 0.25rem;
+    color: var(--fh-primary);
+}

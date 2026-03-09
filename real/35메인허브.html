@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+
+<html lang="ko"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#2c5926",
+                        "background-light": "#f6f7f6",
+                        "background-dark": "#161d15",
+                    },
+                    fontFamily: {
+                        "display": ["Plus Jakarta Sans", "sans-serif"]
+                    },
+                    borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+                },
+            },
+        }
+    </script>
+<title>Forest Haven - 숲속의 휴식</title>
+</head>
+<body class="bg-background-light dark:bg-background-dark font-display text-slate-900 dark:text-slate-100 transition-colors duration-300">
+<div class="relative flex min-h-screen w-full flex-col overflow-x-hidden">
+<!-- Top Navigation Bar -->
+<header class="sticky top-0 z-50 w-full border-b border-primary/10 bg-background-light/80 dark:bg-background-dark/80 backdrop-blur-md">
+<div class="mx-auto flex max-w-7xl items-center justify-between px-4 py-4 md:px-8">
+<div class="flex items-center gap-2">
+<div class="flex h-10 w-10 items-center justify-center rounded-lg bg-primary text-white">
+<span class="material-symbols-outlined" style="">forest</span>
+</div>
+<h1 class="text-xl font-extrabold tracking-tight text-primary dark:text-primary/90" style="">Forest Haven</h1>
+</div>
+<nav class="hidden items-center gap-8 md:flex"><a class="text-sm font-semibold hover:text-primary transition-colors" href="#" style="">리뷰</a>
+<a class="text-sm font-semibold hover:text-primary transition-colors" href="#" style="">포토갤러리</a>
+<a class="text-sm font-semibold hover:text-primary transition-colors" href="#" style="">QnA</a>
+<a class="text-sm font-semibold hover:text-primary transition-colors" href="#" style="">예약하기</a></nav>
+<div class="flex items-center gap-4">
+<button class="rounded-lg bg-primary px-5 py-2.5 text-sm font-bold text-white shadow-lg shadow-primary/20 hover:bg-primary/90 transition-all" style="">
+                        로그인/회원가입
+                    </button>
+</div>
+</div>
+</header>
+<main class="flex-grow">
+<!-- Hero Banner -->
+<section class="relative px-4 py-6 md:px-8">
+<div class="relative h-[500px] w-full overflow-hidden rounded-xl bg-cover bg-center md:h-[600px]" data-alt="Peaceful camping tents in a lush green forest morning" style='background-image: linear-gradient(rgba(0, 0, 0, 0.2), rgba(0, 0, 0, 0.6)), url("https://lh3.googleusercontent.com/aida-public/AB6AXuAUYJDRHg382aRAR6yDQAkWM6NRxtjq_aLExtaXGen9-iPJXGUX4pRy4sFS0ALOzSPZedWEK7bsfWCwl29eA28UTkC57BNMxAwT2Q7iHwOWzhHNb9m_oBCnvGupFepwcWvwDIoY6g4D5-nDPLRElHNp3GUeBP2l8kEUKsAARmffK0oRGi9FkiLumFDRopi3D2-IGguvFeqlAXPiBbzSlalxAYt15C4lHV60BLaQlVbECYxmKOncP9_9wgbVecp_CwifvlrB3HBsLwNL");'>
+<div class="flex h-full flex-col items-center justify-center px-6 text-center">
+<span class="mb-4 rounded-full bg-primary/30 px-4 py-1 text-sm font-bold text-white backdrop-blur-sm" style="">Premium Forest Stay</span>
+<h2 class="mb-6 text-3xl font-black leading-tight text-white md:text-6xl" style="">
+                            도시의 소음을 벗어나 숲의 품으로,<br/>포레스트 헤이븐
+                        </h2>
+<p class="mb-8 text-lg text-white/90 md:text-xl" style="">자연과 하나되는 특별한 휴식, 지금 시작하세요.</p>
+<button class="flex items-center gap-2 rounded-full bg-white px-8 py-4 text-lg font-bold text-primary shadow-xl transition-transform hover:scale-105" style="">
+                            실시간 예약하기
+                            <span class="material-symbols-outlined" style="">arrow_forward</span>
+</button>
+</div>
+</div>
+</section>
+<!-- Quick Menu Section -->
+<!-- Camping Sites Grid -->
+<section class="mx-auto max-w-7xl px-4 py-12 md:px-8">
+<div class="mb-10 flex items-end justify-between">
+<div>
+<h2 class="text-3xl font-extrabold tracking-tight" style="">추천 캠핑 사이트</h2>
+<p class="mt-2 text-slate-500" style="">당신에게 어울리는 완벽한 공간을 찾아보세요</p>
+</div>
+<button class="text-sm font-bold text-primary flex items-center gap-1" style="">전체보기 <span class="material-symbols-outlined text-sm" style="">open_in_new</span></button>
+</div>
+<div class="grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-4">
+<!-- Site 1 -->
+<div class="group flex flex-col overflow-hidden rounded-xl bg-white shadow-sm transition-all hover:-translate-y-1 hover:shadow-xl dark:bg-background-dark/40 border border-primary/5">
+<div class="aspect-[4/3] w-full overflow-hidden">
+<img alt="A-1 데크" class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-110" data-alt="Wooden deck camping site surrounded by pine trees" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBc9rk45SaEuL8iVfWjLMJKu-rZdH_8j0o3lC3r3zhySuuCrP56hVzpZDsTazMKP0t8NSGVRiBplO3oc7sCbHBKCto7OtB35XnuFK58jGAaD-okaDJj09EHJXZxcQwZmnLHrl4FyJaxIXBvWl_ijPpZCoOS1E2lBy9EIDO1TvbAEk6EkTwL9x3bqd9u19r-jus4Rh9qbYCFsFoDJdbRxHTgVNKzWkii8HzWFCXztlvIvSXySSCvffCJJ1nhaeUVUfhXjPC5do_leOz9" style=""/>
+</div>
+<div class="flex flex-col p-5">
+<div class="flex items-center justify-between">
+<h3 class="text-lg font-bold" style="">A-1 데크</h3>
+<span class="flex items-center gap-1 text-sm font-bold text-primary" style="">
+<span class="material-symbols-outlined text-[18px]" style="">star</span> 4.8
+                                </span>
+</div>
+<p class="mt-1 text-sm text-slate-500" style="">울창한 숲속 나무 데크 사이트</p>
+<div class="mt-6 flex items-center justify-between border-t border-slate-100 pt-4 dark:border-slate-800">
+<span class="text-lg font-extrabold text-primary" style="">₩50,000 ~</span>
+<button class="rounded-lg bg-primary/10 px-3 py-1.5 text-xs font-bold text-primary hover:bg-primary hover:text-white transition-colors" style="">상세보기</button>
+</div>
+</div>
+</div>
+<!-- Site 2 -->
+<div class="group flex flex-col overflow-hidden rounded-xl bg-white shadow-sm transition-all hover:-translate-y-1 hover:shadow-xl dark:bg-background-dark/40 border border-primary/5">
+<div class="aspect-[4/3] w-full overflow-hidden">
+<img alt="B-1 글램핑" class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-110" data-alt="Luxury glamping tent with interior lighting at twilight" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAZqSWNR8c88OW057S_3En3r0hUJF702-QAmcjtSIpRv7PveUK0YULDQrx99bWu5taFIxVjEulvkBYfzpQfJRvRZ_UfFqKVCGMYEo1IUK7EW-uCDJvZJZqKS_iDEr4WaLUhPeT6i12WNiTFkGSHwtllO648ocyEyxfDWH97_fJRxVjy4sYdHz1LuPmz86RT-lE4C9yfgtr9yfB92aqC1bfpVwfP19nFTD8xmJ_1f1OXHB2ulUqq-HrhKskY_PYx1IhAg3PT6vyCdCPI" style=""/>
+</div>
+<div class="flex flex-col p-5">
+<div class="flex items-center justify-between">
+<h3 class="text-lg font-bold" style="">B-1 글램핑</h3>
+<span class="flex items-center gap-1 text-sm font-bold text-primary" style="">
+<span class="material-symbols-outlined text-[18px]" style="">star</span> 4.9
+                                </span>
+</div>
+<p class="mt-1 text-sm text-slate-500" style="">편안함이 가득한 럭셔리 글램핑</p>
+<div class="mt-6 flex items-center justify-between border-t border-slate-100 pt-4 dark:border-slate-800">
+<span class="text-lg font-extrabold text-primary" style="">₩150,000 ~</span>
+<button class="rounded-lg bg-primary/10 px-3 py-1.5 text-xs font-bold text-primary hover:bg-primary hover:text-white transition-colors" style="">상세보기</button>
+</div>
+</div>
+</div>
+<!-- Site 3 -->
+<div class="group flex flex-col overflow-hidden rounded-xl bg-white shadow-sm transition-all hover:-translate-y-1 hover:shadow-xl dark:bg-background-dark/40 border border-primary/5">
+<div class="aspect-[4/3] w-full overflow-hidden">
+<img alt="C-2 오토캠핑" class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-110" data-alt="Auto camping car parked next to a campfire setup" src="https://lh3.googleusercontent.com/aida-public/AB6AXuA-uJ3soFQBCl4FXjk5h8k75EcqCCtuzO8j1HgQ_Tc1S1LrjWWKlCB1349r0gTTelKd6bfc_nvW7jtwJ7WNivhhK0BfyqvZNup3xqjU_LNNXTaTul0YZE_NOrbMAqnX8vJTaaDoU801G78QF23-ydxVG7i45PWHAHIPAw3D-1JRDbV3z6TNCOz8qgp9CgPjnbPBZJFiPKbKHhaxib3nOZJcjciN3T6p4VeEEnNHDKuc5_WWCk3csTZMSaPDAy30sG4RtWwwdvlSRAFC" style=""/>
+</div>
+<div class="flex flex-col p-5">
+<div class="flex items-center justify-between">
+<h3 class="text-lg font-bold" style="">C-2 오토캠핑</h3>
+<span class="flex items-center gap-1 text-sm font-bold text-primary" style="">
+<span class="material-symbols-outlined text-[18px]" style="">star</span> 4.7
+                                </span>
+</div>
+<p class="mt-1 text-sm text-slate-500" style="">차박과 캠핑을 동시에 즐기는 공간</p>
+<div class="mt-6 flex items-center justify-between border-t border-slate-100 pt-4 dark:border-slate-800">
+<span class="text-lg font-extrabold text-primary" style="">₩70,000 ~</span>
+<button class="rounded-lg bg-primary/10 px-3 py-1.5 text-xs font-bold text-primary hover:bg-primary hover:text-white transition-colors" style="">상세보기</button>
+</div>
+</div>
+</div>
+<!-- Site 4 -->
+<div class="group flex flex-col overflow-hidden rounded-xl bg-white shadow-sm transition-all hover:-translate-y-1 hover:shadow-xl dark:bg-background-dark/40 border border-primary/5">
+<div class="aspect-[4/3] w-full overflow-hidden">
+<img alt="D-3 프리미엄" class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-110" data-alt="Premium oversized camping cabin with mountain view" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBY3jNr4lZ2HKETpYvZSAIcA6YiB2oMyckEzvc-bv3OA-ofxiBJdngXsJhPi_SvtizRuLv0qMt5PBBS5-wUCk5XJ87qpM6y91Ta0nXJwkM7hmOcolpo4sNjnsRZ1fBVrJqdQu1-lAigb1SR5sLbJXJYCqxdJjvM5_zdx615rc5BDdP6GQvVYLEx8G4xrlnPDqhCZUM-JIQaRnIgpPhJcQ8t-3hO2MrqG3xnHGFk3TkyfR3GbaJNccfO0og6StyclI_I-eDhJDZI9XYm" style=""/>
+</div>
+<div class="flex flex-col p-5">
+<div class="flex items-center justify-between">
+<h3 class="text-lg font-bold" style="">D-3 프리미엄</h3>
+<span class="flex items-center gap-1 text-sm font-bold text-primary" style="">
+<span class="material-symbols-outlined text-[18px]" style="">star</span> 5.0
+                                </span>
+</div>
+<p class="mt-1 text-sm text-slate-500" style="">독립적인 공간과 최상의 전망</p>
+<div class="mt-6 flex items-center justify-between border-t border-slate-100 pt-4 dark:border-slate-800">
+<span class="text-lg font-extrabold text-primary" style="">₩200,000 ~</span>
+<button class="rounded-lg bg-primary/10 px-3 py-1.5 text-xs font-bold text-primary hover:bg-primary hover:text-white transition-colors" style="">상세보기</button>
+</div>
+</div>
+</div>
+</div>
+</section>
+</main>
+<!-- Footer -->
+<footer class="bg-white px-4 py-12 dark:bg-background-dark md:px-8 border-t border-primary/5">
+<div class="mx-auto max-w-7xl">
+<div class="flex flex-col justify-between gap-10 md:flex-row">
+<div class="max-w-sm">
+<div class="flex items-center gap-2 mb-4">
+<div class="flex h-8 w-8 items-center justify-center rounded-lg bg-primary text-white">
+<span class="material-symbols-outlined text-[20px]" style="">forest</span>
+</div>
+<h2 class="text-lg font-extrabold tracking-tight text-primary" style="">Forest Haven</h2>
+</div>
+<p class="text-sm text-slate-500 leading-relaxed" style="">자연 속에서 진정한 휴식을 찾으세요. 포레스트 헤이븐은 당신의 완벽한 캠핑 경험을 위해 최고의 환경과 서비스를 제공합니다.</p>
+</div>
+<div class="grid grid-cols-2 gap-12 sm:grid-cols-3">
+<div>
+<h4 class="mb-4 text-sm font-bold uppercase tracking-wider text-slate-900 dark:text-slate-100" style="">회사소개</h4>
+<ul class="space-y-2 text-sm text-slate-500">
+<li class="" style=""><a class="hover:text-primary transition-colors" href="#" style="">이용약관</a></li>
+<li class="" style=""><a class="hover:text-primary transition-colors" href="#" style="">개인정보처리방침</a></li>
+<li class="" style=""><a class="hover:text-primary transition-colors" href="#" style="">제휴문의</a></li>
+</ul>
+</div>
+<div>
+<h4 class="mb-4 text-sm font-bold uppercase tracking-wider text-slate-900 dark:text-slate-100" style="">고객지원</h4>
+<ul class="space-y-2 text-sm text-slate-500">
+<li class="" style=""><a class="hover:text-primary transition-colors" href="#" style="">자주 묻는 질문</a></li>
+<li class="" style=""><a class="hover:text-primary transition-colors" href="#" style="">공지사항</a></li>
+<li class="" style=""><a class="hover:text-primary transition-colors" href="#" style="">단체예약문의</a></li>
+</ul>
+</div>
+<div>
+<h4 class="mb-4 text-sm font-bold uppercase tracking-wider text-slate-900 dark:text-slate-100" style="">연락처</h4>
+<ul class="space-y-2 text-sm text-slate-500">
+<li class="" style="">T. 1234-5678</li>
+<li class="" style="">E. help@foresthaven.com</li>
+</ul>
+</div>
+</div>
+</div>
+<div class="mt-12 border-t border-slate-100 pt-8 text-center text-xs text-slate-400 dark:border-slate-800" style="">
+                    © 2024 Forest Haven. All rights reserved.
+                </div>
+</div>
+</footer>
+<!-- Floating Chatbot Button -->
+<div class="fixed bottom-8 right-8 z-[100]">
+<button class="group relative flex h-14 w-14 items-center justify-center rounded-full bg-primary text-white shadow-2xl transition-transform hover:scale-110 active:scale-95" style="">
+<span class="material-symbols-outlined text-[28px]" style="">chat_bubble</span>
+<span class="absolute -top-12 right-0 hidden whitespace-nowrap rounded-lg bg-slate-900 px-3 py-1.5 text-xs font-medium text-white group-hover:block dark:bg-slate-100 dark:text-slate-900" style="">
+                    실시간 상담하기
+                </span>
+</button>
+</div>
+</div>
+</body></html>

@@ -1,0 +1,36 @@
+/* 29결제하기화면.css - Payment Page */
+
+.payment-method-icon {
+    width: 32px;
+    height: 32px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--fh-primary);
+}
+
+.kakao-pay-badge {
+    background-color: #fae100;
+    color: #3c1e1e;
+    font-size: 0.6rem;
+    font-weight: 900;
+    padding: 0.1rem 0.4rem;
+    border-radius: 0.25rem;
+    font-style: italic;
+}
+
+.price-breakdown-row {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 0.75rem;
+    font-size: 0.875rem;
+}
+
+.total-price-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 1.5rem;
+    padding-top: 1.5rem;
+    border-top: 2px solid var(--fh-primary-light);
+}

@@ -1,0 +1,42 @@
+/* 18공지사항.css - User Notice List */
+
+.notice-hero {
+    min-height: 240px;
+    background-size: cover;
+    background-position: center;
+    position: relative;
+    border-radius: var(--fh-radius);
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    padding: 2.5rem;
+    overflow: hidden;
+}
+
+.notice-hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to top, rgba(22, 29, 21, 0.8), transparent);
+}
+
+.notice-item {
+    transition: all 0.2s;
+    border: 1px solid var(--fh-border);
+    cursor: pointer;
+}
+
+.notice-item:hover {
+    box-shadow: var(--fh-shadow);
+    transform: translateY(-2px);
+    border-color: var(--fh-primary);
+}
+
+.notice-icon-box {
+    width: 48px;
+    height: 48px;
+    border-radius: 0.75rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}

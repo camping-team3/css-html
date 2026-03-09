@@ -1,0 +1,26 @@
+/* 33관리자Q&A관리.css - Admin Q&A List */
+
+.qa-stat-card {
+    background: white;
+    border: 1px solid var(--fh-border);
+    border-radius: var(--fh-radius);
+    padding: 1.5rem;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.qa-stat-icon {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: var(--fh-primary-light);
+    color: var(--fh-primary);
+}
+
+.qa-row-pending {
+    background-color: #fffbeb;
+}

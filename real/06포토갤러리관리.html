@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+
+<html lang="ko"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#2c5926",
+                        "background-light": "#f6f7f6",
+                        "background-dark": "#161d15",
+                    },
+                    fontFamily: {
+                        "display": ["Plus Jakarta Sans", "sans-serif"]
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                },
+            },
+        }
+    </script>
+<style>
+        body {
+            font-family: "Plus Jakarta Sans", sans-serif;
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+    </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark text-slate-900 dark:text-slate-100 antialiased font-display">
+<div class="flex min-h-screen">
+<!-- Sidebar -->
+<aside class="w-72 bg-white dark:bg-background-dark border-r border-primary/10 flex flex-col fixed h-full z-20">
+<div class="p-6">
+<div class="flex items-center gap-3 mb-8">
+<div class="bg-primary/10 rounded-xl p-2 flex items-center justify-center">
+<span class="material-symbols-outlined text-primary text-3xl">camping</span>
+</div>
+<div>
+<h1 class="text-primary font-bold text-lg leading-tight">Camping Jigi</h1>
+<p class="text-xs text-slate-500 dark:text-slate-400">Admin Console</p>
+</div>
+</div>
+<nav class="space-y-1">
+<a class="flex items-center gap-3 px-4 py-3 text-slate-600 dark:text-slate-400 hover:bg-primary/5 hover:text-primary rounded-lg transition-colors group" href="#">
+<span class="material-symbols-outlined group-hover:text-primary">dashboard</span>
+<span class="text-sm font-semibold">Home Dashboard</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-slate-600 dark:text-slate-400 hover:bg-primary/5 hover:text-primary rounded-lg transition-colors group" href="#">
+<span class="material-symbols-outlined group-hover:text-primary">calendar_month</span>
+<span class="text-sm font-semibold">Integrated Reservation</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-slate-600 dark:text-slate-400 hover:bg-primary/5 hover:text-primary rounded-lg transition-colors group" href="#">
+<span class="material-symbols-outlined group-hover:text-primary">question_answer</span>
+<span class="text-sm font-semibold">Q&amp;A Management</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-slate-600 dark:text-slate-400 hover:bg-primary/5 hover:text-primary rounded-lg transition-colors group" href="#">
+<span class="material-symbols-outlined group-hover:text-primary">group</span>
+<span class="text-sm font-semibold">User Management</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-slate-600 dark:text-slate-400 hover:bg-primary/5 hover:text-primary rounded-lg transition-colors group" href="#">
+<span class="material-symbols-outlined group-hover:text-primary">bar_chart</span>
+<span class="text-sm font-semibold">Statistics Report</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 bg-primary text-white rounded-lg shadow-lg shadow-primary/20 transition-all" href="#">
+<span class="material-symbols-outlined">gallery_thumbnail</span>
+<span class="text-sm font-semibold">Gallery Management</span>
+</a>
+</nav>
+</div>
+<div class="mt-auto p-6 border-t border-primary/10">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full bg-primary/20 bg-cover bg-center" data-alt="Admin profile avatar" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuDOzHgLOuuUcJkGtGfkXouPd9BLNrMqkeBrBW5Xre2h0QaDarqVuNwtSfNog4mmUKm6H5fZ_rV-UH6fi-EhSSiE0m0pMa0YpamZ07K3j3aGghPojf71J4a7pydgrl0qxIYDupyIt5YYkDp_bWFxpUwUO0JYhFHhrKcHWhQFP4RIBtUB95EhuNLUODmL7q4uw3RxD3oWlEDGFwkpSjuFD1Fvmiv7LjOwI6GgjkE0AAQrr2alAbCyjCIqXOxf19A5mB-khJ0AneKH_E7e')"></div>
+<div class="flex-1 overflow-hidden">
+<p class="text-sm font-bold truncate">Admin User</p>
+<p class="text-xs text-slate-500 dark:text-slate-400 truncate">master@camping.com</p>
+</div>
+<button class="text-slate-400 hover:text-primary">
+<span class="material-symbols-outlined text-xl">logout</span>
+</button>
+</div>
+</div>
+</aside>
+<!-- Main Content -->
+<main class="flex-1 ml-72">
+<!-- Header -->
+<header class="h-20 bg-white/80 dark:bg-background-dark/80 backdrop-blur-md sticky top-0 z-10 border-b border-primary/10 px-8 flex items-center justify-between">
+<div class="relative w-96">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-slate-400">search</span>
+<input class="w-full bg-background-light dark:bg-slate-800 border-none rounded-xl pl-10 pr-4 py-2 text-sm focus:ring-2 focus:ring-primary/20" placeholder="Search gallery posts..." type="text"/>
+</div>
+<div class="flex items-center gap-4">
+<button class="w-10 h-10 rounded-xl bg-background-light dark:bg-slate-800 flex items-center justify-center text-slate-600 dark:text-slate-400 hover:bg-primary/10 hover:text-primary transition-colors relative">
+<span class="material-symbols-outlined">notifications</span>
+<span class="absolute top-2.5 right-2.5 w-2 h-2 bg-red-500 rounded-full border-2 border-white"></span>
+</button>
+<button class="w-10 h-10 rounded-xl bg-background-light dark:bg-slate-800 flex items-center justify-center text-slate-600 dark:text-slate-400 hover:bg-primary/10 hover:text-primary transition-colors">
+<span class="material-symbols-outlined">settings</span>
+</button>
+<div class="h-8 w-[1px] bg-primary/10"></div>
+<div class="flex items-center gap-2">
+<span class="text-sm font-medium">System Admin</span>
+</div>
+</div>
+</header>
+<div class="p-8">
+<!-- Page Title & Actions -->
+<div class="flex items-center justify-between mb-8">
+<div>
+<h2 class="text-3xl font-extrabold text-slate-900 dark:text-slate-100 mb-1">포토갤러리 관리</h2>
+<p class="text-slate-500 dark:text-slate-400">Manage and organize camping site photo highlights.</p>
+</div>
+<button class="bg-primary hover:bg-primary/90 text-white px-6 py-2.5 rounded-xl font-bold flex items-center gap-2 transition-all shadow-lg shadow-primary/20">
+<span class="material-symbols-outlined">add</span>
+                        New Post
+                    </button>
+</div>
+<!-- Table Card -->
+<div class="bg-white dark:bg-slate-900 rounded-2xl shadow-sm border border-primary/10 overflow-hidden">
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="bg-background-light dark:bg-slate-800/50">
+<th class="px-6 py-4 text-xs font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider">Thumbnail</th>
+<th class="px-6 py-4 text-xs font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider">Title</th>
+<th class="px-6 py-4 text-xs font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider">Category</th>
+<th class="px-6 py-4 text-xs font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider">Date</th>
+<th class="px-6 py-4 text-xs font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider text-center">Views</th>
+<th class="px-6 py-4 text-xs font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider text-right">Actions</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-primary/5">
+<!-- Row 1 -->
+<tr class="hover:bg-primary/5 transition-colors group">
+<td class="px-6 py-4">
+<div class="w-16 h-12 rounded-lg bg-slate-200 overflow-hidden">
+<img alt="" class="w-full h-full object-cover" data-alt="Peaceful lakeside camping tent at sunset" src="https://lh3.googleusercontent.com/aida-public/AB6AXuADvJKrIjfaM4Z5xlP60geJPAT95bdOHvdBt5ixaHVSqj4mdXJlxYXel8wIB7ETyGT3wQo4jfeoNZ19zFmaF9455ZHqtDFWGXRrka_NF00dWXNM4DldKUoXiD1Dikhpc_7O04HBLrDTVf07up38INzcIFnb4gg_3w4jkQ34C0o1WXIoGo3f95ZPEfsgESdRxy4cFTCA8TQn0mePAieWC8jpqkpzpA3AH9x5wprfrgzNxhxYWfhTHMwgRjzFo-qA14G8Z4CK4-qLCtSc"/>
+</div>
+</td>
+<td class="px-6 py-4">
+<div class="text-sm font-bold text-slate-900 dark:text-slate-100">Summer Trip Highlights</div>
+<div class="text-xs text-slate-500 dark:text-slate-400">Evening lake view at Sector A</div>
+</td>
+<td class="px-6 py-4">
+<span class="px-3 py-1 bg-blue-100 text-blue-700 dark:bg-blue-900/30 dark:text-blue-300 rounded-full text-[11px] font-bold uppercase">Camping</span>
+</td>
+<td class="px-6 py-4 text-sm text-slate-600 dark:text-slate-400">2023-10-24</td>
+<td class="px-6 py-4 text-sm text-center font-medium">1,240</td>
+<td class="px-6 py-4 text-right">
+<div class="flex items-center justify-end gap-2">
+<button class="p-2 text-slate-400 hover:text-primary hover:bg-primary/10 rounded-lg transition-all">
+<span class="material-symbols-outlined text-lg">edit</span>
+</button>
+<button class="p-2 text-slate-400 hover:text-red-500 hover:bg-red-50 rounded-lg transition-all">
+<span class="material-symbols-outlined text-lg">delete</span>
+</button>
+</div>
+</td>
+</tr>
+<!-- Row 2 -->
+<tr class="hover:bg-primary/5 transition-colors group">
+<td class="px-6 py-4">
+<div class="w-16 h-12 rounded-lg bg-slate-200 overflow-hidden">
+<img alt="" class="w-full h-full object-cover" data-alt="Gathering around a bright warm campfire" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBRH5z2K42ONVgY_cym9iZMlHlfaycdzJ4HxWKWFtKgiJtgz3AUmrcAuVVBEsKCgq3cLlz1y4F2KFjFrfbe5XW6kUiWz3d1fBu41fdOBLYtH5_qmT-LeNZrV3L_q2t3o6McKxfkxH-MitVeognBKkS26X1T_Mv0ZN6z9EN7Mhbs_7UHS12CpRPiOOw0mVczU2EgTc660BP5mINkH3S1H16xVffPUV3QZfLBpYyoM6SvSLF4ib4eq1lnKGloO_VoFaRHtjnXtG5I9NVH"/>
+</div>
+</td>
+<td class="px-6 py-4">
+<div class="text-sm font-bold text-slate-900 dark:text-slate-100">Best Campfire Spots</div>
+<div class="text-xs text-slate-500 dark:text-slate-400">Safety tips and best locations</div>
+</td>
+<td class="px-6 py-4">
+<span class="px-3 py-1 bg-orange-100 text-orange-700 dark:bg-orange-900/30 dark:text-orange-300 rounded-full text-[11px] font-bold uppercase">Tips</span>
+</td>
+<td class="px-6 py-4 text-sm text-slate-600 dark:text-slate-400">2023-10-22</td>
+<td class="px-6 py-4 text-sm text-center font-medium">850</td>
+<td class="px-6 py-4 text-right">
+<div class="flex items-center justify-end gap-2">
+<button class="p-2 text-slate-400 hover:text-primary hover:bg-primary/10 rounded-lg transition-all">
+<span class="material-symbols-outlined text-lg">edit</span>
+</button>
+<button class="p-2 text-slate-400 hover:text-red-500 hover:bg-red-50 rounded-lg transition-all">
+<span class="material-symbols-outlined text-lg">delete</span>
+</button>
+</div>
+</td>
+</tr>
+<!-- Row 3 -->
+<tr class="hover:bg-primary/5 transition-colors group">
+<td class="px-6 py-4">
+<div class="w-16 h-12 rounded-lg bg-slate-200 overflow-hidden">
+<img alt="" class="w-full h-full object-cover" data-alt="Golden autumn leaves in the forest" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDEieFFW-13TMG_PC2jF33-fhGB8qsPTS6vjdiN09ZrGZcNzovdQ7Ag_PgICSuOkGI08BVbCArVykcRFE9RkiBuq-sh50oRaKaDbpgjMMdgyGjFqt8QTT7-BZ8ZpBfjeFlMg9lm-8QUc4bCKA0429cIqTAv_9hkEZvPFSZ8N5fj6sEZ_lUthVayn-Uv9qEhB234z4S2jKu52jOJAo1cHsWzGI64nc3CRuNAB5fK-vhH7Fyxs9-Nf070CY86Q_1z2WWh2DTJvLAIt1Dk"/>
+</div>
+</td>
+<td class="px-6 py-4">
+<div class="text-sm font-bold text-slate-900 dark:text-slate-100">Autumn Foliage Gallery</div>
+<div class="text-xs text-slate-500 dark:text-slate-400">Peak season scenery photos</div>
+</td>
+<td class="px-6 py-4">
+<span class="px-3 py-1 bg-green-100 text-green-700 dark:bg-green-900/30 dark:text-green-300 rounded-full text-[11px] font-bold uppercase">Nature</span>
+</td>
+<td class="px-6 py-4 text-sm text-slate-600 dark:text-slate-400">2023-10-20</td>
+<td class="px-6 py-4 text-sm text-center font-medium">2,100</td>
+<td class="px-6 py-4 text-right">
+<div class="flex items-center justify-end gap-2">
+<button class="p-2 text-slate-400 hover:text-primary hover:bg-primary/10 rounded-lg transition-all">
+<span class="material-symbols-outlined text-lg">edit</span>
+</button>
+<button class="p-2 text-slate-400 hover:text-red-500 hover:bg-red-50 rounded-lg transition-all">
+<span class="material-symbols-outlined text-lg">delete</span>
+</button>
+</div>
+</td>
+</tr>
+<!-- Row 4 -->
+<tr class="hover:bg-primary/5 transition-colors group">
+<td class="px-6 py-4">
+<div class="w-16 h-12 rounded-lg bg-slate-200 overflow-hidden">
+<img alt="" class="w-full h-full object-cover" data-alt="High quality camping gear display" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCe_X67wG84FcNEWT3ARkHRWNl1vcVjzoxISjQMxYxeYA6PqSJm1lSL35ixO-caJnUbRo146KADiu6txQE1ADBBuC87bVxZ9s1y6rZPOVRTcOUZYcnxuLj7TGX3RnEK5iC3huAaAaj-0vLfia-iP5bC_nHjuL1Cd3x7eP6tGw6niQI_gIiOpTVnSwZWzlWpob2pOrHgo9q24RZT8oYr15AUh9fNWxlswK9fQNkutagdHAhzAPgT9islt_bWl_UjkyZkry5zISqWsf4H"/>
+</div>
+</td>
+<td class="px-6 py-4">
+<div class="text-sm font-bold text-slate-900 dark:text-slate-100">Must-have Winter Gear</div>
+<div class="text-xs text-slate-500 dark:text-slate-400">Essential equipment for winter</div>
+</td>
+<td class="px-6 py-4">
+<span class="px-3 py-1 bg-purple-100 text-purple-700 dark:bg-purple-900/30 dark:text-purple-300 rounded-full text-[11px] font-bold uppercase">Equipment</span>
+</td>
+<td class="px-6 py-4 text-sm text-slate-600 dark:text-slate-400">2023-10-18</td>
+<td class="px-6 py-4 text-sm text-center font-medium">560</td>
+<td class="px-6 py-4 text-right">
+<div class="flex items-center justify-end gap-2">
+<button class="p-2 text-slate-400 hover:text-primary hover:bg-primary/10 rounded-lg transition-all">
+<span class="material-symbols-outlined text-lg">edit</span>
+</button>
+<button class="p-2 text-slate-400 hover:text-red-500 hover:bg-red-50 rounded-lg transition-all">
+<span class="material-symbols-outlined text-lg">delete</span>
+</button>
+</div>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<!-- Pagination -->
+<div class="px-6 py-4 bg-background-light dark:bg-slate-800/30 border-t border-primary/5 flex items-center justify-between">
+<div class="text-sm text-slate-500 dark:text-slate-400">
+                            Showing <span class="font-bold text-slate-900 dark:text-slate-100">1</span> to <span class="font-bold text-slate-900 dark:text-slate-100">4</span> of <span class="font-bold text-slate-900 dark:text-slate-100">24</span> entries
+                        </div>
+<div class="flex items-center gap-1">
+<button class="w-8 h-8 flex items-center justify-center rounded-lg hover:bg-primary/10 text-slate-400">
+<span class="material-symbols-outlined text-sm">chevron_left</span>
+</button>
+<button class="w-8 h-8 flex items-center justify-center rounded-lg bg-primary text-white text-sm font-bold">1</button>
+<button class="w-8 h-8 flex items-center justify-center rounded-lg hover:bg-primary/10 text-sm font-medium">2</button>
+<button class="w-8 h-8 flex items-center justify-center rounded-lg hover:bg-primary/10 text-sm font-medium">3</button>
+<button class="w-8 h-8 flex items-center justify-center rounded-lg hover:bg-primary/10 text-slate-400">
+<span class="material-symbols-outlined text-sm">chevron_right</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Footer Summary -->
+<div class="mt-8 grid grid-cols-1 md:grid-cols-3 gap-6">
+<div class="bg-white dark:bg-slate-900 p-6 rounded-2xl border border-primary/10 shadow-sm flex items-center gap-4">
+<div class="w-12 h-12 rounded-xl bg-primary/10 flex items-center justify-center text-primary">
+<span class="material-symbols-outlined">collections</span>
+</div>
+<div>
+<p class="text-xs text-slate-500 dark:text-slate-400 font-bold uppercase tracking-wider">Total Posts</p>
+<p class="text-2xl font-black">124</p>
+</div>
+</div>
+<div class="bg-white dark:bg-slate-900 p-6 rounded-2xl border border-primary/10 shadow-sm flex items-center gap-4">
+<div class="w-12 h-12 rounded-xl bg-orange-100 flex items-center justify-center text-orange-600">
+<span class="material-symbols-outlined">visibility</span>
+</div>
+<div>
+<p class="text-xs text-slate-500 dark:text-slate-400 font-bold uppercase tracking-wider">Total Views</p>
+<p class="text-2xl font-black">42.8k</p>
+</div>
+</div>
+<div class="bg-white dark:bg-slate-900 p-6 rounded-2xl border border-primary/10 shadow-sm flex items-center gap-4">
+<div class="w-12 h-12 rounded-xl bg-blue-100 flex items-center justify-center text-blue-600">
+<span class="material-symbols-outlined">today</span>
+</div>
+<div>
+<p class="text-xs text-slate-500 dark:text-slate-400 font-bold uppercase tracking-wider">Posts This Month</p>
+<p class="text-2xl font-black">12</p>
+</div>
+</div>
+</div>
+</div>
+</main>
+</div>
+</body></html>

@@ -1,0 +1,53 @@
+/* 20관리자포토갤러리작성.css - Admin Gallery Create */
+
+.gallery-upload-zone {
+    border: 2px dashed var(--fh-border);
+    border-radius: 1rem;
+    padding: 4rem 2rem;
+    text-align: center;
+    background-color: var(--fh-primary-light);
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.gallery-upload-zone:hover {
+    border-color: var(--fh-primary);
+    background-color: rgba(44, 89, 38, 0.15);
+}
+
+.preview-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+    gap: 1rem;
+    margin-top: 2rem;
+}
+
+.preview-item {
+    aspect-ratio: 1;
+    border-radius: 0.75rem;
+    overflow: hidden;
+    position: relative;
+    border: 1px solid var(--fh-border);
+}
+
+.preview-item img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.remove-preview-btn {
+    position: absolute;
+    top: 0.5rem;
+    right: 0.5rem;
+    background: rgba(239, 68, 68, 0.9);
+    color: white;
+    border: none;
+    border-radius: 50%;
+    width: 24px;
+    height: 24px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 14px;
+}

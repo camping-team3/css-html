@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="utf-8"/>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+    <title>예약 취소 요청 상세 - Forest Haven Admin</title>
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Google Fonts & Icons -->
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet"/>
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+    <!-- Common CSS -->
+    <link href="css/common.css" rel="stylesheet"/>
+    <!-- Page Specific CSS -->
+    <link href="css/24관리자_취소요청상세정보.css" rel="stylesheet"/>
+    <style>
+        .fw-black { font-weight: 900; }
+        .text-xs { font-size: 0.75rem; }
+        
+        /* 타임라인 겹침 방지 정밀 스타일 */
+        .fh-timeline-v2 {
+            position: relative;
+            padding-left: 2.5rem; /* 왼쪽 공간 확보 */
+        }
+        .fh-timeline-v2::before {
+            content: '';
+            position: absolute;
+            left: 0.85rem;
+            top: 0.5rem;
+            bottom: 0.5rem;
+            width: 2px;
+            background-color: #f1f5f9;
+        }
+        .timeline-v2-item {
+            position: relative;
+            margin-bottom: 2rem;
+        }
+        .timeline-v2-dot {
+            position: absolute;
+            left: -2.5rem; /* 패딩만큼 왼쪽으로 밀기 */
+            top: 0;
+            width: 1.75rem;
+            height: 1.75rem;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: white;
+            border: 4px solid white;
+            z-index: 2;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+        }
+        .timeline-v2-dot span { font-size: 14px; color: white; }
+        
+        /* 버튼 및 기타 */
+        .btn-list-hover {
+            background-color: white !important;
+            color: #2c5926 !important;
+            border: 1px solid rgba(44, 89, 38, 0.2) !important;
+            transition: all 0.2s ease !important;
+        }
+        .btn-list-hover:hover {
+            background-color: rgba(44, 89, 38, 0.05) !important;
+            border-color: #2c5926 !important;
+        }
+    </style>
+</head>
+<body class="bg-light">
+    <div class="fh-admin-wrapper">
+        <!-- Sidebar -->
+        <aside class="fh-admin-sidebar shadow-sm">
+            <div class="p-4 border-bottom border-primary border-opacity-10 mb-4">
+                <div class="d-flex align-items-center gap-3 py-2">
+                    <div class="brand-icon shadow-sm" style="background: var(--fh-primary); width: 32px; height: 32px; border-radius: 8px;">
+                        <span class="material-symbols-outlined text-white fs-5">forest</span>
+                    </div>
+                    <h2 class="h6 fw-bold text-primary m-0" style="letter-spacing: -0.02em;">포레스트 헤이븐</h2>
+                </div>
+            </div>
+            <nav class="fh-sidebar-nav px-3 flex-grow-1 gap-1">
+                <a href="30관리자대시보드.html" class="nav-item">
+                    <span class="material-symbols-outlined">dashboard</span>
+                    <span class="fw-bold small">홈</span>
+                </a>
+                <a href="19관리자예약관리목록.html" class="nav-item active">
+                    <span class="material-symbols-outlined">calendar_today</span>
+                    <span class="fw-bold small">예약 관리</span>
+                </a>
+                <a href="33관리자Q&A관리.html" class="nav-item">
+                    <span class="material-symbols-outlined">question_answer</span>
+                    <span class="fw-bold small">Q&A</span>
+                </a>
+                <a href="25관리자사용자목록.html" class="nav-item">
+                    <span class="material-symbols-outlined">group</span>
+                    <span class="fw-bold small">사용자 관리</span>
+                </a>
+                <a href="14관리자통계.html" class="nav-item">
+                    <span class="material-symbols-outlined">bar_chart</span>
+                    <span class="fw-bold small">통계</span>
+                </a>
+                <a href="#" class="nav-item mt-auto">
+                    <span class="material-symbols-outlined">settings</span>
+                    <span class="fw-bold small">시스템 설정</span>
+                </a>
+            </nav>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="fh-admin-main">
+            <!-- Header -->
+            <header class="fh-admin-header bg-white bg-opacity-80 backdrop-blur-md sticky-top">
+                <div class="search-wrapper flex-grow-1" style="max-width: 448px;">
+                    <div class="input-group">
+                        <span class="input-group-text bg-primary bg-opacity-5 border-0"><span class="material-symbols-outlined fs-5 text-secondary">search</span></span>
+                        <input type="text" class="form-control bg-primary bg-opacity-5 border-0 py-2 shadow-none small" placeholder="예약자명, 예약번호 검색" style="font-size: 0.85rem;">
+                    </div>
+                </div>
+                <div class="d-flex align-items-center gap-4 ms-4">
+                    <button class="btn-icon bg-light rounded-3 border" style="width: 40px; height: 40px;"><span class="material-symbols-outlined fs-5 text-dark">notifications</span></button>
+                    <div class="d-flex align-items-center gap-3 ps-4 border-start">
+                        <div class="text-end d-none d-md-block">
+                            <p class="small fw-bold text-dark m-0">김관리 매니저</p>
+                            <p class="text-secondary m-0" style="font-size: 11px;">운영팀 팀장</p>
+                        </div>
+                        <div class="user-avatar shadow-sm" style="width: 40px; height: 40px;">
+                            <img src="https://lh3.googleusercontent.com/aida-public/AB6AXuCFP30yb3LjRJdx7W_Ar2Dx9IvtFflV2cBhiO4gjDYlak8pKpx-VzwIjp8LHG3GWRWbA8Sxl-BJ5UxThEa1h3mCpIYmCdJzuKPQXeeo6udQlq2nB8K7Cwrcd_6kx2KMquXuGPEpI_iSCsoD3pv9r7le6AmLyW0SfzcjGabwRiD3-DqrQtXCcSI5U7jpVYnuO-Y3OQRl_uXkg2X4xolm4Q9zrQVDLSlfXsaiW8jCoMCtpVPMXPuONVErAIhx5nhBN4HMO9Bxl-buSae5" alt="Admin">
+                        </div>
+                    </div>
+                </div>
+            </header>
+
+            <div class="p-4 p-lg-5" style="max-width: 1200px; margin: 0 auto;">
+                <!-- Breadcrumbs & Actions -->
+                <div class="mb-5">
+                    <nav class="d-flex align-items-center gap-2 small text-secondary mb-4">
+                        <span>예약 관리</span>
+                        <span class="material-symbols-outlined fs-6 opacity-25">chevron_right</span>
+                        <span>예약 상세</span>
+                        <span class="material-symbols-outlined fs-6 opacity-25">chevron_right</span>
+                        <span class="text-primary fw-bold">#RSV-98234-77</span>
+                    </nav>
+                    <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-4">
+                        <div class="d-flex align-items-center gap-4">
+                            <h1 class="display-6 fw-black text-dark m-0">취소 요청 상세 정보</h1>
+                            <span class="badge bg-red-100 text-danger fw-bold px-3 py-2 border border-danger border-opacity-25 d-flex align-items-center gap-1" style="font-size: 0.7rem; letter-spacing: 0.05em;">
+                                <span class="material-symbols-outlined fs-6">cancel</span> 취소 요청
+                            </span>
+                        </div>
+                        <div class="d-flex gap-2">
+                            <button class="btn btn-danger px-4 py-2.5 fw-bold small shadow-lg border-0 d-flex align-items-center gap-2" style="background-color: #dc2626;">
+                                <span class="material-symbols-outlined fs-5">check_circle</span> 취소 승인 (환불 진행)
+                            </button>
+                            <button class="btn btn-light bg-white border border-secondary border-opacity-20 text-secondary px-4 py-2.5 fw-bold small">취소 거절</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="row g-4">
+                    <!-- Left Column -->
+                    <div class="col-lg-8">
+                        <!-- Cancellation Summary Card -->
+                        <div class="fh-card border-0 shadow-sm overflow-hidden mb-4">
+                            <div class="px-6 py-4 border-bottom border-danger border-opacity-10" style="background-color: #fef2f2;">
+                                <div class="d-flex align-items-center gap-2" style="color: #991b1b;">
+                                    <span class="material-symbols-outlined fs-4" style="font-variation-settings: 'FILL' 1;">warning</span>
+                                    <h3 class="h5 fw-bold m-0">취소 사유 및 환불 정보</h3>
+                                </div>
+                            </div>
+                            <div class="p-4">
+                                <div class="mb-4">
+                                    <p class="text-xs fw-bold text-danger uppercase tracking-wider mb-2">고객 취소 사유</p>
+                                    <div class="bg-light p-4 rounded-3 border-0">
+                                        <p class="text-dark small m-0 leading-relaxed italic opacity-75">
+                                            "개인적인 사정으로 인해 갑작스러운 일정 변경이 생겼습니다. 캠핑 참여가 어려울 것 같아 취소 요청 드립니다. 다음에 꼭 다시 예약하겠습니다."
+                                        </p>
+                                    </div>
+                                </div>
+                                <div class="row g-4">
+                                    <div class="col-md-6">
+                                        <p class="text-xs fw-bold text-danger uppercase tracking-wider mb-3">환불 규정 및 금액</p>
+                                        <div class="bg-white p-4 rounded-3 border shadow-sm">
+                                            <div class="d-flex justify-content-between small mb-2 pb-2 border-bottom border-light">
+                                                <span class="text-secondary">결제 총액</span>
+                                                <span class="fw-bold text-dark">185,000원</span>
+                                            </div>
+                                            <div class="d-flex justify-content-between small mb-3">
+                                                <span class="text-secondary">취소 정책 적용</span>
+                                                <span class="text-primary fw-bold">이용 7일 전 (100% 환불)</span>
+                                            </div>
+                                            <div class="d-flex justify-content-between align-items-end pt-2">
+                                                <span class="fw-bold text-dark">예상 환불 금액</span>
+                                                <span class="h4 fw-black text-danger m-0">185,000원</span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <div class="bg-primary bg-opacity-5 rounded-3 p-4 h-100 border border-primary border-opacity-10 d-flex align-items-start gap-3">
+                                            <span class="material-symbols-outlined text-primary fs-5">info</span>
+                                            <div>
+                                                <p class="text-xs fw-bold text-primary uppercase mb-1">관리자 안내</p>
+                                                <p class="text-secondary" style="font-size: 11px; line-height: 1.5;">취소 승인 시 PG사를 통해 즉시 환불 처리가 시작되며, 고객님께 안내 문자가 발송됩니다.</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Reservation Details Card -->
+                        <div class="fh-card border-0 shadow-sm p-0 overflow-hidden">
+                            <div class="bg-light px-4 py-3 border-bottom">
+                                <h3 class="h6 fw-bold text-dark mb-0 d-flex align-items-center gap-2">
+                                    <span class="material-symbols-outlined text-primary fs-5">article</span> 예약 상세 내역
+                                </h3>
+                            </div>
+                            <div class="p-4">
+                                <div class="row g-4">
+                                    <div class="col-md-6">
+                                        <label class="text-xs fw-bold text-secondary uppercase tracking-tight mb-1">선택 사이트</label>
+                                        <p class="h6 fw-bold text-dark m-0">오토캠핑 A-1 구역 (숲속 뷰)</p>
+                                        <label class="text-xs fw-bold text-secondary uppercase tracking-tight mb-1 mt-4">예약 일정</label>
+                                        <p class="h6 fw-bold text-dark m-0">2024.06.15 (토) - 2024.06.17 (월) / 2박</p>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <label class="text-xs fw-bold text-secondary uppercase tracking-tight mb-1">인원 정보</label>
+                                        <p class="h6 fw-bold text-dark m-0">성인 2명, 소인 1명 (총 3명)</p>
+                                        <label class="text-xs fw-bold text-secondary uppercase tracking-tight mb-1 mt-4">결제 수단</label>
+                                        <p class="h6 fw-bold text-dark d-flex align-items-center gap-2 m-0">
+                                            <span class="material-symbols-outlined fs-6 text-primary">credit_card</span>
+                                            신용카드 (현대 4421-****)
+                                        </p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Right Column -->
+                    <div class="col-lg-4">
+                        <!-- Customer Info Card -->
+                        <div class="fh-card border-0 shadow-sm p-4 mb-4">
+                            <h3 class="h6 fw-bold text-dark mb-4 d-flex align-items-center gap-2">
+                                <span class="material-symbols-outlined text-primary fs-5">account_circle</span> 예약 고객 정보
+                            </h3>
+                            <div class="d-flex align-items-center gap-4 mb-4 pb-4 border-bottom border-light">
+                                <img src="https://lh3.googleusercontent.com/aida-public/AB6AXuDgvaOxC-svqil2c3qpycViz2eXgIuHpjFhBnFsTbpRRAGL4cmOwYuAYKPJ5lF8kOoYfw-9GiVTXFcGsZYKM9Iwxg1JYModWL7B9SkkesmLokRloh90H_F4P1hjBPlCaHKa6sTPHe-5mFoW0MJrRwkax5YWjWgqUQVlq3NRwpB1Oi0Yis7KyxuOB_HLJ_eQrMPsQlTEp5qy6c3uixkuyy4XxqYOCOURUycy5qAYHH2xcu_4nDnBxwd3JTiFG-R7_mUwx8JXzW4gjgIJ" class="rounded-3 shadow-sm" style="width: 64px; height: 64px; object-fit: cover;" alt="Customer">
+                                <div>
+                                    <p class="h6 fw-bold text-dark m-0">이지은 님</p>
+                                    <p class="text-primary small fw-bold mb-0">VVIP 회원</p>
+                                </div>
+                            </div>
+                            <div class="d-flex flex-column gap-3 mb-4">
+                                <div class="d-flex justify-content-between small">
+                                    <span class="text-secondary">연락처</span>
+                                    <span class="fw-bold text-dark">010-1234-5678</span>
+                                </div>
+                                <div class="d-flex justify-content-between small">
+                                    <span class="text-secondary">이메일</span>
+                                    <span class="fw-bold text-dark">jieun.lee@example.com</span>
+                                </div>
+                                <div class="d-flex justify-content-between small">
+                                    <span class="text-secondary">최근 이용</span>
+                                    <span class="text-primary fw-bold">12일 전 이용</span>
+                                </div>
+                            </div>
+                            <button class="btn btn-light bg-primary bg-opacity-5 text-primary w-100 fw-bold small border-0 py-2.5">고객 상세 이력 보기</button>
+                        </div>
+
+                        <!-- Timeline Card -->
+                        <div class="fh-card border-0 shadow-sm p-4">
+                            <h4 class="h6 fw-bold text-dark mb-4 d-flex align-items-center gap-2">
+                                <span class="material-symbols-outlined text-primary fs-5">history</span> 예약 타임라인
+                            </h4>
+                            <div class="fh-timeline-v2">
+                                <div class="timeline-v2-item">
+                                    <div class="timeline-v2-dot shadow-sm" style="background-color: #ef4444; border: 3px solid white; left: -2.65rem; top: 0.15rem;">
+                                        <span class="material-symbols-outlined text-white" style="font-size: 12px;">close</span>
+                                    </div>
+                                    <p class="text-xs font-bold text-danger mb-0">오늘 14:22</p>
+                                    <p class="small fw-bold text-dark mb-0">취소 요청 접수</p>
+                                    <p class="text-secondary" style="font-size: 11px;">고객 직접 취소 요청 (Web)</p>
+                                </div>
+                                <div class="timeline-v2-item">
+                                    <div class="timeline-v2-dot shadow-sm" style="background-color: #10b981; border: 3px solid white; left: -2.65rem; top: 0.15rem;">
+                                        <span class="material-symbols-outlined text-white" style="font-size: 12px;">payments</span>
+                                    </div>
+                                    <p class="text-xs font-bold text-secondary mb-0">2024.05.20 10:15</p>
+                                    <p class="small fw-bold text-dark mb-0">결제 완료</p>
+                                    <p class="text-secondary" style="font-size: 11px;">신용카드 일시불 결제 승인</p>
+                                </div>
+                                <div class="timeline-v2-item mb-0">
+                                    <div class="timeline-v2-dot shadow-sm" style="background-color: #3b82f6; border: 3px solid white; left: -2.65rem; top: 0.15rem;">
+                                        <span class="material-symbols-outlined text-white" style="font-size: 12px;">add</span>
+                                    </div>
+                                    <p class="text-xs font-bold text-secondary mb-0">2024.05.20 10:10</p>
+                                    <p class="small fw-bold text-dark mb-0">예약 신청</p>
+                                    <p class="text-secondary" style="font-size: 11px;">오토캠핑 A-1 구역 대기 접수</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+</body>
+</html>

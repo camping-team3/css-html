@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+
+<html lang="ko"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "primary": "#2c5926",
+              "background-light": "#f6f7f6",
+              "background-dark": "#161d15",
+            },
+            fontFamily: {
+              "display": ["Plus Jakarta Sans", "Noto Sans KR", "sans-serif"]
+            },
+            borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+          },
+        },
+      }
+    </script>
+<title>관리자 패널 - 공지사항 관리</title>
+</head>
+<body class="bg-background-light dark:bg-background-dark font-display text-slate-900 dark:text-slate-100">
+<div class="flex min-h-screen">
+<!-- Sidebar -->
+<aside class="w-64 border-r border-slate-200 dark:border-slate-800 bg-white dark:bg-background-dark flex flex-col fixed h-full">
+<div class="p-6 flex items-center gap-3">
+<div class="size-10 rounded-full bg-primary flex items-center justify-center text-white">
+<span class="material-symbols-outlined">shield_person</span>
+</div>
+<div>
+<h1 class="text-base font-bold leading-tight">관리자 패널</h1>
+<p class="text-xs text-slate-500">Admin Dashboard</p>
+</div>
+</div>
+<nav class="flex-1 px-4 space-y-1">
+<a class="flex items-center gap-3 px-3 py-2 text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 rounded-lg transition-colors" href="#">
+<span class="material-symbols-outlined text-[22px]">home</span>
+<span class="text-sm font-medium">홈 대시보드</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 rounded-lg transition-colors" href="#">
+<span class="material-symbols-outlined text-[22px]">calendar_today</span>
+<span class="text-sm font-medium">통합 예약 관리</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 rounded-lg transition-colors" href="#">
+<span class="material-symbols-outlined text-[22px]">quiz</span>
+<span class="text-sm font-medium">Q&amp;A 관리</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 rounded-lg transition-colors" href="#">
+<span class="material-symbols-outlined text-[22px]">group</span>
+<span class="text-sm font-medium">사용자 관리</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 rounded-lg transition-colors" href="#">
+<span class="material-symbols-outlined text-[22px]">bar_chart</span>
+<span class="text-sm font-medium">통계 리포트</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 rounded-lg transition-colors" href="#">
+<span class="material-symbols-outlined text-[22px]">gallery_thumbnail</span>
+<span class="text-sm font-medium">갤러리 관리</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 bg-primary/10 text-primary rounded-lg transition-colors" href="#">
+<span class="material-symbols-outlined text-[22px] fill-current">notifications_active</span>
+<span class="text-sm font-bold">공지사항 관리</span>
+</a>
+</nav>
+<div class="p-4 border-t border-slate-200 dark:border-slate-800">
+<div class="flex items-center gap-3 p-2">
+<div class="size-9 rounded-full bg-slate-200 dark:bg-slate-700 overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="Admin user profile avatar" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDA8dinoK_-9sixECrxhGuV59MDKWiGVaujyeQbzuE_UagB-g3scvv4n4h0i6YIYTpp54NA7GiRRXwknChep-CkdpID4nXV1uTWLsLMoJUFa7NfUMvf8rDbyjdhg0bBwx6TVFzfoC63yRxDsO-YrLBNyUvdz7CM1jiaw1dsmC55LLutk4ll_xRi0EQu_272EV25QyO-qangmgVmxlY9pStdlSn66Zx_38ce510H6XicXFZafzOCxvL0rWA32m5sc4kIhgn7rR4GzFo0"/>
+</div>
+<div class="flex-1 overflow-hidden">
+<p class="text-sm font-bold truncate">최고관리자</p>
+<p class="text-xs text-slate-500 truncate">admin@company.com</p>
+</div>
+<button class="text-slate-400 hover:text-slate-600">
+<span class="material-symbols-outlined text-sm">logout</span>
+</button>
+</div>
+</div>
+</aside>
+<!-- Main Content -->
+<main class="flex-1 ml-64 flex flex-col min-h-screen">
+<!-- Header -->
+<header class="h-16 bg-white dark:bg-background-dark border-b border-slate-200 dark:border-slate-800 px-8 flex items-center justify-between sticky top-0 z-10">
+<div class="flex items-center gap-4 w-96">
+<div class="relative w-full">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 text-xl">search</span>
+<input class="w-full pl-10 pr-4 py-2 bg-slate-100 dark:bg-slate-800 border-none rounded-lg text-sm focus:ring-2 focus:ring-primary/20" placeholder="검색어를 입력하세요..." type="text"/>
+</div>
+</div>
+<div class="flex items-center gap-2">
+<button class="p-2 rounded-lg text-slate-500 hover:bg-slate-100 dark:hover:bg-slate-800 relative">
+<span class="material-symbols-outlined">notifications</span>
+<span class="absolute top-2 right-2.5 w-2 h-2 bg-red-500 rounded-full border-2 border-white dark:border-background-dark"></span>
+</button>
+<button class="p-2 rounded-lg text-slate-500 hover:bg-slate-100 dark:hover:bg-slate-800">
+<span class="material-symbols-outlined">settings</span>
+</button>
+<div class="h-6 w-px bg-slate-200 dark:bg-slate-800 mx-2"></div>
+<button class="flex items-center gap-2 pl-2">
+<span class="text-sm font-medium">관리 서비스 바로가기</span>
+<span class="material-symbols-outlined text-sm">open_in_new</span>
+</button>
+</div>
+</header>
+<!-- Content Area -->
+<div class="p-8 space-y-6">
+<div class="flex items-end justify-between">
+<div>
+<h2 class="text-2xl font-black tracking-tight text-slate-900 dark:text-slate-50">공지사항 관리</h2>
+<p class="text-slate-500 mt-1">전체 서비스 공지사항을 등록하고 편집할 수 있습니다.</p>
+</div>
+<button class="flex items-center gap-2 bg-primary text-white px-5 py-2.5 rounded-lg font-bold text-sm hover:bg-primary/90 transition-all shadow-sm">
+<span class="material-symbols-outlined text-lg">add</span>
+<span>새 공지 작성</span>
+</button>
+</div>
+<!-- Tabs/Filters -->
+<div class="flex items-center gap-1 border-b border-slate-200 dark:border-slate-800">
+<button class="px-6 py-3 text-sm font-bold border-b-2 border-primary text-primary">전체 (42)</button>
+<button class="px-6 py-3 text-sm font-medium text-slate-500 hover:text-slate-800 dark:hover:text-slate-200 transition-colors">필독</button>
+<button class="px-6 py-3 text-sm font-medium text-slate-500 hover:text-slate-800 dark:hover:text-slate-200 transition-colors">일반</button>
+<button class="px-6 py-3 text-sm font-medium text-slate-500 hover:text-slate-800 dark:hover:text-slate-200 transition-colors">이벤트</button>
+</div>
+<!-- Notice Table -->
+<div class="bg-white dark:bg-background-dark rounded-xl border border-slate-200 dark:border-slate-800 overflow-hidden">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="bg-slate-50 dark:bg-slate-800/50 text-slate-500 text-xs font-bold uppercase tracking-wider">
+<th class="px-6 py-4 w-16">No.</th>
+<th class="px-6 py-4 w-28">카테고리</th>
+<th class="px-6 py-4">제목</th>
+<th class="px-6 py-4 w-32">등록일</th>
+<th class="px-6 py-4 w-24">조회수</th>
+<th class="px-6 py-4 w-28 text-center">관리</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-slate-100 dark:divide-slate-800">
+<!-- Row 1 -->
+<tr class="hover:bg-slate-50/50 dark:hover:bg-slate-800/30 transition-colors">
+<td class="px-6 py-4 text-sm text-slate-500">42</td>
+<td class="px-6 py-4">
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-bold bg-red-100 text-red-700 dark:bg-red-900/30 dark:text-red-400">필독</span>
+</td>
+<td class="px-6 py-4">
+<a class="text-sm font-semibold text-slate-900 dark:text-slate-100 hover:text-primary transition-colors" href="#">2024년 하반기 서버 정기 점검 안내</a>
+<span class="ml-2 material-symbols-outlined text-[14px] text-primary align-middle">push_pin</span>
+</td>
+<td class="px-6 py-4 text-sm text-slate-500">2024.10.24</td>
+<td class="px-6 py-4 text-sm text-slate-500">1,204</td>
+<td class="px-6 py-4">
+<div class="flex items-center justify-center gap-2">
+<button class="p-1.5 rounded bg-slate-100 dark:bg-slate-800 text-slate-500 hover:text-primary transition-colors">
+<span class="material-symbols-outlined text-lg">edit</span>
+</button>
+<button class="p-1.5 rounded bg-slate-100 dark:bg-slate-800 text-slate-500 hover:text-red-600 transition-colors">
+<span class="material-symbols-outlined text-lg">delete</span>
+</button>
+</div>
+</td>
+</tr>
+<!-- Row 2 -->
+<tr class="hover:bg-slate-50/50 dark:hover:bg-slate-800/30 transition-colors">
+<td class="px-6 py-4 text-sm text-slate-500">41</td>
+<td class="px-6 py-4">
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-bold bg-blue-100 text-blue-700 dark:bg-blue-900/30 dark:text-blue-400">일반</span>
+</td>
+<td class="px-6 py-4">
+<a class="text-sm font-semibold text-slate-900 dark:text-slate-100 hover:text-primary transition-colors" href="#">사용자 약관 및 개인정보 처리방침 개정 안내</a>
+</td>
+<td class="px-6 py-4 text-sm text-slate-500">2024.10.22</td>
+<td class="px-6 py-4 text-sm text-slate-500">856</td>
+<td class="px-6 py-4">
+<div class="flex items-center justify-center gap-2">
+<button class="p-1.5 rounded bg-slate-100 dark:bg-slate-800 text-slate-500 hover:text-primary transition-colors">
+<span class="material-symbols-outlined text-lg">edit</span>
+</button>
+<button class="p-1.5 rounded bg-slate-100 dark:bg-slate-800 text-slate-500 hover:text-red-600 transition-colors">
+<span class="material-symbols-outlined text-lg">delete</span>
+</button>
+</div>
+</td>
+</tr>
+<!-- Row 3 -->
+<tr class="hover:bg-slate-50/50 dark:hover:bg-slate-800/30 transition-colors">
+<td class="px-6 py-4 text-sm text-slate-500">40</td>
+<td class="px-6 py-4">
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-bold bg-purple-100 text-purple-700 dark:bg-purple-900/30 dark:text-purple-400">이벤트</span>
+</td>
+<td class="px-6 py-4">
+<a class="text-sm font-semibold text-slate-900 dark:text-slate-100 hover:text-primary transition-colors" href="#">가을맞이 고객 감사 경품 이벤트 당첨자 발표</a>
+</td>
+<td class="px-6 py-4 text-sm text-slate-500">2024.10.18</td>
+<td class="px-6 py-4 text-sm text-slate-500">2,431</td>
+<td class="px-6 py-4">
+<div class="flex items-center justify-center gap-2">
+<button class="p-1.5 rounded bg-slate-100 dark:bg-slate-800 text-slate-500 hover:text-primary transition-colors">
+<span class="material-symbols-outlined text-lg">edit</span>
+</button>
+<button class="p-1.5 rounded bg-slate-100 dark:bg-slate-800 text-slate-500 hover:text-red-600 transition-colors">
+<span class="material-symbols-outlined text-lg">delete</span>
+</button>
+</div>
+</td>
+</tr>
+<!-- Row 4 -->
+<tr class="hover:bg-slate-50/50 dark:hover:bg-slate-800/30 transition-colors">
+<td class="px-6 py-4 text-sm text-slate-500">39</td>
+<td class="px-6 py-4">
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-bold bg-blue-100 text-blue-700 dark:bg-blue-900/30 dark:text-blue-400">일반</span>
+</td>
+<td class="px-6 py-4">
+<a class="text-sm font-semibold text-slate-900 dark:text-slate-100 hover:text-primary transition-colors" href="#">추석 연휴 기간 고객센터 운영 시간 변경 안내</a>
+</td>
+<td class="px-6 py-4 text-sm text-slate-500">2024.09.12</td>
+<td class="px-6 py-4 text-sm text-slate-500">542</td>
+<td class="px-6 py-4">
+<div class="flex items-center justify-center gap-2">
+<button class="p-1.5 rounded bg-slate-100 dark:bg-slate-800 text-slate-500 hover:text-primary transition-colors">
+<span class="material-symbols-outlined text-lg">edit</span>
+</button>
+<button class="p-1.5 rounded bg-slate-100 dark:bg-slate-800 text-slate-500 hover:text-red-600 transition-colors">
+<span class="material-symbols-outlined text-lg">delete</span>
+</button>
+</div>
+</td>
+</tr>
+<!-- Row 5 -->
+<tr class="hover:bg-slate-50/50 dark:hover:bg-slate-800/30 transition-colors">
+<td class="px-6 py-4 text-sm text-slate-500">38</td>
+<td class="px-6 py-4">
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-bold bg-purple-100 text-purple-700 dark:bg-purple-900/30 dark:text-purple-400">이벤트</span>
+</td>
+<td class="px-6 py-4">
+<a class="text-sm font-semibold text-slate-900 dark:text-slate-100 hover:text-primary transition-colors" href="#">리뉴얼 기념 포인트 2배 적립 프로모션 (기간 연장)</a>
+</td>
+<td class="px-6 py-4 text-sm text-slate-500">2024.09.01</td>
+<td class="px-6 py-4 text-sm text-slate-500">3,110</td>
+<td class="px-6 py-4">
+<div class="flex items-center justify-center gap-2">
+<button class="p-1.5 rounded bg-slate-100 dark:bg-slate-800 text-slate-500 hover:text-primary transition-colors">
+<span class="material-symbols-outlined text-lg">edit</span>
+</button>
+<button class="p-1.5 rounded bg-slate-100 dark:bg-slate-800 text-slate-500 hover:text-red-600 transition-colors">
+<span class="material-symbols-outlined text-lg">delete</span>
+</button>
+</div>
+</td>
+</tr>
+</tbody>
+</table>
+<!-- Pagination -->
+<div class="px-6 py-4 flex items-center justify-between border-t border-slate-100 dark:border-slate-800">
+<p class="text-sm text-slate-500">총 42개 항목 중 1-5 표시</p>
+<div class="flex items-center gap-1">
+<button class="size-8 flex items-center justify-center rounded border border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-800 disabled:opacity-50" disabled="">
+<span class="material-symbols-outlined text-lg">chevron_left</span>
+</button>
+<button class="size-8 flex items-center justify-center rounded bg-primary text-white font-bold text-sm">1</button>
+<button class="size-8 flex items-center justify-center rounded border border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-800 font-medium text-sm">2</button>
+<button class="size-8 flex items-center justify-center rounded border border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-800 font-medium text-sm">3</button>
+<button class="size-8 flex items-center justify-center rounded border border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-800 font-medium text-sm">4</button>
+<span class="px-2 text-slate-400">...</span>
+<button class="size-8 flex items-center justify-center rounded border border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-800 font-medium text-sm">9</button>
+<button class="size-8 flex items-center justify-center rounded border border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-800">
+<span class="material-symbols-outlined text-lg">chevron_right</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Bulk Actions and Legend -->
+<div class="flex items-center justify-between p-4 bg-primary/5 rounded-xl border border-primary/10">
+<div class="flex items-center gap-4">
+<span class="text-sm font-bold text-primary">일괄 관리</span>
+<button class="px-4 py-1.5 bg-white dark:bg-background-dark border border-slate-200 dark:border-slate-800 rounded text-xs font-semibold hover:bg-slate-50">선택 삭제</button>
+<button class="px-4 py-1.5 bg-white dark:bg-background-dark border border-slate-200 dark:border-slate-800 rounded text-xs font-semibold hover:bg-slate-50">상태 변경</button>
+</div>
+<div class="flex items-center gap-4 text-xs text-slate-500">
+<div class="flex items-center gap-1.5">
+<span class="w-2 h-2 rounded-full bg-red-500"></span> 필독 공지
+                    </div>
+<div class="flex items-center gap-1.5">
+<span class="w-2 h-2 rounded-full bg-blue-500"></span> 일반 소식
+                    </div>
+<div class="flex items-center gap-1.5">
+<span class="w-2 h-2 rounded-full bg-purple-500"></span> 프로모션/이벤트
+                    </div>
+</div>
+</div>
+</div>
+</main>
+</div>
+</body></html>

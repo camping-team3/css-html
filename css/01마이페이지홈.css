@@ -1,0 +1,36 @@
+/* 01마이페이지홈.css - Page Specific Styles */
+
+.stat-card {
+    padding: 1.5rem !important;
+    transition: all 0.2s;
+}
+
+.stat-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 20px rgba(0,0,0,0.05);
+}
+
+.logout-btn {
+    color: #ef4444;
+    transition: all 0.2s;
+}
+
+.logout-btn:hover {
+    background-color: #fef2f2 !important;
+    color: #b91c1c !important;
+}
+
+.reservation-badge-group {
+    display: flex;
+    align-items: center;
+}
+
+.reservation-section .fh-card img {
+    min-height: 200px;
+}
+
+@media (max-width: 767px) {
+    .reservation-section .fh-card img {
+        height: 200px;
+    }
+}

@@ -1,0 +1,53 @@
+/* 35메인허브.css - Project Gateway Hub */
+
+.hub-wrapper {
+    min-height: 100vh;
+    background: linear-gradient(135deg, #f6f7f6 0%, #e2e8f0 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.hub-card {
+    background: white;
+    border-radius: 2rem;
+    padding: 3rem;
+    width: 100%;
+    max-width: 900px;
+    box-shadow: 0 40px 100px -20px rgba(44, 89, 38, 0.15);
+}
+
+.mode-selector-card {
+    border: 2px solid var(--fh-border);
+    border-radius: 1.5rem;
+    padding: 2.5rem;
+    text-align: center;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    cursor: pointer;
+    background: white;
+    text-decoration: none;
+    display: block;
+}
+
+.mode-selector-card:hover {
+    border-color: var(--fh-primary);
+    transform: translateY(-10px);
+    box-shadow: 0 20px 40px -10px rgba(44, 89, 38, 0.1);
+}
+
+.mode-icon {
+    width: 80px;
+    height: 80px;
+    background: var(--fh-primary-light);
+    color: var(--fh-primary);
+    border-radius: 1.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 1.5rem;
+}
+
+.mode-selector-card:hover .mode-icon {
+    background: var(--fh-primary);
+    color: white;
+}

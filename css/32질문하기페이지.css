@@ -1,0 +1,33 @@
+/* 32질문하기페이지.css - User Ask Question */
+
+.question-upload-zone {
+    border: 2px dashed var(--fh-border);
+    border-radius: var(--fh-radius);
+    padding: 3rem;
+    text-align: center;
+    background-color: var(--fh-bg-light);
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.question-upload-zone:hover {
+    background-color: var(--fh-primary-light);
+    border-color: var(--fh-primary);
+}
+
+.editor-min-height {
+    min-height: 240px;
+}
+
+.btn-cancel-hover {
+    transition: all 0.2s ease !important;
+    background-color: white !important;
+    color: #64748b !important;
+    border: 1px solid rgba(44, 89, 38, 0.1) !important;
+}
+
+.btn-cancel-hover:hover {
+    background-color: rgba(44, 89, 38, 0.05) !important;
+    border-color: var(--fh-primary) !important;
+    color: var(--fh-primary) !important;
+}

@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="utf-8"/>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+    <title>공지사항 관리 - Camping Jigi Admin</title>
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Google Fonts & Icons -->
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet"/>
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+    <!-- Common CSS -->
+    <link href="css/common.css" rel="stylesheet"/>
+    <!-- Page Specific CSS -->
+    <link href="css/07공지사항관리.css" rel="stylesheet"/>
+    <style>
+        .fw-black { font-weight: 900; }
+        .text-xs { font-size: 0.75rem; }
+        .tracking-wider { letter-spacing: 0.05em; }
+        .pin-icon { font-size: 14px; vertical-align: middle; color: var(--fh-primary); margin-left: 4px; }
+        .bulk-action-bar {
+            background-color: rgba(44, 89, 38, 0.05);
+            border: 1px solid rgba(44, 89, 38, 0.1);
+            border-radius: 0.75rem;
+            padding: 1rem 1.5rem;
+        }
+    </style>
+</head>
+<body class="bg-light">
+    <div class="fh-admin-wrapper">
+        <!-- Sidebar -->
+        <aside class="fh-admin-sidebar shadow-sm">
+            <div class="p-4 border-bottom border-primary border-opacity-10 mb-4">
+                <div class="d-flex align-items-center gap-3 py-2">
+                    <div class="brand-icon shadow-sm" style="background: var(--fh-primary); width: 40px; height: 40px; border-radius: 50%;">
+                        <span class="material-symbols-outlined text-white">shield_person</span>
+                    </div>
+                    <div>
+                        <h1 class="h6 fw-bold text-dark m-0" style="font-size: 0.9rem;">관리자 패널</h1>
+                        <p class="text-secondary m-0" style="font-size: 0.65rem; font-weight: 600;">Admin Dashboard</p>
+                    </div>
+                </div>
+            </div>
+            <nav class="fh-sidebar-nav px-3 flex-grow-1 gap-1">
+                <a href="#" class="nav-item">
+                    <span class="material-symbols-outlined">home</span>
+                    <span class="fw-medium small">홈 대시보드</span>
+                </a>
+                <a href="#" class="nav-item">
+                    <span class="material-symbols-outlined">calendar_today</span>
+                    <span class="fw-medium small">통합 예약 관리</span>
+                </a>
+                <a href="#" class="nav-item">
+                    <span class="material-symbols-outlined">quiz</span>
+                    <span class="fw-medium small">Q&A 관리</span>
+                </a>
+                <a href="#" class="nav-item">
+                    <span class="material-symbols-outlined">group</span>
+                    <span class="fw-medium small">사용자 관리</span>
+                </a>
+                <a href="#" class="nav-item">
+                    <span class="material-symbols-outlined">bar_chart</span>
+                    <span class="fw-medium small">통계 리포트</span>
+                </a>
+                <a href="#" class="nav-item">
+                    <span class="material-symbols-outlined">gallery_thumbnail</span>
+                    <span class="fw-medium small">갤러리 관리</span>
+                </a>
+                <a href="07공지사항관리.html" class="nav-item active">
+                    <span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">notifications_active</span>
+                    <span class="fw-bold small">공지사항 관리</span>
+                </a>
+            </nav>
+            <div class="p-4 border-top border-primary border-opacity-10 mt-auto">
+                <div class="d-flex align-items-center gap-3 p-2">
+                    <div class="user-avatar shadow-sm" style="width: 36px; height: 36px;">
+                        <img src="https://lh3.googleusercontent.com/aida-public/AB6AXuDA8dinoK_-9sixECrxhGuV59MDKWiGVaujyeQbzuE_UagB-g3scvv4n4h0i6YIYTpp54NA7GiRRXwknChep-CkdpID4nXV1uTWLsLMoJUFa7NfUMvf8rDbyjdhg0bBwx6TVFzfoC63yRxDsO-YrLBNyUvdz7CM1jiaw1dsmC55LLutk4ll_xRi0EQu_272EV25QyO-qangmgVmxlY9pStdlSn66Zx_38ce510H6XicXFZafzOCxvL0rWA32m5sc4kIhgn7rR4GzFo0" alt="Admin">
+                    </div>
+                    <div class="flex-grow-1 overflow-hidden">
+                        <p class="small fw-bold text-dark m-0 truncate">최고관리자</p>
+                        <p class="text-secondary truncate m-0" style="font-size: 0.7rem;">admin@company.com</p>
+                    </div>
+                    <button class="btn p-0 text-secondary hover-primary border-0"><span class="material-symbols-outlined fs-6">logout</span></button>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="fh-admin-main">
+            <!-- Header -->
+            <header class="fh-admin-header bg-white bg-opacity-80 backdrop-blur-md">
+                <div class="search-wrapper" style="max-width: 400px; width: 100%;">
+                    <div class="input-group">
+                        <span class="input-group-text bg-light border-0"><span class="material-symbols-outlined fs-5 text-secondary">search</span></span>
+                        <input type="text" class="form-control bg-light border-0 py-2 shadow-none small" placeholder="검색어를 입력하세요..." style="font-size: 0.85rem;">
+                    </div>
+                </div>
+                <div class="d-flex align-items-center gap-3 ms-4">
+                    <button class="btn-icon position-relative bg-light rounded-3" style="width: 40px; height: 40px;">
+                        <span class="material-symbols-outlined fs-5">notifications</span>
+                        <span class="position-absolute top-0 end-0 mt-2 me-2 p-1 bg-danger border border-light rounded-circle" style="width: 8px; height: 8px;"></span>
+                    </button>
+                    <button class="btn-icon bg-light rounded-3" style="width: 40px; height: 40px;"><span class="material-symbols-outlined fs-5">settings</span></button>
+                    <div class="vr mx-2 opacity-10"></div>
+                    <button class="btn btn-link text-dark text-decoration-none small fw-bold d-flex align-items-center gap-2 p-0">
+                        관리 서비스 바로가기 <span class="material-symbols-outlined fs-6">open_in_new</span>
+                    </button>
+                </div>
+            </header>
+
+            <div class="p-4 p-lg-5">
+                <!-- Page Title -->
+                <div class="d-flex justify-content-between align-items-end mb-5">
+                    <div>
+                        <h2 class="display-6 fw-black text-dark mb-1">공지사항 관리</h2>
+                        <p class="text-secondary fw-medium m-0">전체 서비스 공지사항을 등록하고 편집할 수 있습니다.</p>
+                    </div>
+                    <button onclick="location.href='12공지사항등록.html'" class="btn btn-primary px-4 py-2.5 fw-bold d-flex align-items-center gap-2 shadow-sm rounded-3 border-0">
+                        <span class="material-symbols-outlined fs-5">add</span>
+                        <span>새 공지 작성</span>
+                    </button>
+                </div>
+
+                <!-- Admin Tabs -->
+                <div class="admin-tabs border-bottom mb-4">
+                    <div class="admin-tab-item active fw-bold border-bottom border-primary border-2">전체 (42)</div>
+                    <div class="admin-tab-item fw-medium text-secondary">필독</div>
+                    <div class="admin-tab-item fw-medium text-secondary">일반</div>
+                    <div class="admin-tab-item fw-medium text-secondary">이벤트</div>
+                </div>
+
+                <!-- Notice Table -->
+                <div class="fh-card shadow-sm border-primary border-opacity-10 overflow-hidden mb-4">
+                    <div class="table-responsive">
+                        <table class="fh-table">
+                            <thead class="bg-light">
+                                <tr>
+                                    <th class="text-xs fw-bold text-secondary text-uppercase" style="width: 80px;">No.</th>
+                                    <th class="text-xs fw-bold text-secondary text-uppercase" style="width: 120px;">카테고리</th>
+                                    <th class="text-xs fw-bold text-secondary text-uppercase">제목</th>
+                                    <th class="text-xs fw-bold text-secondary text-uppercase" style="width: 150px;">등록일</th>
+                                    <th class="text-xs fw-bold text-secondary text-uppercase text-center" style="width: 100px;">조회수</th>
+                                    <th class="text-xs fw-bold text-secondary text-uppercase text-center" style="width: 120px;">관리</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <!-- Row 1 -->
+                                <tr>
+                                    <td class="text-secondary">42</td>
+                                    <td><span class="badge bg-danger bg-opacity-10 text-danger fw-bold px-2.5 py-1 rounded-pill" style="font-size: 0.7rem;">필독</span></td>
+                                    <td>
+                                        <a href="#" class="text-dark fw-bold text-decoration-none hover-primary">2024년 하반기 서버 정기 점검 안내</a>
+                                        <span class="material-symbols-outlined pin-icon">push_pin</span>
+                                    </td>
+                                    <td class="text-secondary small">2024.10.24</td>
+                                    <td class="text-center text-secondary">1,204</td>
+                                    <td class="text-center">
+                                        <div class="d-flex justify-content-center gap-1">
+                                            <button class="btn btn-icon btn-sm hover-primary bg-light rounded"><span class="material-symbols-outlined fs-5">edit</span></button>
+                                            <button class="btn btn-icon btn-sm hover-danger bg-light rounded"><span class="material-symbols-outlined fs-5">delete</span></button>
+                                        </div>
+                                    </td>
+                                </tr>
+                                <!-- Row 2 -->
+                                <tr>
+                                    <td class="text-secondary">41</td>
+                                    <td><span class="badge bg-primary bg-opacity-10 text-primary fw-bold px-2.5 py-1 rounded-pill" style="font-size: 0.7rem;">일반</span></td>
+                                    <td><a href="#" class="text-dark fw-bold text-decoration-none hover-primary">사용자 약관 및 개인정보 처리방침 개정 안내</a></td>
+                                    <td class="text-secondary small">2024.10.22</td>
+                                    <td class="text-center text-secondary">856</td>
+                                    <td class="text-center">
+                                        <div class="d-flex justify-content-center gap-1">
+                                            <button class="btn btn-icon btn-sm hover-primary bg-light rounded"><span class="material-symbols-outlined fs-5">edit</span></button>
+                                            <button class="btn btn-icon btn-sm hover-danger bg-light rounded"><span class="material-symbols-outlined fs-5">delete</span></button>
+                                        </div>
+                                    </td>
+                                </tr>
+                                <!-- Row 3 -->
+                                <tr>
+                                    <td class="text-secondary">40</td>
+                                    <td><span class="badge bg-info bg-opacity-10 text-info fw-bold px-2.5 py-1 rounded-pill" style="font-size: 0.7rem;">이벤트</span></td>
+                                    <td><a href="#" class="text-dark fw-bold text-decoration-none hover-primary">가을맞이 고객 감사 경품 이벤트 당첨자 발표</a></td>
+                                    <td class="text-secondary small">2024.10.18</td>
+                                    <td class="text-center text-secondary">2,431</td>
+                                    <td class="text-center">
+                                        <div class="d-flex justify-content-center gap-1">
+                                            <button class="btn btn-icon btn-sm hover-primary bg-light rounded"><span class="material-symbols-outlined fs-5">edit</span></button>
+                                            <button class="btn btn-icon btn-sm hover-danger bg-light rounded"><span class="material-symbols-outlined fs-5">delete</span></button>
+                                        </div>
+                                    </td>
+                                </tr>
+                                <!-- Row 4 -->
+                                <tr>
+                                    <td class="text-secondary">39</td>
+                                    <td><span class="badge bg-primary bg-opacity-10 text-primary fw-bold px-2.5 py-1 rounded-pill" style="font-size: 0.7rem;">일반</span></td>
+                                    <td><a href="#" class="text-dark fw-bold text-decoration-none hover-primary">추석 연휴 기간 고객센터 운영 시간 변경 안내</a></td>
+                                    <td class="text-secondary small">2024.09.12</td>
+                                    <td class="text-center text-secondary">542</td>
+                                    <td class="text-center">
+                                        <div class="d-flex justify-content-center gap-1">
+                                            <button class="btn btn-icon btn-sm hover-primary bg-light rounded"><span class="material-symbols-outlined fs-5">edit</span></button>
+                                            <button class="btn btn-icon btn-sm hover-danger bg-light rounded"><span class="material-symbols-outlined fs-5">delete</span></button>
+                                        </div>
+                                    </td>
+                                </tr>
+                                <!-- Row 5 -->
+                                <tr>
+                                    <td class="text-secondary">38</td>
+                                    <td><span class="badge bg-info bg-opacity-10 text-info fw-bold px-2.5 py-1 rounded-pill" style="font-size: 0.7rem;">이벤트</span></td>
+                                    <td><a href="#" class="text-dark fw-bold text-decoration-none hover-primary">리뉴얼 기념 포인트 2배 적립 프로모션 (기간 연장)</a></td>
+                                    <td class="text-secondary small">2024.09.01</td>
+                                    <td class="text-center text-secondary">3,110</td>
+                                    <td class="text-center">
+                                        <div class="d-flex justify-content-center gap-1">
+                                            <button class="btn btn-icon btn-sm hover-primary bg-light rounded"><span class="material-symbols-outlined fs-5">edit</span></button>
+                                            <button class="btn btn-icon btn-sm hover-danger bg-light rounded"><span class="material-symbols-outlined fs-5">delete</span></button>
+                                        </div>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <!-- Pagination -->
+                    <div class="px-4 py-3 bg-light bg-opacity-50 d-flex justify-content-between align-items-center border-top">
+                        <div class="text-secondary small">총 42개 항목 중 1-5 표시</div>
+                        <nav>
+                            <ul class="pagination pagination-sm m-0 gap-1">
+                                <li class="page-item disabled"><a class="page-link border bg-transparent text-secondary rounded" href="#"><span class="material-symbols-outlined fs-6">chevron_left</span></a></li>
+                                <li class="page-item active"><a class="page-link border-0 rounded bg-primary text-white" href="#">1</a></li>
+                                <li class="page-item"><a class="page-link border rounded text-dark fw-bold" href="#">2</a></li>
+                                <li class="page-item"><a class="page-link border rounded text-dark fw-bold" href="#">3</a></li>
+                                <li class="page-item"><a class="page-link border rounded text-dark fw-bold" href="#">4</a></li>
+                                <li class="page-item"><a class="page-link border bg-transparent text-secondary rounded" href="#"><span class="material-symbols-outlined fs-6">chevron_right</span></a></li>
+                            </ul>
+                        </nav>
+                    </div>
+                </div>
+
+                <!-- Admin Action Bar -->
+                <div class="bulk-action-bar d-flex justify-content-between align-items-center">
+                    <div class="d-flex align-items-center gap-4">
+                        <span class="small fw-bold text-primary">일괄 관리</span>
+                        <div class="d-flex gap-2">
+                            <button class="btn btn-white btn-sm px-3 shadow-sm border border-secondary border-opacity-10 fw-bold bg-white">선택 삭제</button>
+                            <button class="btn btn-white btn-sm px-3 shadow-sm border border-secondary border-opacity-10 fw-bold bg-white">상태 변경</button>
+                        </div>
+                    </div>
+                    <div class="d-flex gap-4 text-secondary" style="font-size: 0.75rem;">
+                        <div class="d-flex align-items-center gap-2"><span class="rounded-circle" style="width: 8px; height: 8px; background-color: #ef4444;"></span> 필독 공지</div>
+                        <div class="d-flex align-items-center gap-2"><span class="rounded-circle" style="width: 8px; height: 8px; background-color: var(--fh-primary);"></span> 일반 소식</div>
+                        <div class="d-flex align-items-center gap-2"><span class="rounded-circle" style="width: 8px; height: 8px; background-color: #0ea5e9;"></span> 프로모션/이벤트</div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+</body>
+</html>

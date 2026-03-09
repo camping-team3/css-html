@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="utf-8"/>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+    <title>포토갤러리 관리 - Camping Jigi Admin</title>
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Google Fonts & Icons -->
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet"/>
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+    <!-- Common CSS -->
+    <link href="css/common.css" rel="stylesheet"/>
+    <!-- Page Specific CSS -->
+    <link href="css/06포토갤러리관리.css" rel="stylesheet"/>
+    <style>
+        .fw-black { font-weight: 900; }
+        .text-xs { font-size: 0.75rem; }
+        .tracking-wider { letter-spacing: 0.05em; }
+        .category-badge {
+            font-size: 11px;
+            font-weight: 800;
+            padding: 4px 12px;
+            border-radius: 99px;
+            text-transform: uppercase;
+        }
+        .bg-blue-subtle { background-color: #eff6ff; color: #1d4ed8; }
+        .bg-orange-subtle { background-color: #fff7ed; color: #c2410c; }
+        .bg-green-subtle { background-color: #f0fdf4; color: #15803d; }
+        .bg-purple-subtle { background-color: #faf5ff; color: #7e22ce; }
+    </style>
+</head>
+<body class="bg-light">
+    <div class="fh-admin-wrapper">
+        <!-- Sidebar -->
+        <aside class="fh-admin-sidebar shadow-sm">
+            <div class="p-4 border-bottom border-primary border-opacity-10 mb-4">
+                <div class="d-flex align-items-center gap-3 py-2">
+                    <div class="brand-icon shadow-sm" style="background: var(--fh-primary); width: 40px; height: 40px; border-radius: 12px;">
+                        <span class="material-symbols-outlined text-white fs-4">camping</span>
+                    </div>
+                    <div>
+                        <h1 class="h6 fw-bold text-primary m-0">Camping Jigi</h1>
+                        <p class="text-secondary m-0" style="font-size: 0.65rem; font-weight: 600;">Admin Console</p>
+                    </div>
+                </div>
+            </div>
+            <nav class="fh-sidebar-nav px-3 flex-grow-1 gap-1">
+                <a href="#" class="nav-item">
+                    <span class="material-symbols-outlined">dashboard</span>
+                    <span class="fw-bold">Home Dashboard</span>
+                </a>
+                <a href="#" class="nav-item">
+                    <span class="material-symbols-outlined">calendar_month</span>
+                    <span class="fw-bold">Integrated Reservation</span>
+                </a>
+                <a href="#" class="nav-item">
+                    <span class="material-symbols-outlined">question_answer</span>
+                    <span class="fw-bold">Q&A Management</span>
+                </a>
+                <a href="#" class="nav-item">
+                    <span class="material-symbols-outlined">group</span>
+                    <span class="fw-bold">User Management</span>
+                </a>
+                <a href="#" class="nav-item">
+                    <span class="material-symbols-outlined">bar_chart</span>
+                    <span class="fw-bold">Statistics Report</span>
+                </a>
+                <a href="#" class="nav-item active shadow-lg" style="background: var(--fh-primary); color: white;">
+                    <span class="material-symbols-outlined">gallery_thumbnail</span>
+                    <span class="fw-bold">Gallery Management</span>
+                </a>
+            </nav>
+            <div class="p-4 border-top border-primary border-opacity-10 mt-auto">
+                <div class="d-flex align-items-center gap-3 p-2 bg-light rounded-3">
+                    <div class="user-avatar shadow-sm" style="width: 40px; height: 40px; border-radius: 50%; background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuDOzHgLOuuUcJkGtGfkXouPd9BLNrMqkeBrBW5Xre2h0QaDarqVuNwtSfNog4mmUKm6H5fZ_rV-UH6fi-EhSSiE0m0pMa0YpamZ07K3j3aGghPojf71J4a7pydgrl0qxIYDupyIt5YYkDp_bWFxpUwUO0JYhFHhrKcHWhQFP4RIBtUB95EhuNLUODmL7q4uw3RxD3oWlEDGFwkpSjuFD1Fvmiv7LjOwI6GgjkE0AAQrr2alAbCyjCIqXOxf19A5mB-khJ0AneKH_E7e'); background-size: cover;"></div>
+                    <div class="flex-grow-1 overflow-hidden">
+                        <p class="small fw-bold text-dark m-0 truncate">Admin User</p>
+                        <p class="text-secondary truncate m-0" style="font-size: 0.7rem;">master@camping.com</p>
+                    </div>
+                    <button class="btn p-0 text-secondary hover-primary border-0"><span class="material-symbols-outlined fs-5">logout</span></button>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="fh-admin-main">
+            <!-- Header -->
+            <header class="fh-admin-header bg-white bg-opacity-80 backdrop-blur-md">
+                <div class="search-wrapper" style="max-width: 400px; width: 100%;">
+                    <div class="input-group">
+                        <span class="input-group-text bg-light border-0"><span class="material-symbols-outlined fs-5 text-secondary">search</span></span>
+                        <input type="text" class="form-control bg-light border-0 py-2 shadow-none small" placeholder="Search gallery posts..." style="font-size: 0.85rem;">
+                    </div>
+                </div>
+                <div class="d-flex align-items-center gap-3 ms-4">
+                    <button class="btn-icon position-relative bg-light rounded-3" style="width: 40px; height: 40px;">
+                        <span class="material-symbols-outlined fs-5">notifications</span>
+                        <span class="position-absolute top-0 end-0 mt-2 me-2 p-1 bg-danger border border-light rounded-circle" style="width: 8px; height: 8px;"></span>
+                    </button>
+                    <button class="btn-icon bg-light rounded-3" style="width: 40px; height: 40px;"><span class="material-symbols-outlined fs-5">settings</span></button>
+                    <div class="vr mx-2 opacity-10"></div>
+                    <span class="small fw-bold text-dark d-none d-md-block">System Admin</span>
+                </div>
+            </header>
+
+            <div class="p-4 p-lg-5">
+                <!-- Page Title -->
+                <div class="d-flex justify-content-between align-items-center mb-5">
+                    <div>
+                        <h2 class="display-6 fw-black text-dark mb-1">포토갤러리 관리</h2>
+                        <p class="text-secondary fw-medium m-0">Manage and organize camping site photo highlights.</p>
+                    </div>
+                    <button class="btn btn-primary px-4 py-2.5 fw-bold d-flex align-items-center gap-2 shadow-lg rounded-3 border-0">
+                        <span class="material-symbols-outlined fs-5">add</span>
+                        <span>New Post</span>
+                    </button>
+                </div>
+
+                <!-- Table Card -->
+                <div class="fh-card shadow-sm border-primary border-opacity-10 overflow-hidden">
+                    <div class="table-responsive">
+                        <table class="fh-table">
+                            <thead class="bg-light">
+                                <tr>
+                                    <th class="text-xs fw-bold text-secondary text-uppercase tracking-wider">Thumbnail</th>
+                                    <th class="text-xs fw-bold text-secondary text-uppercase tracking-wider">Title</th>
+                                    <th class="text-xs fw-bold text-secondary text-uppercase tracking-wider">Category</th>
+                                    <th class="text-xs fw-bold text-secondary text-uppercase tracking-wider">Date</th>
+                                    <th class="text-xs fw-bold text-secondary text-uppercase tracking-wider text-center">Views</th>
+                                    <th class="text-xs fw-bold text-secondary text-uppercase tracking-wider text-end">Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <!-- Row 1 -->
+                                <tr>
+                                    <td>
+                                        <div class="rounded-3 overflow-hidden shadow-sm" style="width: 64px; height: 48px;">
+                                            <img src="https://lh3.googleusercontent.com/aida-public/AB6AXuADvJKrIjfaM4Z5xlP60geJPAT95bdOHvdBt5ixaHVSqj4mdXJlxYXel8wIB7ETyGT3wQo4jfeoNZ19zFmaF9455ZHqtDFWGXRrka_NF00dWXNM4DldKUoXiD1Dikhpc_7O04HBLrDTVf07up38INzcIFnb4gg_3w4jkQ34C0o1WXIoGo3f95ZPEfsgESdRxy4cFTCA8TQn0mePAieWC8jpqkpzpA3AH9x5wprfrgzNxhxYWfhTHMwgRjzFo-qA14G8Z4CK4-qLCtSc" alt="G" class="w-100 h-100 object-fit-cover">
+                                        </div>
+                                    </td>
+                                    <td>
+                                        <div class="fw-bold text-dark mb-0">Summer Trip Highlights</div>
+                                        <div class="text-secondary" style="font-size: 0.75rem;">Evening lake view at Sector A</div>
+                                    </td>
+                                    <td><span class="category-badge bg-blue-subtle">Camping</span></td>
+                                    <td class="text-secondary small">2023-10-24</td>
+                                    <td class="text-center fw-medium">1,240</td>
+                                    <td class="text-end">
+                                        <div class="d-flex justify-content-end gap-1">
+                                            <button class="btn btn-icon btn-sm hover-primary"><span class="material-symbols-outlined fs-5">edit</span></button>
+                                            <button class="btn btn-icon btn-sm hover-danger"><span class="material-symbols-outlined fs-5 text-danger opacity-75">delete</span></button>
+                                        </div>
+                                    </td>
+                                </tr>
+                                <!-- Row 2 -->
+                                <tr>
+                                    <td>
+                                        <div class="rounded-3 overflow-hidden shadow-sm" style="width: 64px; height: 48px;">
+                                            <img src="https://lh3.googleusercontent.com/aida-public/AB6AXuBRH5z2K42ONVgY_cym9iZMlHlfaycdzJ4HxWKWFtKgiJtgz3AUmrcAuVVBEsKCgq3cLlz1y4F2KFjFrfbe5XW6kUiWz3d1fBu41fdOBLYtH5_qmT-LeNZrV3L_q2t3o6McKxfkxH-MitVeognBKkS26X1T_Mv0ZN6z9EN7Mhbs_7UHS12CpRPiOOw0mVczU2EgTc660BP5mINkH3S1H16xVffPUV3QZfLBpYyoM6SvSLF4ib4eq1lnKGloO_VoFaRHtjnXtG5I9NVH" alt="G" class="w-100 h-100 object-fit-cover">
+                                        </div>
+                                    </td>
+                                    <td>
+                                        <div class="fw-bold text-dark mb-0">Best Campfire Spots</div>
+                                        <div class="text-secondary" style="font-size: 0.75rem;">Safety tips and best locations</div>
+                                    </td>
+                                    <td><span class="category-badge bg-orange-subtle">Tips</span></td>
+                                    <td class="text-secondary small">2023-10-22</td>
+                                    <td class="text-center fw-medium">850</td>
+                                    <td class="text-end">
+                                        <div class="d-flex justify-content-end gap-1">
+                                            <button class="btn btn-icon btn-sm hover-primary"><span class="material-symbols-outlined fs-5">edit</span></button>
+                                            <button class="btn btn-icon btn-sm hover-danger"><span class="material-symbols-outlined fs-5 text-danger opacity-75">delete</span></button>
+                                        </div>
+                                    </td>
+                                </tr>
+                                <!-- Row 3 -->
+                                <tr>
+                                    <td>
+                                        <div class="rounded-3 overflow-hidden shadow-sm" style="width: 64px; height: 48px;">
+                                            <img src="https://lh3.googleusercontent.com/aida-public/AB6AXuDEieFFW-13TMG_PC2jF33-fhGB8qsPTS6vjdiN09ZrGZcNzovdQ7Ag_PgICSuOkGI08BVbCArVykcRFE9RkiBuq-sh50oRaKaDbpgjMMdgyGjFqt8QTT7-BZ8ZpBfjeFlMg9lm-8QUc4bCKA0429cIqTAv_9hkEZvPFSZ8N5fj6sEZ_lUthVayn-Uv9qEhB234z4S2jKu52jOJAo1cHsWzGI64nc3CRuNAB5fK-vhH7Fyxs9-Nf070CY86Q_1z2WWh2DTJvLAIt1Dk" alt="G" class="w-100 h-100 object-fit-cover">
+                                        </div>
+                                    </td>
+                                    <td>
+                                        <div class="fw-bold text-dark mb-0">Autumn Foliage Gallery</div>
+                                        <div class="text-secondary" style="font-size: 0.75rem;">Peak season scenery photos</div>
+                                    </td>
+                                    <td><span class="category-badge bg-green-subtle">Nature</span></td>
+                                    <td class="text-secondary small">2023-10-20</td>
+                                    <td class="text-center fw-medium">2,100</td>
+                                    <td class="text-end">
+                                        <div class="d-flex justify-content-end gap-1">
+                                            <button class="btn btn-icon btn-sm hover-primary"><span class="material-symbols-outlined fs-5">edit</span></button>
+                                            <button class="btn btn-icon btn-sm hover-danger"><span class="material-symbols-outlined fs-5 text-danger opacity-75">delete</span></button>
+                                        </div>
+                                    </td>
+                                </tr>
+                                <!-- Row 4 -->
+                                <tr>
+                                    <td>
+                                        <div class="rounded-3 overflow-hidden shadow-sm" style="width: 64px; height: 48px;">
+                                            <img src="https://lh3.googleusercontent.com/aida-public/AB6AXuCe_X67wG84FcNEWT3ARkHRWNl1vcVjzoxISjQMxYxeYA6PqSJm1lSL35ixO-caJnUbRo146KADiu6txQE1ADBBuC87bVxZ9s1y6rZPOVRTcOUZYcnxuLj7TGX3RnEK5iC3huAaAaj-0vLfia-iP5bC_nHjuL1Cd3x7eP6tGw6niQI_gIiOpTVnSwZWzlWpob2pOrHgo9q24RZT8oYr15AUh9fNWxlswK9fQNkutagdHAhzAPgT9islt_bWl_UjkyZkry5zISqWsf4H" alt="G" class="w-100 h-100 object-fit-cover">
+                                        </div>
+                                    </td>
+                                    <td>
+                                        <div class="fw-bold text-dark mb-0">Must-have Winter Gear</div>
+                                        <div class="text-secondary" style="font-size: 0.75rem;">Essential equipment for winter</div>
+                                    </td>
+                                    <td><span class="category-badge bg-purple-subtle">Equipment</span></td>
+                                    <td class="text-secondary small">2023-10-18</td>
+                                    <td class="text-center fw-medium">560</td>
+                                    <td class="text-end">
+                                        <div class="d-flex justify-content-end gap-1">
+                                            <button class="btn btn-icon btn-sm hover-primary"><span class="material-symbols-outlined fs-5">edit</span></button>
+                                            <button class="btn btn-icon btn-sm hover-danger"><span class="material-symbols-outlined fs-5 text-danger opacity-75">delete</span></button>
+                                        </div>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <!-- Pagination -->
+                    <div class="px-4 py-3 bg-light bg-opacity-50 d-flex justify-content-between align-items-center border-top">
+                        <div class="text-secondary small">Showing <span class="fw-bold text-dark">1</span> to <span class="fw-bold text-dark">4</span> of <span class="fw-bold text-dark">24</span> entries</div>
+                        <nav>
+                            <ul class="pagination pagination-sm m-0 gap-1">
+                                <li class="page-item"><a class="page-link border-0 rounded-2 text-secondary" href="#"><span class="material-symbols-outlined fs-6">chevron_left</span></a></li>
+                                <li class="page-item active"><a class="page-link border-0 rounded-2 bg-primary text-white" href="#">1</a></li>
+                                <li class="page-item"><a class="page-link border-0 rounded-2 text-dark fw-bold" href="#">2</a></li>
+                                <li class="page-item"><a class="page-link border-0 rounded-2 text-dark fw-bold" href="#">3</a></li>
+                                <li class="page-item"><a class="page-link border-0 rounded-2 text-secondary" href="#"><span class="material-symbols-outlined fs-6">chevron_right</span></a></li>
+                            </ul>
+                        </nav>
+                    </div>
+                </div>
+
+                <!-- Footer Summary Grid -->
+                <div class="row g-4 mt-5">
+                    <div class="col-md-4">
+                        <div class="fh-card d-flex align-items-center gap-4 p-4 border-0 shadow-sm">
+                            <div class="icon-box-48" style="background: rgba(44, 89, 38, 0.1); color: var(--fh-primary);"><span class="material-symbols-outlined">collections</span></div>
+                            <div>
+                                <p class="text-xs fw-bold text-secondary text-uppercase tracking-wider mb-1">Total Posts</p>
+                                <p class="h3 fw-black text-dark m-0">124</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="fh-card d-flex align-items-center gap-4 p-4 border-0 shadow-sm">
+                            <div class="icon-box-48" style="background: #fff7ed; color: #c2410c;"><span class="material-symbols-outlined">visibility</span></div>
+                            <div>
+                                <p class="text-xs fw-bold text-secondary text-uppercase tracking-wider mb-1">Total Views</p>
+                                <p class="h3 fw-black text-dark m-0">42.8k</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="fh-card d-flex align-items-center gap-4 p-4 border-0 shadow-sm">
+                            <div class="icon-box-48" style="background: #eff6ff; color: #1d4ed8;"><span class="material-symbols-outlined">today</span></div>
+                            <div>
+                                <p class="text-xs fw-bold text-secondary text-uppercase tracking-wider mb-1">Posts This Month</p>
+                                <p class="h3 fw-black text-dark m-0">12</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+</body>
+</html>

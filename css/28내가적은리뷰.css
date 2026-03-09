@@ -1,0 +1,25 @@
+/* 28내가적은리뷰.css - My Reviews Management */
+
+.my-review-card {
+    transition: all 0.2s;
+    border: 1px solid var(--fh-border);
+}
+
+.my-review-card:hover {
+    border-color: var(--fh-primary);
+    box-shadow: var(--fh-shadow);
+}
+
+.review-thumb {
+    width: 96px;
+    height: 96px;
+    border-radius: 0.75rem;
+    object-fit: cover;
+}
+
+.review-content-text {
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}

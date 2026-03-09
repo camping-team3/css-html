@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+
+<html lang="ko"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#2c5926",
+                        "background-light": "#f6f7f6",
+                        "background-dark": "#161d15",
+                    },
+                    fontFamily: {
+                        "display": ["Plus Jakarta Sans", "Noto Sans KR", "sans-serif"]
+                    },
+                    borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+                },
+            },
+        }
+    </script>
+<style>
+        body { font-family: 'Plus Jakarta Sans', 'Noto Sans KR', sans-serif; }
+        .material-symbols-outlined { font-size: 24px; vertical-align: middle; }
+    </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark text-slate-900 dark:text-slate-100 font-display">
+<div class="relative flex h-auto min-h-screen w-full flex-row overflow-x-hidden">
+<!-- Sidebar -->
+<aside class="w-64 border-r border-primary/10 bg-white dark:bg-background-dark flex flex-col shrink-0">
+<div class="p-6 flex items-center gap-3 border-b border-primary/5">
+<div class="size-8 bg-primary rounded-lg flex items-center justify-center text-white">
+<span class="material-symbols-outlined">forest</span>
+</div>
+<h2 class="text-primary text-lg font-bold tracking-tight">포레스트 헤이븐</h2>
+</div>
+<nav class="flex-1 p-4 flex flex-col gap-2">
+<div class="flex items-center gap-3 px-4 py-3 text-slate-500 hover:bg-primary/5 hover:text-primary rounded-lg cursor-pointer transition-colors">
+<span class="material-symbols-outlined">dashboard</span>
+<span class="text-sm font-semibold">대시보드</span>
+</div>
+<div class="flex items-center gap-3 px-4 py-3 bg-primary/10 text-primary rounded-lg cursor-pointer">
+<span class="material-symbols-outlined">calendar_month</span>
+<span class="text-sm font-semibold">예약 관리</span>
+</div>
+<div class="flex items-center gap-3 px-4 py-3 text-slate-500 hover:bg-primary/5 hover:text-primary rounded-lg cursor-pointer transition-colors">
+<span class="material-symbols-outlined">camping</span>
+<span class="text-sm font-semibold">객실/사이트 관리</span>
+</div>
+<div class="flex items-center gap-3 px-4 py-3 text-slate-500 hover:bg-primary/5 hover:text-primary rounded-lg cursor-pointer transition-colors">
+<span class="material-symbols-outlined">group</span>
+<span class="text-sm font-semibold">회원 관리</span>
+</div>
+<div class="mt-auto flex items-center gap-3 px-4 py-3 text-slate-500 hover:bg-primary/5 hover:text-primary rounded-lg cursor-pointer transition-colors">
+<span class="material-symbols-outlined">settings</span>
+<span class="text-sm font-semibold">설정</span>
+</div>
+</nav>
+</aside>
+<!-- Main Content -->
+<main class="flex-1 flex flex-col">
+<!-- Top Header -->
+<header class="h-16 border-b border-primary/10 bg-white/80 dark:bg-background-dark/80 backdrop-blur-md px-8 flex items-center justify-between sticky top-0 z-10">
+<div class="flex items-center gap-4 flex-1">
+<div class="relative w-full max-w-md">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-slate-400">search</span>
+<input class="w-full pl-10 pr-4 py-2 bg-primary/5 border-none rounded-lg focus:ring-2 focus:ring-primary/20 text-sm" placeholder="예약자명, 예약번호 검색" type="text"/>
+</div>
+</div>
+<div class="flex items-center gap-4">
+<button class="size-10 flex items-center justify-center rounded-lg bg-primary/5 text-slate-600 hover:bg-primary/10 transition-colors">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+<div class="flex items-center gap-3 pl-4 border-l border-primary/10">
+<div class="text-right">
+<p class="text-sm font-bold">관리자 님</p>
+<p class="text-[11px] text-slate-500">운영팀 팀장</p>
+</div>
+<div class="size-10 rounded-full bg-primary/20 bg-cover bg-center" data-alt="Admin user profile picture" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuASTP8pSLmCMsUWUUB3y8-8bRYTGdkdTC9Xk_eMdLTjdgl6NsRkkwaYBGoN3xy9BpzbQx-GH6XBCcTVSEikwzbSVmH0INgcmUbY6olaAoHeWLuCdqNgM2uhc7YUhyRcRGEdhoI-i6Vjj78eDCkz7rgNgNNashs53uy9XF4aWoRiJ47ruY53A10bu7QAjkjZPpp5qnjJwK7i6rHEX7dmueh-Abs8JEJqC1mP5HeW35hrAB6Nx9qd5m-qH7q5diqemBuP6MkQqzOswmO5')"></div>
+</div>
+</div>
+</header>
+<!-- Page Content -->
+<div class="p-8 max-w-6xl mx-auto w-full flex flex-col gap-8">
+<!-- Breadcrumbs & Header -->
+<div class="flex flex-col gap-4">
+<div class="flex items-center gap-2 text-sm text-slate-500">
+<span>예약 관리</span>
+<span class="material-symbols-outlined text-sm">chevron_right</span>
+<span>예약 상세</span>
+<span class="material-symbols-outlined text-sm">chevron_right</span>
+<span class="text-primary font-medium">RES-2024-0012</span>
+</div>
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-4">
+<h1 class="text-3xl font-black tracking-tight">예약 상세 정보</h1>
+<span class="px-3 py-1 bg-amber-100 text-amber-700 text-xs font-bold rounded-full border border-amber-200 uppercase tracking-wider">변경 요청</span>
+</div>
+<div class="flex gap-3">
+<button class="px-5 py-2.5 rounded-lg border border-primary/20 text-primary font-bold text-sm hover:bg-primary/5 transition-colors">목록으로 돌아가기</button>
+<button class="px-5 py-2.5 rounded-lg bg-primary text-white font-bold text-sm hover:opacity-90 transition-opacity">변경 승인</button>
+<button class="px-5 py-2.5 rounded-lg bg-red-600 text-white font-bold text-sm hover:opacity-90 transition-opacity">거절</button>
+</div>
+</div>
+</div>
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+<!-- Left Column (Main Info) -->
+<div class="lg:col-span-2 flex flex-col gap-8">
+<!-- Customer Profile Card -->
+<section class="bg-white dark:bg-background-dark rounded-xl border border-primary/10 p-6 flex items-center gap-6 shadow-sm">
+<div class="size-24 rounded-full bg-primary/10 bg-cover bg-center border-2 border-primary/20" data-alt="Customer avatar profile image" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuAO0iWnVaExCcQu50uqhi-0URdFlF_WXSFaAuzElvIUN2DblKNIIU9rWe3KQDDUxIHetw9oytgwZb8_nd-1etMnFL7BDV3z1gVG0ZRTJhmLAub-s86Hv4-NtqJ-VKNilBax2wEdC0Xk1-f4EAki9X6cRURw3t9-bWeDvAzbswot1ZOsh3R-bkmqes-VxxWb7lh4CWa6xPj9yZUaM2NO3Z4WRczZK_L7Ymdzcjm3mySqH4JpH6bxcR7PPxWUn8W6fHqbfkTsRJ6ACsRl')"></div>
+<div class="flex-1">
+<div class="flex items-center gap-3 mb-1">
+<h3 class="text-xl font-bold">김철수 고객님</h3>
+<span class="px-2 py-0.5 bg-primary text-white text-[10px] font-bold rounded uppercase">Regular</span>
+</div>
+<div class="grid grid-cols-2 gap-y-2 gap-x-8 text-sm text-slate-600">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-sm text-slate-400">call</span>
+<span>010-1234-5678</span>
+</div>
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-sm text-slate-400">mail</span>
+<span>chulsoo@example.com</span>
+</div>
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-sm text-slate-400">stars</span>
+<span>우수 회원 (총 12회 방문)</span>
+</div>
+</div>
+</div>
+</section>
+<!-- Reservation Details -->
+<section class="bg-white dark:bg-background-dark rounded-xl border border-primary/10 overflow-hidden shadow-sm">
+<div class="p-5 border-b border-primary/5 bg-primary/[0.02] flex items-center justify-between">
+<h3 class="font-bold flex items-center gap-2">
+<span class="material-symbols-outlined text-primary">info</span>
+                                현재 예약 정보
+                            </h3>
+<button class="text-xs text-primary font-bold hover:underline">상세 정보 편집</button>
+</div>
+<div class="p-6 grid grid-cols-2 gap-8">
+<div class="flex flex-col gap-1">
+<label class="text-xs text-slate-400 font-bold uppercase tracking-tight">캠핑 사이트</label>
+<p class="text-lg font-bold text-primary">A-1 데크 사이트 (전기 포함)</p>
+</div>
+<div class="flex flex-col gap-1">
+<label class="text-xs text-slate-400 font-bold uppercase tracking-tight">인원</label>
+<p class="text-lg font-bold">성인 2, 아동 1 (총 3명)</p>
+</div>
+<div class="flex flex-col gap-1">
+<label class="text-xs text-slate-400 font-bold uppercase tracking-tight">예약 기간</label>
+<div class="flex items-center gap-3">
+<div class="text-center">
+<p class="text-sm font-bold">2024.06.15</p>
+<p class="text-[10px] text-slate-500 uppercase">Check-In</p>
+</div>
+<span class="material-symbols-outlined text-slate-300">arrow_forward</span>
+<div class="text-center">
+<p class="text-sm font-bold">2024.06.17</p>
+<p class="text-[10px] text-slate-500 uppercase">Check-Out</p>
+</div>
+<span class="ml-2 px-2 py-0.5 bg-primary/10 text-primary text-[11px] font-bold rounded">2박 3일</span>
+</div>
+</div>
+<div class="flex flex-col gap-1">
+<label class="text-xs text-slate-400 font-bold uppercase tracking-tight">결제 정보</label>
+<p class="text-lg font-bold text-slate-900">₩145,000 (카드 결제 완료)</p>
+</div>
+</div>
+</section>
+<!-- Modification Request Section -->
+<section class="bg-amber-50 dark:bg-amber-950/20 rounded-xl border border-amber-200 p-6 flex flex-col gap-4">
+<div class="flex items-center gap-3">
+<div class="size-10 bg-amber-100 rounded-full flex items-center justify-center text-amber-600">
+<span class="material-symbols-outlined">edit_notifications</span>
+</div>
+<div>
+<h3 class="font-bold text-amber-900 dark:text-amber-200">변경 요청 사항</h3>
+<p class="text-xs text-amber-700 dark:text-amber-400">2024.05.20 14:32 요청됨</p>
+</div>
+</div>
+<div class="bg-white/60 dark:bg-black/20 p-4 rounded-lg border border-amber-200/50">
+<p class="text-xs font-bold text-amber-800 dark:text-amber-300 mb-2 uppercase tracking-wide">변경 사유</p>
+<p class="text-slate-700 dark:text-slate-300 leading-relaxed italic">
+                                "갑작스러운 회사 일정 변경으로 인해 부득이하게 날짜를 하루 늦추고 싶습니다. 6월 15일 입실이 아닌 6월 16일로 변경이 가능할까요? 가능하다면 퇴실 일자도 18일로 조정 부탁드립니다."
+                            </p>
+</div>
+<div class="flex items-center gap-4 text-sm font-semibold">
+<span class="text-slate-500">희망 일자:</span>
+<span class="text-amber-700 font-bold">2024.06.16 - 2024.06.18</span>
+<span class="px-2 py-0.5 bg-green-100 text-green-700 text-[10px] rounded">해당 일자 예약 가능</span>
+</div>
+</section>
+</div>
+<!-- Right Column (Sidebar Widgets) -->
+<div class="flex flex-col gap-8">
+<!-- Admin Memo -->
+<section class="bg-white dark:bg-background-dark rounded-xl border border-primary/10 p-6 shadow-sm">
+<h3 class="font-bold flex items-center gap-2 mb-4">
+<span class="material-symbols-outlined text-primary">description</span>
+                            관리자 메모
+                        </h3>
+<textarea class="w-full h-32 p-3 bg-primary/5 border-none rounded-lg text-sm focus:ring-1 focus:ring-primary/20 placeholder:text-slate-400" placeholder="내부 공유용 메모를 입력하세요..."></textarea>
+<button class="w-full mt-3 py-2 bg-primary/10 text-primary text-sm font-bold rounded-lg hover:bg-primary/20 transition-colors">메모 저장</button>
+</section>
+<!-- History / Logs -->
+<section class="bg-white dark:bg-background-dark rounded-xl border border-primary/10 p-6 shadow-sm flex flex-col gap-6">
+<h3 class="font-bold flex items-center gap-2">
+<span class="material-symbols-outlined text-primary">history</span>
+                            예약 히스토리
+                        </h3>
+<div class="flex flex-col gap-6 relative before:absolute before:left-3.5 before:top-2 before:bottom-2 before:w-px before:bg-slate-200">
+<!-- Log Item 1 -->
+<div class="flex gap-4 relative">
+<div class="size-7 rounded-full bg-amber-500 flex items-center justify-center text-white shrink-0 z-10 border-4 border-white dark:border-background-dark">
+<span class="material-symbols-outlined text-[14px]">edit</span>
+</div>
+<div class="flex flex-col">
+<p class="text-sm font-bold">변경 요청 접수</p>
+<p class="text-xs text-slate-500">2024.05.20 14:32 • 고객 본인</p>
+</div>
+</div>
+<!-- Log Item 2 -->
+<div class="flex gap-4 relative">
+<div class="size-7 rounded-full bg-green-500 flex items-center justify-center text-white shrink-0 z-10 border-4 border-white dark:border-background-dark">
+<span class="material-symbols-outlined text-[14px]">payments</span>
+</div>
+<div class="flex flex-col">
+<p class="text-sm font-bold">결제 완료 (₩145,000)</p>
+<p class="text-xs text-slate-500">2024.05.15 10:20 • 시스템 자동</p>
+</div>
+</div>
+<!-- Log Item 3 -->
+<div class="flex gap-4 relative">
+<div class="size-7 rounded-full bg-blue-500 flex items-center justify-center text-white shrink-0 z-10 border-4 border-white dark:border-background-dark">
+<span class="material-symbols-outlined text-[14px]">add</span>
+</div>
+<div class="flex flex-col">
+<p class="text-sm font-bold">예약 신규 생성</p>
+<p class="text-xs text-slate-500">2024.05.15 10:15 • 고객 본인</p>
+</div>
+</div>
+</div>
+<button class="text-center text-xs text-slate-400 font-bold hover:text-primary pt-2">전체 히스토리 보기</button>
+</section>
+</div>
+</div>
+</div>
+</main>
+</div>
+</body></html>

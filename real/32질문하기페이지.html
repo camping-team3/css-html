@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+
+<html lang="ko"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;family=Noto+Sans+KR:wght@400;500;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#2c5926",
+                        "background-light": "#f6f7f6",
+                        "background-dark": "#161d15",
+                    },
+                    fontFamily: {
+                        "display": ["Plus Jakarta Sans", "Noto Sans KR", "sans-serif"]
+                    },
+                    borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        select {
+            appearance: none;
+            background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 20 20'%3e%3cpath stroke='%232c5926' stroke-linecap='round' stroke-linejoin='round' stroke-width='1.5' d='M6 8l4 4 4-4'/%3e%3c/svg%3e");
+            background-position: right 0.5rem center;
+            background-repeat: no-repeat;
+            background-size: 1.5em 1.5em;
+        }
+    </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark font-display text-slate-900 dark:text-slate-100 min-h-screen">
+<div class="relative flex h-auto min-h-screen w-full flex-col overflow-x-hidden">
+<div class="layout-container flex h-full grow flex-col">
+<!-- Header -->
+<header class="flex items-center justify-between whitespace-nowrap border-b border-solid border-primary/10 bg-white/80 dark:bg-background-dark/80 backdrop-blur-md px-10 py-4 sticky top-0 z-50">
+<div class="flex items-center gap-3 text-primary">
+<div class="size-8 flex items-center justify-center bg-primary rounded-lg text-white">
+<span class="material-symbols-outlined">forest</span>
+</div>
+<h2 class="text-primary text-xl font-bold leading-tight tracking-tight">Forest Haven</h2>
+</div>
+<div class="flex flex-1 justify-end gap-10 items-center">
+<nav class="hidden md:flex items-center gap-8">
+<a class="text-slate-700 dark:text-slate-300 hover:text-primary transition-colors text-sm font-semibold" href="#">리뷰</a>
+<a class="text-slate-700 dark:text-slate-300 hover:text-primary transition-colors text-sm font-semibold" href="#">포토갤러리</a>
+<a class="text-primary border-b-2 border-primary text-sm font-bold" href="#">QnA</a>
+<a class="text-slate-700 dark:text-slate-300 hover:text-primary transition-colors text-sm font-semibold" href="#">예약하기</a>
+</nav>
+<button class="flex min-w-[100px] cursor-pointer items-center justify-center rounded-full h-10 px-5 bg-primary text-white text-sm font-bold hover:bg-primary/90 transition-all shadow-sm">
+<span>마이페이지</span>
+</button>
+</div>
+</header>
+<!-- Main Content -->
+<main class="flex-1 flex justify-center py-10 px-6">
+<div class="max-w-[800px] w-full flex flex-col gap-8">
+<!-- Title Section -->
+<div class="flex flex-col gap-2">
+<h1 class="text-slate-900 dark:text-slate-100 text-3xl font-extrabold tracking-tight">질문하기</h1>
+<p class="text-primary/70 dark:text-primary/50 text-base">포레스트 헤이븐에 대해 궁금한 점을 남겨주세요. 운영진이 확인 후 답변해 드립니다.</p>
+</div>
+<!-- Form Section -->
+<div class="bg-white dark:bg-slate-800/50 rounded-2xl shadow-sm border border-primary/5 p-8 flex flex-col gap-6">
+<!-- Category Selection -->
+<div class="flex flex-col gap-2">
+<label class="text-slate-700 dark:text-slate-300 text-sm font-bold">카테고리 선택</label>
+<select class="w-full h-12 rounded-xl border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-900 focus:ring-2 focus:ring-primary/20 focus:border-primary transition-all text-slate-900 dark:text-slate-100 px-4">
+<option disabled="" selected="" value="">문의 유형을 선택해 주세요</option>
+<option value="reservation">예약문의</option>
+<option value="facility">시설문의</option>
+<option value="etc">기타</option>
+</select>
+</div>
+<!-- Title Input -->
+<div class="flex flex-col gap-2">
+<label class="text-slate-700 dark:text-slate-300 text-sm font-bold">제목</label>
+<input class="w-full h-12 rounded-xl border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-900 focus:ring-2 focus:ring-primary/20 focus:border-primary transition-all text-slate-900 dark:text-slate-100 px-4 placeholder:text-slate-400" placeholder="제목을 입력해 주세요" type="text"/>
+</div>
+<!-- Content Textarea -->
+<div class="flex flex-col gap-2">
+<label class="text-slate-700 dark:text-slate-300 text-sm font-bold">내용</label>
+<div class="border border-slate-200 dark:border-slate-700 rounded-xl overflow-hidden focus-within:ring-2 focus-within:ring-primary/20 focus-within:border-primary transition-all">
+<!-- Rich Text Tool Bar -->
+<div class="flex items-center gap-2 p-2 bg-slate-100 dark:bg-slate-800 border-b border-slate-200 dark:border-slate-700">
+<button class="p-1 hover:bg-white dark:hover:bg-slate-700 rounded transition-colors text-slate-600 dark:text-slate-400">
+<span class="material-symbols-outlined text-[20px]">format_bold</span>
+</button>
+<button class="p-1 hover:bg-white dark:hover:bg-slate-700 rounded transition-colors text-slate-600 dark:text-slate-400">
+<span class="material-symbols-outlined text-[20px]">format_italic</span>
+</button>
+<button class="p-1 hover:bg-white dark:hover:bg-slate-700 rounded transition-colors text-slate-600 dark:text-slate-400">
+<span class="material-symbols-outlined text-[20px]">format_underlined</span>
+</button>
+<div class="w-px h-4 bg-slate-300 dark:bg-slate-600 mx-1"></div>
+<button class="p-1 hover:bg-white dark:hover:bg-slate-700 rounded transition-colors text-slate-600 dark:text-slate-400">
+<span class="material-symbols-outlined text-[20px]">format_list_bulleted</span>
+</button>
+<button class="p-1 hover:bg-white dark:hover:bg-slate-700 rounded transition-colors text-slate-600 dark:text-slate-400">
+<span class="material-symbols-outlined text-[20px]">link</span>
+</button>
+</div>
+<textarea class="w-full min-h-[240px] border-none bg-slate-50 dark:bg-slate-900 focus:ring-0 text-slate-900 dark:text-slate-100 p-4 placeholder:text-slate-400 resize-none" placeholder="내용을 입력해 주세요"></textarea>
+</div>
+</div>
+<!-- Image Upload Area -->
+<div class="flex flex-col gap-2">
+<label class="text-slate-700 dark:text-slate-300 text-sm font-bold">이미지 첨부 (선택)</label>
+<div class="w-full border-2 border-dashed border-slate-200 dark:border-slate-700 rounded-xl p-8 flex flex-col items-center justify-center gap-2 bg-slate-50/50 dark:bg-slate-900/50 cursor-pointer hover:bg-slate-50 transition-colors">
+<span class="material-symbols-outlined text-slate-400 text-3xl">add_photo_alternate</span>
+<span class="text-sm text-slate-500">이미지를 드래그하거나 클릭하여 업로드하세요</span>
+<span class="text-xs text-slate-400">최대 3장, 각 5MB 이하 (JPG, PNG)</span>
+</div>
+</div>
+<!-- Buttons -->
+<div class="flex gap-4 mt-4">
+<button class="flex-1 h-14 bg-primary text-white font-bold rounded-xl hover:bg-primary/90 transition-all shadow-md active:scale-[0.98]">
+                                등록하기
+                            </button>
+<button class="w-32 h-14 bg-slate-200 dark:bg-slate-700 text-slate-700 dark:text-slate-200 font-bold rounded-xl hover:bg-slate-300 dark:hover:bg-slate-600 transition-all active:scale-[0.98]">
+                                취소
+                            </button>
+</div>
+</div>
+</div>
+</main>
+<!-- Floating Chatbot Button -->
+<div class="fixed bottom-8 right-8 z-[100]">
+<button class="size-16 bg-primary text-white rounded-full shadow-2xl flex items-center justify-center hover:scale-110 transition-transform cursor-pointer relative group">
+<span class="material-symbols-outlined text-3xl">chat</span>
+<span class="absolute -top-12 right-0 bg-white text-primary text-xs font-bold px-3 py-1.5 rounded-full shadow-lg opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap border border-primary/10">
+                        무엇을 도와드릴까요?
+                    </span>
+</button>
+</div>
+</div>
+</div>
+</body></html>

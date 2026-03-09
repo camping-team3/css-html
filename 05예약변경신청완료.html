@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="utf-8"/>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+    <title>예약 변경 신청 완료 - Forest Haven</title>
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Google Fonts & Icons -->
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet"/>
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+    <!-- Common CSS -->
+    <link href="css/common.css" rel="stylesheet"/>
+    <!-- Page Specific CSS -->
+    <link href="css/05예약변경신청완료.css" rel="stylesheet"/>
+</head>
+<body class="bg-light">
+    <div class="fh-wrapper">
+        <!-- Top Navigation Bar -->
+        <header class="fh-navbar">
+            <div class="navbar-brand">
+                <div class="brand-icon">
+                    <span class="material-symbols-outlined">forest</span>
+                </div>
+                <h2 class="brand-name">Forest Haven</h2>
+            </div>
+            <button class="btn-icon">
+                <span class="material-symbols-outlined">notifications</span>
+            </button>
+        </header>
+
+        <main class="container py-5">
+            <div class="row justify-content-center">
+                <div class="col-lg-7 text-center">
+                    <!-- Success Hero Section -->
+                    <div class="success-hero mb-5 shadow-sm" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuBzEEbMcN2N-IdgZaRNSkpy4MFHJLJ6nHHbVeLUQ63-DIUH-dFQFtV5zJvKfdcUt3Thid4JtNdYUCIZW1ruyBsaBS-WBWNHh2PsCaxfLa9ydFeLsWmlH7BT82hr2SRmK6CDIIzsr1UjsjYw1AJdyeOOSZDo-RNHN-ZU17CxkCuMwktoAGlXJWo_lJ7QtIkrp_ZmOoK1-VgXoHwzNtsNA0PlA_j89y2FeurR0_bijFfQhX-zHqBfFiXzaWjUcbNS8CT0MELdzRYmvmt7');">
+                        <div class="success-icon-badge">
+                            <span class="material-symbols-outlined text-primary fs-1" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+                        </div>
+                    </div>
+
+                    <!-- Confirmation Message -->
+                    <div class="mb-5 px-3">
+                        <h1 class="display-6 fw-bold text-dark mb-3">예약 변경 신청이 접수되었습니다!</h1>
+                        <p class="text-secondary fw-medium fs-5 leading-relaxed">
+                            고객님의 예약 변경 요청이 성공적으로 처리되었습니다.<br class="d-none d-md-block"> 
+                            변경된 내용을 확인해 주세요.
+                        </p>
+                    </div>
+
+                    <!-- Details Card -->
+                    <div class="fh-card text-start shadow-sm mb-4">
+                        <div class="d-flex align-items-center gap-2 mb-4 pb-3 border-bottom border-secondary border-opacity-10">
+                            <span class="material-symbols-outlined text-primary fs-5">event_available</span>
+                            <h3 class="h5 fw-bold text-dark m-0">Reservation Details</h3>
+                        </div>
+                        <div class="detail-list">
+                            <div class="detail-row">
+                                <span class="text-secondary small fw-bold">Reservation ID</span>
+                                <span class="text-dark fw-bold">R20231224-001</span>
+                            </div>
+                            <div class="detail-row">
+                                <span class="text-secondary small fw-bold">Camping Site</span>
+                                <div class="d-flex align-items-center gap-2">
+                                    <span class="badge bg-primary bg-opacity-10 text-primary fw-bold px-2 py-1">Changed</span>
+                                    <span class="text-dark fw-bold">A-1 Deck</span>
+                                </div>
+                            </div>
+                            <div class="detail-row">
+                                <span class="text-secondary small fw-bold">Check-in / Out</span>
+                                <span class="text-dark fw-bold">2023.12.30 (Sat) - 12.31 (Sun)</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Status Info -->
+                    <div class="fh-card bg-primary bg-opacity-10 border-0 p-4 mb-5 text-start">
+                        <div class="d-flex gap-3">
+                            <span class="material-symbols-outlined text-primary fs-5">info</span>
+                            <div>
+                                <p class="fw-bold text-dark mb-2">관리자가 요청 내용을 확인 중입니다.</p>
+                                <p class="text-secondary small mb-0 leading-relaxed">
+                                    승인 또는 거절 처리가 완료되면 카카오톡 알림톡이나 문자로 결과를 알려드립니다.<br>
+                                    <span class="text-primary fw-bold">(영업일 기준 1~2일 소요)</span>
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Action Buttons -->
+                    <div class="row g-3">
+                        <div class="col-sm-6">
+                            <button onclick="location.href='04마이페이지_예약내역.html'" class="btn btn-primary w-100 py-3 shadow-sm d-flex align-items-center justify-content-center gap-2">
+                                <span class="material-symbols-outlined fs-5">list_alt</span>
+                                <span>예약 내역 확인</span>
+                            </button>
+                        </div>
+                        <div class="col-sm-6">
+                            <button onclick="location.href='01마이페이지홈.html'" class="btn btn-outline-secondary w-100 py-3 fw-bold shadow-sm d-flex align-items-center justify-content-center gap-2 border-opacity-25">
+                                <span class="material-symbols-outlined fs-5">home</span>
+                                <span>메인으로 가기</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <footer class="py-5 text-center text-secondary small opacity-50">
+            <p>© 2024 Forest Haven Camping. All rights reserved.</p>
+        </footer>
+    </div>
+
+    <!-- Floating Chatbot Button -->
+    <button class="btn-chatbot shadow-lg border-0">
+        <span class="material-symbols-outlined fs-2">smart_toy</span>
+    </button>
+</body>
+</html>

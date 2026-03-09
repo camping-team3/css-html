@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+
+<html lang="ko"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#2c5926",
+                        "background-light": "#f6f7f6",
+                        "background-dark": "#161d15",
+                    },
+                    fontFamily: {
+                        "display": ["Plus Jakarta Sans"]
+                    },
+                    borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+                },
+            },
+        }
+    </script>
+<title>Camping Jigi Admin - 갤러리 게시글 작성</title>
+</head>
+<body class="bg-background-light dark:bg-background-dark font-display text-slate-900 dark:text-slate-100">
+<div class="flex min-h-screen">
+<!-- Sidebar -->
+<aside class="w-64 bg-white dark:bg-background-dark border-r border-primary/10 flex flex-col fixed h-full z-10">
+<div class="p-6 flex items-center gap-3">
+<div class="w-10 h-10 bg-primary rounded-lg flex items-center justify-center text-white">
+<span class="material-symbols-outlined">camping</span>
+</div>
+<h1 class="font-bold text-lg text-primary tracking-tight">Camping Jigi Admin</h1>
+</div>
+<nav class="flex-1 px-4 space-y-1">
+<a class="flex items-center gap-3 px-3 py-2.5 text-slate-600 dark:text-slate-400 hover:bg-primary/5 rounded-lg transition-colors" href="#">
+<span class="material-symbols-outlined">home</span>
+<span class="text-sm font-medium">홈 대시보드</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 text-slate-600 dark:text-slate-400 hover:bg-primary/5 rounded-lg transition-colors" href="#">
+<span class="material-symbols-outlined">calendar_today</span>
+<span class="text-sm font-medium">통합 예약 관리</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 text-slate-600 dark:text-slate-400 hover:bg-primary/5 rounded-lg transition-colors" href="#">
+<span class="material-symbols-outlined">question_answer</span>
+<span class="text-sm font-medium">Q&amp;A 관리</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 text-slate-600 dark:text-slate-400 hover:bg-primary/5 rounded-lg transition-colors" href="#">
+<span class="material-symbols-outlined">group</span>
+<span class="text-sm font-medium">사용자 관리</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 text-slate-600 dark:text-slate-400 hover:bg-primary/5 rounded-lg transition-colors" href="#">
+<span class="material-symbols-outlined">bar_chart</span>
+<span class="text-sm font-medium">통계 리포트</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 bg-primary text-white rounded-lg shadow-sm shadow-primary/20 transition-colors" href="#">
+<span class="material-symbols-outlined">photo_library</span>
+<span class="text-sm font-medium">갤러리 관리</span>
+</a>
+</nav>
+<div class="p-4 border-t border-primary/10">
+<div class="bg-primary/5 rounded-xl p-4">
+<p class="text-xs text-primary font-bold uppercase tracking-wider mb-2">도움말</p>
+<p class="text-xs text-slate-500 dark:text-slate-400 leading-relaxed">갤러리 포스트 작성 중 궁금한 점이 있으신가요? 관리자 가이드를 확인하세요.</p>
+</div>
+</div>
+</aside>
+<!-- Main Content -->
+<main class="flex-1 ml-64 min-h-screen flex flex-col">
+<!-- Header -->
+<header class="h-16 bg-white dark:bg-background-dark border-b border-primary/10 flex items-center justify-between px-8 sticky top-0 z-10">
+<div class="relative w-96">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 text-lg">search</span>
+<input class="w-full pl-10 pr-4 py-2 bg-background-light dark:bg-slate-800 border-none rounded-lg text-sm focus:ring-2 focus:ring-primary/20" placeholder="검색어를 입력하세요..." type="text"/>
+</div>
+<div class="flex items-center gap-4">
+<button class="w-10 h-10 flex items-center justify-center text-slate-500 hover:bg-primary/5 rounded-lg transition-colors relative">
+<span class="material-symbols-outlined">notifications</span>
+<span class="absolute top-2 right-2 w-2 h-2 bg-red-500 rounded-full ring-2 ring-white"></span>
+</button>
+<button class="w-10 h-10 flex items-center justify-center text-slate-500 hover:bg-primary/5 rounded-lg transition-colors">
+<span class="material-symbols-outlined">settings</span>
+</button>
+<div class="h-8 w-[1px] bg-primary/10 mx-2"></div>
+<div class="flex items-center gap-3">
+<div class="text-right">
+<p class="text-sm font-bold">김지기</p>
+<p class="text-[10px] text-slate-500 uppercase tracking-widest font-semibold">최고관리자</p>
+</div>
+<img alt="Admin Profile" class="w-9 h-9 rounded-full ring-2 ring-primary/20" data-alt="Admin user profile avatar thumbnail" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDPdOWVkI5OWP5m5bZAVB_w4huMwIfl1pwshuxFMVcmFYX78p-rBpL1mYAG0SNsWll0dAotRmyWRPvhPOFS5gPAo0XMhTGsE6xVfy3tlTcLHEFJS-OJQrdu0iPavWHb7vVoh4jJo6FE-DEUlDNFHAESfUp9DT3sTusTfJsEAaDNTiDb68kwucKAI0B4ZOsyjrlwd3uGe74V1UU02KSgh3xoLB4NBczOKU0ML8Kqsle5bNHUVvtfue-IF7Riq9ELMZp3EZ6gV7YJlLig"/>
+</div>
+</div>
+</header>
+<!-- Content Area -->
+<div class="flex-1 p-8 max-w-5xl mx-auto w-full">
+<div class="mb-8 flex items-end justify-between">
+<div>
+<h2 class="text-2xl font-bold tracking-tight mb-1">새 갤러리 게시글 작성</h2>
+<p class="text-slate-500 text-sm">캠핑장의 생생한 현장 소식을 사진과 함께 공유하세요.</p>
+</div>
+<div class="flex gap-3">
+<button class="px-6 py-2 border-2 border-primary/20 text-primary font-bold rounded-lg hover:bg-primary/5 transition-colors text-sm">취소</button>
+<button class="px-6 py-2 bg-primary text-white font-bold rounded-lg hover:bg-primary/90 transition-shadow shadow-lg shadow-primary/20 text-sm">게시하기</button>
+</div>
+</div>
+<div class="grid grid-cols-1 gap-8">
+<!-- Form Section -->
+<div class="space-y-6">
+<div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+<div class="col-span-2">
+<label class="block text-sm font-bold text-slate-700 dark:text-slate-300 mb-2">제목</label>
+<input class="w-full p-4 bg-white dark:bg-slate-800 border border-primary/10 rounded-xl focus:ring-2 focus:ring-primary/20 focus:border-primary" placeholder="포스트의 제목을 입력하세요 (예: 2024년 봄맞이 불멍 축제)" type="text"/>
+</div>
+<div>
+<label class="block text-sm font-bold text-slate-700 dark:text-slate-300 mb-2">이벤트/카테고리</label>
+<select class="w-full p-4 bg-white dark:bg-slate-800 border border-primary/10 rounded-xl focus:ring-2 focus:ring-primary/20 focus:border-primary appearance-none">
+<option value="">카테고리 선택</option>
+<option value="event">특별 이벤트</option>
+<option value="view">캠핑장 전경</option>
+<option value="food">캠핑 요리</option>
+<option value="review">방문객 후기</option>
+</select>
+</div>
+<div>
+<label class="block text-sm font-bold text-slate-700 dark:text-slate-300 mb-2">촬영 날짜</label>
+<input class="w-full p-4 bg-white dark:bg-slate-800 border border-primary/10 rounded-xl focus:ring-2 focus:ring-primary/20 focus:border-primary" type="date"/>
+</div>
+</div>
+<!-- Image Upload Area -->
+<div>
+<label class="block text-sm font-bold text-slate-700 dark:text-slate-300 mb-2">이미지 업로드</label>
+<div class="border-2 border-dashed border-primary/20 bg-primary/5 rounded-2xl p-12 text-center hover:border-primary/40 transition-colors cursor-pointer group">
+<div class="w-16 h-16 bg-white dark:bg-slate-800 rounded-full shadow-md flex items-center justify-center mx-auto mb-4 group-hover:scale-110 transition-transform">
+<span class="material-symbols-outlined text-primary text-3xl">cloud_upload</span>
+</div>
+<h3 class="text-lg font-bold mb-1">클릭하거나 사진을 드래그하세요</h3>
+<p class="text-slate-500 text-sm">최대 20MB 이하의 고화질 JPG, PNG 파일 (권장: 1920x1080px)</p>
+</div>
+</div>
+<!-- Content Editor -->
+<div>
+<label class="block text-sm font-bold text-slate-700 dark:text-slate-300 mb-2">내용</label>
+<div class="bg-white dark:bg-slate-800 border border-primary/10 rounded-xl overflow-hidden focus-within:ring-2 focus-within:ring-primary/20">
+<div class="flex items-center gap-1 p-2 border-b border-primary/5 bg-slate-50 dark:bg-slate-900/50">
+<button class="p-1.5 hover:bg-white rounded text-slate-600"><span class="material-symbols-outlined text-xl">format_bold</span></button>
+<button class="p-1.5 hover:bg-white rounded text-slate-600"><span class="material-symbols-outlined text-xl">format_italic</span></button>
+<button class="p-1.5 hover:bg-white rounded text-slate-600"><span class="material-symbols-outlined text-xl">format_list_bulleted</span></button>
+<button class="p-1.5 hover:bg-white rounded text-slate-600"><span class="material-symbols-outlined text-xl">link</span></button>
+</div>
+<textarea class="w-full p-4 border-none focus:ring-0 bg-transparent resize-none" placeholder="사진에 대한 이야기나 설명을 자유롭게 작성해주세요..." rows="8"></textarea>
+</div>
+</div>
+</div>
+</div>
+<!-- Preview Cards (Optional/Extra) -->
+<div class="mt-12">
+<h3 class="font-bold text-lg mb-4 flex items-center gap-2">
+<span class="material-symbols-outlined text-primary">visibility</span>
+                        업로드 예정 이미지
+                    </h3>
+<div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+<div class="aspect-square bg-primary/10 rounded-xl relative group overflow-hidden">
+<img alt="Camping Preview" class="w-full h-full object-cover" data-alt="A person sitting by a campfire at night in a forest" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCHk4pRegiHDCZBU3Dx7Bquw34mEsN6VCqwW5NgyFYcNetCYu6_HrG4oOSji5rWZAWKVzyj9hcMpBGbccQ9hrsA4X9BX0rNwwuuv1DIzkzB9zGqS2Cr3RkJbuB-wb7dV98W016W8ep5HSEgQebmbenKYX59I3unrN0I4g_G7k-xuJAcEPVB3cIbvciwHKUiuYzKqeug7z7MkktmICCGeHEmXleWH6YANjwMBEUepNeZjNhjtD1IARUB2b9WJJw5RMnPFQoSb4QKT2b8"/>
+<button class="absolute top-2 right-2 w-7 h-7 bg-red-500 text-white rounded-full opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
+<span class="material-symbols-outlined text-sm">close</span>
+</button>
+</div>
+<div class="aspect-square bg-primary/10 rounded-xl relative group overflow-hidden">
+<img alt="Tent Preview" class="w-full h-full object-cover" data-alt="A cozy tent setup with mountains and lake in the background" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAjxwyrF_GK3S5KA8BkCjNWaV8g1pscId3aShqCabFkZxSfsYlbT58aeBPnpjHR2yAzdxorG4mLeV-WVCX7X_DaO5S28db7dnS5zwvP0bgVH0o_j7P63A7sWeiusvExIxilVbLCpT_9wc-PjtlJv95_DabfiACqLj_X6KwLSP85t6wjbN4wxnTleNftBY90FrDT1TomtD8oN09VUBlTEruWXIds2OO5JSPROfEqf8yvzAW-whygJYt0DJndZ3Rr5VNXd8yASXLeXmGD"/>
+<button class="absolute top-2 right-2 w-7 h-7 bg-red-500 text-white rounded-full opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
+<span class="material-symbols-outlined text-sm">close</span>
+</button>
+</div>
+<div class="aspect-square bg-slate-100 dark:bg-slate-800 rounded-xl border-2 border-dashed border-primary/10 flex items-center justify-center">
+<span class="material-symbols-outlined text-slate-300 text-3xl">add_photo_alternate</span>
+</div>
+<div class="aspect-square bg-slate-100 dark:bg-slate-800 rounded-xl border-2 border-dashed border-primary/10 flex items-center justify-center">
+<span class="material-symbols-outlined text-slate-300 text-3xl">add_photo_alternate</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Footer -->
+<footer class="p-6 text-center text-slate-400 text-xs border-t border-primary/5 mt-auto">
+                © 2024 Camping Jigi. All rights reserved.
+            </footer>
+</main>
+</div>
+<!-- Chatbot Floating Button -->
+<button class="fixed bottom-8 right-8 w-14 h-14 bg-primary text-white rounded-full shadow-2xl flex items-center justify-center hover:scale-110 transition-transform z-50">
+<span class="material-symbols-outlined text-2xl">smart_toy</span>
+</button>
+</body></html>

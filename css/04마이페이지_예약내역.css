@@ -1,0 +1,42 @@
+/* 04마이페이지_예약내역.css - Page Specific Styles */
+
+.reservation-item {
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.reservation-item:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 10px 20px rgba(0,0,0,0.08) !important;
+}
+
+.reservation-img-box {
+    width: 100%;
+    height: 180px;
+    overflow: hidden;
+    background-color: var(--fh-bg-light);
+}
+
+.reservation-img-box img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.5s;
+}
+
+.reservation-item:hover .reservation-img-box img {
+    transform: scale(1.05);
+}
+
+.status-badge {
+    padding: 0.5rem 1rem;
+    font-size: 0.75rem;
+    font-weight: 700;
+    border-radius: 2rem;
+}
+
+@media (min-width: 768px) {
+    .reservation-img-box {
+        width: 220px;
+        height: auto;
+    }
+}

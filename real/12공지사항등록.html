@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+
+<html lang="ko"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "primary": "#2c5926",
+              "background-light": "#f6f7f6",
+              "background-dark": "#161d15",
+            },
+            fontFamily: {
+              "display": ["Plus Jakarta Sans"]
+            },
+            borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+          },
+        },
+      }
+    </script>
+<title>Camping Jigi Admin - 새 공지사항 작성</title>
+</head>
+<body class="bg-background-light dark:bg-background-dark font-display text-slate-900 dark:text-slate-100 min-h-screen">
+<div class="flex h-screen overflow-hidden">
+<!-- Sidebar -->
+<aside class="w-64 border-r border-primary/10 bg-white dark:bg-background-dark flex flex-col shrink-0">
+<div class="p-6 flex items-center gap-3">
+<div class="size-10 rounded-full bg-primary flex items-center justify-center text-white">
+<span class="material-symbols-outlined">camping</span>
+</div>
+<h1 class="text-lg font-bold text-primary tracking-tight">Camping Jigi Admin</h1>
+</div>
+<nav class="flex-1 px-4 py-4 space-y-1 overflow-y-auto">
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-slate-600 dark:text-slate-400 hover:bg-primary/5 transition-colors" href="#">
+<span class="material-symbols-outlined text-[22px]">dashboard</span>
+<span class="text-sm font-medium">홈 대시보드</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-slate-600 dark:text-slate-400 hover:bg-primary/5 transition-colors" href="#">
+<span class="material-symbols-outlined text-[22px]">calendar_month</span>
+<span class="text-sm font-medium">통합 예약 관리</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-slate-600 dark:text-slate-400 hover:bg-primary/5 transition-colors" href="#">
+<span class="material-symbols-outlined text-[22px]">quiz</span>
+<span class="text-sm font-medium">Q&amp;A 관리</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-slate-600 dark:text-slate-400 hover:bg-primary/5 transition-colors" href="#">
+<span class="material-symbols-outlined text-[22px]">group</span>
+<span class="text-sm font-medium">사용자 관리</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-slate-600 dark:text-slate-400 hover:bg-primary/5 transition-colors" href="#">
+<span class="material-symbols-outlined text-[22px]">gallery_thumbnail</span>
+<span class="text-sm font-medium">갤러리 관리</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-slate-600 dark:text-slate-400 hover:bg-primary/5 transition-colors" href="#">
+<span class="material-symbols-outlined text-[22px]">bar_chart</span>
+<span class="text-sm font-medium">통계 리포트</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg bg-primary text-white shadow-md shadow-primary/20" href="#">
+<span class="material-symbols-outlined text-[22px]">campaign</span>
+<span class="text-sm font-medium">공지사항 관리</span>
+</a>
+</nav>
+<div class="p-4 border-t border-primary/10">
+<div class="flex items-center gap-3 px-2">
+<div class="size-8 rounded-full bg-slate-200" data-alt="Admin profile avatar thumbnail" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuDy-4JEtrqwQtQJ4Z8OZoJdsVgfaivqdfenOzTYmOvI76OcdzIcwqN3lijr1HF-TxFSlXwS19JKBtIlqCrNzfBlYeeylbd-Ygiu99OeAwvpPJecNFLWBGOn7IYxnDPGHXSIWRjvhRUbjitgIomgatoZ-FeMa4jinmcj8GChl79kVltVOdRiosXyLPCQuQKA5pZNIqWW9MjfP8mhLD9pobvfx6sfYANm5X_-3XWaFgajEb-1sBFrwZLlv_kPcJCy0PUs4elAqnskWrrj');"></div>
+<div class="flex flex-col">
+<span class="text-xs font-bold text-slate-900 dark:text-slate-100">관리자님</span>
+<span class="text-[10px] text-slate-500">최고 관리자 권한</span>
+</div>
+</div>
+</div>
+</aside>
+<!-- Main Wrapper -->
+<div class="flex-1 flex flex-col overflow-hidden">
+<!-- Header -->
+<header class="h-16 border-b border-primary/10 bg-white dark:bg-background-dark flex items-center justify-between px-8 shrink-0">
+<div class="w-96">
+<div class="relative flex items-center">
+<span class="material-symbols-outlined absolute left-3 text-slate-400">search</span>
+<input class="w-full pl-10 pr-4 py-2 bg-slate-100 dark:bg-slate-800 border-none rounded-lg text-sm focus:ring-2 focus:ring-primary/50 transition-all" placeholder="통합 검색..." type="text"/>
+</div>
+</div>
+<div class="flex items-center gap-4">
+<button class="size-10 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 flex items-center justify-center text-slate-600 dark:text-slate-400 relative">
+<span class="material-symbols-outlined">notifications</span>
+<span class="absolute top-2 right-2 size-2 bg-red-500 rounded-full border-2 border-white"></span>
+</button>
+<button class="size-10 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 flex items-center justify-center text-slate-600 dark:text-slate-400">
+<span class="material-symbols-outlined">settings</span>
+</button>
+<div class="h-8 w-px bg-slate-200 mx-2"></div>
+<div class="flex items-center gap-2">
+<div class="size-8 rounded-full bg-slate-200" data-alt="Admin user small profile image" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuAMPlGI4zkF4_p2LqR6P11236xT7no_b37F8ipxXNsSjdrKKwBudoBc2zxPCiTVCcDP-xH4zWP4tM0NVRpPa1sejcy6RCDlsEMSu2vuoEbL2EpdjyG3MwnshsksACMCs3DXxQzxDuGvf69154CkDeC7FPlLkQDrNV75W5wRoUYaAIrOW4AuN8zPCvSaiVMSa8GLVfEmxvBTfjWi6YPBRx3OcL-BM57sQBlh3gLc30Y3pY7PPOli1tm6yR-1WuoSN2rGuQAAi3qQfFU6');"></div>
+</div>
+</div>
+</header>
+<!-- Main Content Area -->
+<main class="flex-1 overflow-y-auto p-8 bg-background-light dark:bg-background-dark/50">
+<div class="max-w-4xl mx-auto">
+<div class="flex items-center justify-between mb-8">
+<div>
+<h2 class="text-2xl font-bold text-slate-900 dark:text-slate-100 tracking-tight">새 공지사항 작성</h2>
+<p class="text-slate-500 text-sm mt-1">캠핑지기 웹사이트 및 앱에 노출될 새로운 공지사항을 등록합니다.</p>
+</div>
+<div class="flex items-center gap-3">
+<button class="px-5 py-2.5 rounded-lg border border-slate-200 bg-white dark:bg-slate-800 dark:border-slate-700 text-slate-700 dark:text-slate-200 font-semibold text-sm hover:bg-slate-50 transition-colors">취소</button>
+<button class="px-5 py-2.5 rounded-lg bg-primary text-white font-semibold text-sm hover:opacity-90 shadow-md shadow-primary/20 transition-all">게시하기</button>
+</div>
+</div>
+<div class="space-y-6">
+<!-- Form Section -->
+<div class="bg-white dark:bg-slate-900 rounded-xl shadow-sm border border-primary/10 overflow-hidden p-6">
+<div class="grid grid-cols-1 md:grid-cols-4 gap-6 mb-6">
+<div class="md:col-span-1">
+<label class="block text-sm font-semibold text-slate-700 dark:text-slate-300 mb-2">카테고리</label>
+<select class="w-full rounded-lg border-slate-200 dark:border-slate-700 dark:bg-slate-800 text-sm focus:border-primary focus:ring-primary">
+<option value="important">중요</option>
+<option selected="" value="general">일반</option>
+<option value="event">이벤트</option>
+<option value="system">시스템</option>
+</select>
+</div>
+<div class="md:col-span-3">
+<label class="block text-sm font-semibold text-slate-700 dark:text-slate-300 mb-2">공지사항 제목</label>
+<input class="w-full rounded-lg border-slate-200 dark:border-slate-700 dark:bg-slate-800 text-sm focus:border-primary focus:ring-primary" placeholder="공지사항 제목을 입력해주세요" type="text"/>
+</div>
+</div>
+<div class="mb-6">
+<label class="block text-sm font-semibold text-slate-700 dark:text-slate-300 mb-2">본문 내용</label>
+<!-- Simulated Rich Text Editor -->
+<div class="border border-slate-200 dark:border-slate-700 rounded-lg overflow-hidden">
+<div class="bg-slate-50 dark:bg-slate-800 border-b border-slate-200 dark:border-slate-700 p-2 flex flex-wrap gap-1">
+<button class="p-1.5 rounded hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-600 dark:text-slate-300"><span class="material-symbols-outlined text-xl">format_bold</span></button>
+<button class="p-1.5 rounded hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-600 dark:text-slate-300"><span class="material-symbols-outlined text-xl">format_italic</span></button>
+<button class="p-1.5 rounded hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-600 dark:text-slate-300"><span class="material-symbols-outlined text-xl">format_underlined</span></button>
+<div class="w-px h-6 bg-slate-300 dark:bg-slate-600 mx-1 self-center"></div>
+<button class="p-1.5 rounded hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-600 dark:text-slate-300"><span class="material-symbols-outlined text-xl">format_align_left</span></button>
+<button class="p-1.5 rounded hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-600 dark:text-slate-300"><span class="material-symbols-outlined text-xl">format_align_center</span></button>
+<button class="p-1.5 rounded hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-600 dark:text-slate-300"><span class="material-symbols-outlined text-xl">format_list_bulleted</span></button>
+<div class="w-px h-6 bg-slate-300 dark:bg-slate-600 mx-1 self-center"></div>
+<button class="p-1.5 rounded hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-600 dark:text-slate-300"><span class="material-symbols-outlined text-xl">image</span></button>
+<button class="p-1.5 rounded hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-600 dark:text-slate-300"><span class="material-symbols-outlined text-xl">link</span></button>
+</div>
+<textarea class="w-full border-none focus:ring-0 p-4 text-sm dark:bg-slate-900 resize-none" placeholder="공지사항 내용을 작성해주세요..." rows="15"></textarea>
+</div>
+</div>
+<div>
+<label class="block text-sm font-semibold text-slate-700 dark:text-slate-300 mb-2">첨부 파일 (PDF, DOCX, HWP)</label>
+<div class="border-2 border-dashed border-slate-200 dark:border-slate-700 rounded-lg p-8 flex flex-col items-center justify-center text-center hover:border-primary/50 transition-colors bg-slate-50/50 dark:bg-slate-800/30">
+<span class="material-symbols-outlined text-4xl text-slate-400 mb-2">upload_file</span>
+<p class="text-sm text-slate-600 dark:text-slate-400 font-medium">클릭하거나 파일을 이곳에 드래그하여 업로드하세요</p>
+<p class="text-xs text-slate-400 mt-1">최대 20MB 이하의 문서 파일만 가능합니다.</p>
+<input class="hidden" multiple="" type="file"/>
+<button class="mt-4 px-4 py-2 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-lg text-xs font-bold text-slate-700 dark:text-slate-200 hover:bg-slate-50 transition-all">파일 선택</button>
+</div>
+<!-- Attached File List -->
+<div class="mt-4 space-y-2">
+<div class="flex items-center justify-between p-3 bg-primary/5 rounded-lg border border-primary/10">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-primary">description</span>
+<div>
+<p class="text-sm font-medium text-slate-700 dark:text-slate-300">2024_동계_안전_수칙_안내.pdf</p>
+<p class="text-[10px] text-slate-500">2.4 MB</p>
+</div>
+</div>
+<button class="size-8 flex items-center justify-center rounded-full hover:bg-red-100 text-slate-400 hover:text-red-500 transition-colors">
+<span class="material-symbols-outlined text-xl">close</span>
+</button>
+</div>
+<div class="flex items-center justify-between p-3 bg-primary/5 rounded-lg border border-primary/10">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-primary">description</span>
+<div>
+<p class="text-sm font-medium text-slate-700 dark:text-slate-300">이용약관_개정_대조표.docx</p>
+<p class="text-[10px] text-slate-500">156 KB</p>
+</div>
+</div>
+<button class="size-8 flex items-center justify-center rounded-full hover:bg-red-100 text-slate-400 hover:text-red-500 transition-colors">
+<span class="material-symbols-outlined text-xl">close</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+<!-- Footer Actions Mobile Friendly -->
+<div class="flex items-center justify-end gap-3 pt-4">
+<span class="text-xs text-slate-400 italic mr-auto">마지막 임시 저장: 2024.05.20 14:22:10</span>
+<button class="px-5 py-2.5 rounded-lg border border-slate-200 bg-white dark:bg-slate-800 dark:border-slate-700 text-slate-700 dark:text-slate-200 font-semibold text-sm hover:bg-slate-50 transition-colors">취소</button>
+<button class="px-5 py-2.5 rounded-lg bg-primary text-white font-semibold text-sm hover:opacity-90 shadow-md shadow-primary/20 transition-all">게시하기</button>
+</div>
+</div>
+</div>
+</main>
+</div>
+</div>
+</body></html>

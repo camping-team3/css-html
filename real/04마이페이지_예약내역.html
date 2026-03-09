@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+
+<html lang="ko"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#2c5926",
+                        "background-light": "#f6f7f6",
+                        "background-dark": "#161d15",
+                    },
+                    fontFamily: {
+                        "display": ["Plus Jakarta Sans", "Noto Sans KR", "sans-serif"]
+                    },
+                    borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+                },
+            },
+        }
+    </script>
+<style>
+        body { font-family: 'Plus Jakarta Sans', 'Noto Sans KR', sans-serif; }
+        .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24; }
+        .material-symbols-fill { font-variation-settings: 'FILL' 1; }
+    </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark text-slate-900 dark:text-slate-100 font-display">
+<div class="relative flex h-auto min-h-screen w-full flex-col overflow-x-hidden">
+<!-- Navigation Bar -->
+<header class="sticky top-0 z-50 w-full border-b border-primary/10 bg-white/80 dark:bg-background-dark/80 backdrop-blur-md">
+<div class="mx-auto flex max-w-[1200px] items-center justify-between px-6 py-4">
+<div class="flex items-center gap-3">
+<div class="flex h-10 w-10 items-center justify-center rounded-xl bg-primary text-white">
+<span class="material-symbols-outlined text-2xl">auto_awesome</span>
+</div>
+<h2 class="text-xl font-bold tracking-tight text-primary">마이페이지</h2>
+</div>
+<div class="flex items-center gap-3">
+<button class="flex h-10 w-10 items-center justify-center rounded-full bg-primary/10 text-primary transition-colors hover:bg-primary/20">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+<button class="flex h-10 w-10 items-center justify-center rounded-full bg-primary/10 text-primary transition-colors hover:bg-primary/20">
+<span class="material-symbols-outlined">settings</span>
+</button>
+<div class="ml-2 h-10 w-10 overflow-hidden rounded-full border-2 border-primary/20 bg-primary/10 shadow-sm">
+<img class="h-full w-full object-cover" data-alt="User profile avatar with friendly appearance" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBfsl8Zts_40Rxoa9iOrPGQWG7E-bSFs8j8f9EosqtbsRFyNx74Ru-pqUG2PH5orlDgtzbqTF5ij7ZUfqMJXFXYYJeS0MNmFs7C_0ela0rG0wPKHWXMutKvKeR7NhTz20BnkuigvUSaRVKqm5A5ABZy7itHmrr8yp6VG32PX0FhfhJJemCO6JiDsW9RK_B1njesx2C4M6iVhVYsids3_OkFjkcsrmsw3GbcupxY3kDDxcNLHmE-tn7IlebK3hRB4tqRkRTg9OZlXZb6"/>
+</div>
+</div>
+</div>
+</header>
+<div class="flex flex-1 justify-center py-8 px-4 md:px-10 lg:px-20 max-w-[1440px] mx-auto w-full">
+<div class="flex flex-col md:flex-row gap-8 w-full">
+<!-- Sidebar Navigation -->
+<aside class="w-full shrink-0 md:w-64 lg:w-72">
+<div class="sticky top-24 flex flex-col gap-6">
+<!-- Profile Card -->
+<div class="flex flex-col items-center rounded-2xl border border-primary/10 bg-white p-6 shadow-sm dark:bg-slate-900">
+<div class="relative mb-4">
+<div class="h-20 w-20 overflow-hidden rounded-full border-4 border-primary/5">
+<img class="h-full w-full object-cover" data-alt="User profile main portrait" src="https://lh3.googleusercontent.com/aida-public/AB6AXuD-8SjLr_TceFQBu-_rwYPbUL52etA-_UsL9Gg8hoGe_GmQtwNwoPpCIqx6YhCr4S43ozkSCslrnr09vT6dqqcvG2aCFXJCny4VN5DbbZ_8iRndHdrvtLY4klxxBvvm9dTwaeut4yVrLoFBgNFl9zGM0r6IDiA7CDrNe1D1-q2vYWtbjFWbe2WAcM6KZs06ay93sNsp7PD8cRTY9PIsMbpYHc2Hmd2GCEp9h1xAiBfOX8Azhv33sOiTtHc3iAxBO15VDCV1v5NabuFh"/>
+</div>
+<div class="absolute bottom-0 right-0 rounded-full bg-primary p-1.5 text-white shadow-lg">
+<span class="material-symbols-outlined text-xs">edit</span>
+</div>
+</div>
+<h3 class="text-lg font-bold">홍길동</h3>
+<p class="text-sm text-primary font-medium">일반 회원</p>
+</div>
+<!-- Navigation Menu -->
+<nav class="flex flex-col gap-1 rounded-2xl border border-primary/10 bg-white p-3 shadow-sm dark:bg-slate-900">
+<a class="flex items-center gap-3 rounded-xl px-4 py-3 text-slate-600 transition-colors hover:bg-primary/5 hover:text-primary dark:text-slate-400 dark:hover:text-primary" href="#">
+<span class="material-symbols-outlined">person</span>
+<span class="font-medium">회원 정보</span>
+</a>
+<a class="flex items-center gap-3 rounded-xl bg-primary px-4 py-3 text-white shadow-md shadow-primary/20" href="#">
+<span class="material-symbols-outlined">calendar_today</span>
+<span class="font-medium">예약 내역</span>
+</a>
+<a class="flex items-center gap-3 rounded-xl px-4 py-3 text-slate-600 transition-colors hover:bg-primary/5 hover:text-primary dark:text-slate-400 dark:hover:text-primary" href="#">
+<span class="material-symbols-outlined">forum</span>
+<span class="font-medium">내가 적은 Q&amp;A</span>
+</a>
+<a class="flex items-center gap-3 rounded-xl px-4 py-3 text-slate-600 transition-colors hover:bg-primary/5 hover:text-primary dark:text-slate-400 dark:hover:text-primary" href="#">
+<span class="material-symbols-outlined">rate_review</span>
+<span class="font-medium">내가 적은 리뷰</span>
+</a>
+</nav>
+</div>
+</aside>
+<!-- Main Content Area -->
+<main class="flex flex-1 flex-col gap-6">
+<!-- Tabs -->
+<!-- Reservation List -->
+<div class="flex flex-col gap-4">
+<!-- Item 1: Upcoming -->
+<div class="flex flex-col @container border border-primary/10 rounded-2xl bg-white dark:bg-background-dark overflow-hidden hover:shadow-lg transition-shadow duration-300"><div class="flex flex-col gap-4 sm:flex-row sm:items-start p-5">
+<div class="h-32 w-full shrink-0 overflow-hidden rounded-xl bg-primary/5 sm:w-48">
+<img alt="Premium Studio" class="h-full w-full object-cover" data-alt="Interior of a modern photography studio" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAvFIuaJiOJbAjBDwTx3dkIBLrA5OFie1w264Jk0F4DcQJYUSJ5GyUlc-3KrVTsi4YdgCWQ59ItKh2sOxOCBQlBZDc1AdYRcRm3P6_1s1_b8wCVSCqPXOFRpGLJXZmbnFn8-YLwscQkzEoOWFUq1Dy3cNfK77nj77MSedzSY2TTkm6iNX1naOstolyd29OQCYwY2rpH_AlhcFRv39GCHHRFNy34Bd3q5A_ZkYRk-_7A6S-67cw72Fat8KmMjbOqwCDG9m_ycux9Hols"/>
+</div>
+<div class="flex flex-1 flex-col">
+<div class="mb-1 flex items-center justify-between">
+<span class="text-xs font-semibold uppercase tracking-wider text-primary">RESERV-20231225A</span>
+<span class="text-xs text-slate-400">예약일: 2023.11.20</span>
+</div>
+<h4 class="mb-2 font-bold text-slate-900 dark:text-slate-100">프리미엄 스튜디오 촬영 - A 패키지</h4>
+<div class="mb-4 flex items-center gap-2 text-sm text-slate-600 dark:text-slate-400">
+<span class="material-symbols-outlined text-base">calendar_today</span>
+<span>2023.12.25 (일) | 14:00 - 17:00</span>
+</div>
+<div class="flex items-center justify-between pt-2 border-t border-primary/5">
+<span class="text-lg font-bold text-slate-900 dark:text-slate-100">250,000원</span>
+<div class="flex gap-2">
+<button class="flex items-center gap-1 rounded-lg bg-primary px-4 py-1.5 text-sm font-semibold text-white transition-colors hover:bg-primary/90">
+<span class="material-symbols-outlined text-base">edit_calendar</span>
+예약 변경
+</button>
+<button class="flex items-center gap-1 rounded-lg bg-white px-4 py-1.5 text-sm font-semibold text-slate-500 transition-colors hover:bg-slate-50 border border-slate-200 dark:bg-transparent dark:text-slate-400 dark:border-slate-700 dark:hover:bg-slate-800">
+<span class="material-symbols-outlined text-base">cancel</span>
+예약 취소
+</button>
+</div>
+</div>
+</div>
+</div></div>
+<!-- Item 2: Completed -->
+<div class="flex flex-col @container border border-primary/10 rounded-2xl bg-white dark:bg-background-dark overflow-hidden"><div class="flex flex-col gap-4 sm:flex-row sm:items-start p-5">
+<div class="h-32 w-full shrink-0 overflow-hidden rounded-xl bg-primary/5 sm:w-48 grayscale-[0.5]">
+<img alt="Meeting Room" class="h-full w-full object-cover" data-alt="Modern stylish meeting room with natural light" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBj3qfUWxuyG8puTvaP8yai8gMhkdmEwb3kd8YKrUOIlwyAmQe0g7KGuKO-luOW6CDeQU3FzgquesdzTiINQvEfwq9xrdFeR4sQh0m1jnKik6Mpsst6kAOzuHOSQfCO08lPo9dBqzEt3MPFE6mdRfRZAKkEFMZ9pBoO3ejLOfWUOzdduRT_Ld16Ds5rZVD0A4CPt8ViGnA8NXamDdxxefPgUQjGl5BD4YWYx-p3PZ-zlAD-Vr5j2HL3tPfCFd7z5Mn8zAj5LLifpB2y"/>
+</div>
+<div class="flex flex-1 flex-col">
+<div class="mb-1 flex items-center justify-between">
+<span class="text-xs font-semibold uppercase tracking-wider text-slate-500">RESERV-20231105B</span>
+<span class="text-xs text-slate-400">예약일: 2023.10.15</span>
+</div>
+<h4 class="mb-2 font-bold text-slate-900 dark:text-slate-100">서초동 루프탑 가든 대여</h4>
+<div class="mb-4 flex items-center gap-2 text-sm text-slate-500 dark:text-slate-400">
+<span class="material-symbols-outlined text-base">calendar_today</span>
+<span>2023.11.05 (토) | 18:00 - 22:00</span>
+</div>
+<div class="flex items-center justify-between pt-2 border-t border-primary/5">
+<span class="text-lg font-bold text-slate-900 dark:text-slate-100">180,000원</span>
+<div class="flex gap-2">
+<button class="flex items-center gap-1 rounded-lg bg-white px-4 py-1.5 text-sm font-semibold text-primary transition-colors hover:bg-primary/5 border border-primary/20">
+<span class="material-symbols-outlined text-base">rate_review</span>
+리뷰 작성하기
+</button>
+</div>
+</div>
+</div>
+</div></div>
+<!-- Item 3: Completed with Review Done -->
+<div class="flex flex-col @container border border-primary/10 rounded-2xl bg-white dark:bg-background-dark overflow-hidden opacity-90"><div class="flex flex-col gap-4 sm:flex-row sm:items-start p-5">
+<div class="h-32 w-full shrink-0 overflow-hidden rounded-xl bg-primary/5 sm:w-48 grayscale-[0.8]">
+<img alt="Co-working space" class="h-full w-full object-cover" data-alt="Modern minimalist co-working space interior" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBpbUxSGTAuYd1_NI_fwD-5hg8ICyxD_zTCVyvuuA2vJq2lrZMLneIP3e53H6Nor9vX97UpZD9hsmoBWJfNCofhP78jAZdJ7ymwivKr63Eg_mt8xkPU_Y8QmqYVMKgb_ksHE1pomovZoJW0kzUf-1QB4Rkpv77ioo9LHU0exdnY6AWQvD5oD75BZuAWPd7HFYpt0VNudqtd89plt4O824811_RJyPQi90152WC1OlJ2E5Oe8lPLfhGh6fxhLfRKKc2WuD4-Ln6uiAOh"/>
+</div>
+<div class="flex flex-1 flex-col">
+<div class="mb-1 flex items-center justify-between">
+<span class="text-xs font-semibold uppercase tracking-wider text-slate-500">RESERV-20231012C</span>
+<span class="text-xs text-slate-400">예약일: 2023.09.28</span>
+</div>
+<h4 class="mb-2 font-bold text-slate-900 dark:text-slate-100">강남 도심 오피스 일일 이용권</h4>
+<div class="mb-4 flex items-center gap-2 text-sm text-slate-500 dark:text-slate-400">
+<span class="material-symbols-outlined text-base">calendar_today</span>
+<span>2023.10.12 (금) | 09:00 - 18:00</span>
+</div>
+<div class="flex items-center justify-between pt-2 border-t border-primary/5">
+<span class="text-lg font-bold text-slate-900 dark:text-slate-100">45,000원</span>
+<div class="flex items-center gap-1 text-primary">
+<span class="material-symbols-outlined text-sm font-variation-settings-fill-1">stars</span>
+<span class="text-sm font-bold">리뷰 작성 완료</span>
+</div>
+</div>
+</div>
+</div></div>
+</div>
+</main>
+</div>
+</div>
+<!-- Floating Chatbot Button -->
+<div class="fixed bottom-8 right-8 z-[60]">
+<button class="group relative flex h-14 w-14 items-center justify-center rounded-full bg-primary text-white shadow-2xl transition-transform hover:scale-110 active:scale-95">
+<span class="material-symbols-outlined text-3xl">smart_toy</span>
+<div class="absolute -top-12 right-0 hidden whitespace-nowrap rounded-lg bg-slate-900 px-3 py-2 text-xs text-white group-hover:block dark:bg-primary">
+                무엇을 도와드릴까요?
+                <div class="absolute -bottom-1 right-5 h-2 w-2 rotate-45 bg-slate-900 dark:bg-primary"></div>
+</div>
+</button>
+</div>
+</div>
+</body></html>

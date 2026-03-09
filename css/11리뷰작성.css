@@ -1,0 +1,64 @@
+/* 11리뷰작성.css - Page Specific Styles */
+
+.star-rating {
+    display: flex;
+    gap: 0.25rem;
+}
+
+.star-rating .material-symbols-outlined {
+    font-size: 2rem;
+    cursor: pointer;
+    transition: transform 0.2s;
+}
+
+.star-rating .material-symbols-outlined:hover {
+    transform: scale(1.1);
+}
+
+.star-rating .filled {
+    color: #fbbf24;
+    font-variation-settings: 'FILL' 1;
+}
+
+.photo-upload-box {
+    width: 120px;
+    height: 120px;
+    border: 2px dashed var(--fh-border);
+    border-radius: 0.75rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+.photo-upload-box:hover {
+    background-color: var(--fh-primary-light);
+}
+
+.photo-preview {
+    width: 120px;
+    height: 120px;
+    border-radius: 0.75rem;
+    background-position: center;
+    background-size: cover;
+    position: relative;
+    border: 1px solid var(--fh-border);
+}
+
+.photo-remove-btn {
+    position: absolute;
+    top: -8px;
+    right: -8px;
+    background: #ef4444;
+    color: white;
+    border: none;
+    border-radius: 50%;
+    width: 24px;
+    height: 24px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+}

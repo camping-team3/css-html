@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="utf-8"/>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+    <title>관리자 대시보드 - Forest Haven Admin</title>
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Google Fonts & Icons -->
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet"/>
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+    <!-- Common CSS -->
+    <link href="css/common.css" rel="stylesheet"/>
+    <!-- Page Specific CSS -->
+    <link href="css/30관리자대시보드.css" rel="stylesheet"/>
+    <style>
+        .fw-black { font-weight: 900; }
+        .text-xs { font-size: 0.7rem; }
+        .bg-admin-main { background-color: #f8fafc; }
+        .admin-sidebar {
+            width: 260px;
+            height: 100vh;
+            position: fixed;
+            top: 0;
+            left: 0;
+            z-index: 1030;
+            background: white;
+            border-right: 1px solid #e2e8f0;
+        }
+        .admin-header {
+            height: 64px;
+            position: fixed;
+            top: 0;
+            left: 260px;
+            right: 0;
+            z-index: 1020;
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid #e2e8f0;
+        }
+        .admin-content {
+            margin-left: 260px;
+            padding-top: 64px;
+            min-height: 100vh;
+        }
+        .stat-card-v2 {
+            background: white;
+            border-radius: 1rem;
+            border: 1px solid #e2e8f0;
+            padding: 1.5rem;
+            transition: all 0.2s;
+        }
+        .stat-card-v2:hover { transform: translateY(-4px); box-shadow: 0 10px 25px rgba(0,0,0,0.05); }
+        .pulse-dot-orange {
+            width: 6px; height: 6px; background-color: #f59e0b; border-radius: 50%;
+            animation: pulse-orange 2s infinite;
+        }
+        @keyframes pulse-orange {
+            0% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(245, 158, 11, 0.7); }
+            70% { transform: scale(1); box-shadow: 0 0 0 6px rgba(245, 158, 11, 0); }
+            100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(245, 158, 11, 0); }
+        }
+    </style>
+</head>
+<body class="bg-admin-main">
+    <div class="fh-admin-layout">
+        <!-- Sidebar -->
+        <aside class="admin-sidebar p-4 d-flex flex-column gap-5">
+            <div class="brand-section px-3 py-2 d-flex align-items-center gap-3">
+                <div class="brand-icon shadow-sm" style="background: var(--fh-primary); width: 32px; height: 32px; border-radius: 8px; display: flex; align-items: center; justify-content: center;">
+                    <span class="material-symbols-outlined text-white fs-5">forest</span>
+                </div>
+                <h1 class="h6 fw-black text-dark m-0" style="letter-spacing: -0.02em;">Forest Admin</h1>
+            </div>
+
+            <div class="menu-group">
+                <p class="text-xs font-bold text-secondary opacity-50 text-uppercase tracking-widest px-3 mb-3">Main Menu</p>
+                <nav class="fh-sidebar-nav d-flex flex-column gap-1">
+                    <a href="#" class="nav-item active shadow-sm" style="background: var(--fh-primary); color: white; border-radius: 0.75rem;">
+                        <span class="material-symbols-outlined">home</span>
+                        <span class="small fw-bold">홈 대시보드</span>
+                    </a>
+                    <a href="19관리자예약관리목록.html" class="nav-item border-0 bg-transparent">
+                        <span class="material-symbols-outlined text-secondary opacity-50">calendar_month</span>
+                        <span class="small fw-medium text-secondary">예약 통합 관리</span>
+                    </a>
+                    <a href="33관리자Q&A관리.html" class="nav-item border-0 bg-transparent">
+                        <span class="material-symbols-outlined text-secondary opacity-50">question_answer</span>
+                        <span class="small fw-medium text-secondary">Q&A 관리</span>
+                    </a>
+                </nav>
+            </div>
+
+            <div class="menu-group">
+                <p class="text-xs font-bold text-secondary opacity-50 text-uppercase tracking-widest px-3 mb-3">Operational</p>
+                <nav class="fh-sidebar-nav d-flex flex-column gap-1">
+                    <a href="25관리자사용자목록.html" class="nav-item border-0 bg-transparent">
+                        <span class="material-symbols-outlined text-secondary opacity-50">group</span>
+                        <span class="small fw-medium text-secondary">사용자 관리</span>
+                    </a>
+                    <a href="14관리자통계.html" class="nav-item border-0 bg-transparent">
+                        <span class="material-symbols-outlined text-secondary opacity-50">bar_chart</span>
+                        <span class="small fw-medium text-secondary">통계 리포트</span>
+                    </a>
+                </nav>
+            </div>
+
+            <div class="mt-auto p-3 rounded-4 bg-primary bg-opacity-5 border border-primary border-opacity-10">
+                <p class="text-xs font-bold text-primary mb-1">시스템 상태</p>
+                <div class="d-flex align-items-center gap-2">
+                    <div class="bg-success rounded-circle" style="width: 6px; height: 6px;"></div>
+                    <p class="text-secondary m-0" style="font-size: 10px; font-weight: 600;">v2.0.1 - 정상 작동중</p>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Header -->
+        <header class="admin-header px-4 d-flex align-items-center justify-content-between">
+            <div class="d-flex align-items-center gap-4 flex-grow-1">
+                <div class="search-wrapper" style="width: 320px;">
+                    <div class="input-group">
+                        <span class="input-group-text bg-light border-0 rounded-start-3"><span class="material-symbols-outlined fs-5 text-secondary opacity-50">search</span></span>
+                        <input type="text" class="form-control bg-light border-0 py-2 shadow-none small rounded-end-3" placeholder="통합 검색..." style="font-size: 0.85rem;">
+                    </div>
+                </div>
+            </div>
+            <div class="d-flex align-items-center gap-3">
+                <button class="btn-icon bg-light rounded-3 border-0" style="width: 40px; height: 40px;"><span class="material-symbols-outlined fs-5 text-secondary">notifications</span></button>
+                <button class="btn-icon bg-light rounded-3 border-0" style="width: 40px; height: 40px;"><span class="material-symbols-outlined fs-5 text-secondary">settings</span></button>
+                <div class="vr mx-2 opacity-10"></div>
+                <div class="d-flex align-items-center gap-3">
+                    <div class="text-end d-none d-sm-block">
+                        <p class="small fw-bold text-dark m-0">관리자 님</p>
+                        <p class="text-secondary m-0" style="font-size: 10px;">최고 권한자</p>
+                    </div>
+                    <div class="user-avatar shadow-sm ring-2 ring-primary ring-opacity-10" style="width: 36px; height: 36px;">
+                        <img src="https://lh3.googleusercontent.com/aida-public/AB6AXuDu7CPt2d_pS1OE1BR2iHC5vXN3uFT9huOZiR2YZKOmkFH7MNbqd5nHY0tZxKAPYWAujIJ6jdnnXBniq9h6mHwPmn3_uRe_gt4R8pMZ6fFzEV0LEr8erZL-uZw87LVWx1tiOyiL7BUhfK1GHaVEP28rSqfRveaC_MwBbu_GRCDfDa54ry0fZ6T0UFXAe4Rz5eC1MP_y9ayNXeaBmjnqPqsdxMawm4321x4IDlEyoRgCjkTOzhRO0X4SFDF95jkIzVJdOzpoNWCnBu9A" alt="Admin">
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main class="admin-content p-4 p-lg-5">
+            <!-- Summary Stats -->
+            <div class="row g-4 mb-5">
+                <div class="col-md-4">
+                    <div class="stat-card-v2">
+                        <div class="d-flex justify-content-between align-items-start mb-4">
+                            <div class="bg-primary bg-opacity-5 text-primary rounded-3 d-flex align-items-center justify-content-center" style="width: 48px; height: 48px;">
+                                <span class="material-symbols-outlined fs-4">edit_calendar</span>
+                            </div>
+                            <span class="badge bg-primary bg-opacity-10 text-primary fw-bold px-2.5 py-1" style="font-size: 10px;">전일 대비 +2</span>
+                        </div>
+                        <p class="text-secondary small fw-bold mb-1">예약 변경 요청</p>
+                        <h3 class="h2 fw-black text-dark m-0">12<small class="text-secondary fs-6 fw-normal ms-1">건</small></h3>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="stat-card-v2">
+                        <div class="d-flex justify-content-between align-items-start mb-4">
+                            <div class="text-danger rounded-3 d-flex align-items-center justify-content-center" style="width: 48px; height: 48px; background-color: #fef2f2;">
+                                <span class="material-symbols-outlined fs-4">event_busy</span>
+                            </div>
+                            <span class="badge bg-danger bg-opacity-10 text-danger fw-bold px-2.5 py-1" style="font-size: 10px;">전일 대비 +1</span>
+                        </div>
+                        <p class="text-secondary small fw-bold mb-1">예약 취소 요청</p>
+                        <h3 class="h2 fw-black text-dark m-0">8<small class="text-secondary fs-6 fw-normal ms-1">건</small></h3>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="stat-card-v2">
+                        <div class="d-flex justify-content-between align-items-start mb-4">
+                            <div class="bg-warning bg-opacity-5 text-warning-emphasis rounded-3 d-flex align-items-center justify-content-center" style="width: 48px; height: 48px;">
+                                <span class="material-symbols-outlined fs-4">mark_chat_unread</span>
+                            </div>
+                            <span class="badge bg-warning bg-opacity-10 text-warning-emphasis fw-bold px-2.5 py-1" style="font-size: 10px;">긴급 처리 필요</span>
+                        </div>
+                        <p class="text-secondary small fw-bold mb-1">미답변 Q&A</p>
+                        <h3 class="h2 fw-black text-dark m-0">25<small class="text-secondary fs-6 fw-normal ms-1">건</small></h3>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Request Table -->
+            <div class="fh-card shadow-sm border-0 overflow-hidden mb-5 bg-white">
+                <div class="px-4 py-4 border-bottom border-light d-flex justify-content-between align-items-center">
+                    <h3 class="h6 fw-bold text-dark m-0">예약 변경 및 취소 요청 목록</h3>
+                    <button class="btn btn-link text-primary small fw-bold p-0 text-decoration-none d-flex align-items-center gap-1">
+                        전체보기 <span class="material-symbols-outlined fs-6">chevron_right</span>
+                    </button>
+                </div>
+                <div class="table-responsive">
+                    <table class="table align-middle m-0" style="font-size: 0.85rem;">
+                        <thead class="bg-light bg-opacity-50">
+                            <tr>
+                                <th class="px-4 py-3 text-xs fw-bold text-secondary text-uppercase tracking-wider">요청 유형</th>
+                                <th class="px-4 py-3 text-xs fw-bold text-secondary text-uppercase tracking-wider">사용자</th>
+                                <th class="px-4 py-3 text-xs fw-bold text-secondary text-uppercase tracking-wider">기존 예약일</th>
+                                <th class="px-4 py-3 text-xs fw-bold text-secondary text-uppercase tracking-wider">요청일</th>
+                                <th class="px-4 py-3 text-xs fw-bold text-secondary text-uppercase tracking-wider">상태</th>
+                                <th class="px-4 py-3 text-xs fw-bold text-secondary text-uppercase tracking-wider text-end">관리</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y border-light">
+                            <tr>
+                                <td class="px-4 py-4"><span class="badge bg-primary bg-opacity-10 text-primary fw-bold px-2.5 py-1 rounded">변경</span></td>
+                                <td class="px-4 py-4 fw-bold text-dark">김철수</td>
+                                <td class="px-4 py-4 text-secondary">2023-11-05</td>
+                                <td class="px-4 py-4 text-secondary">2023-10-24</td>
+                                <td class="px-4 py-4">
+                                    <div class="d-flex align-items-center gap-2 text-warning fw-bold small">
+                                        <div class="pulse-dot-orange"></div> 대기중
+                                    </div>
+                                </td>
+                                <td class="px-4 py-4 text-end">
+                                    <div class="d-flex justify-content-end gap-2">
+                                        <button class="btn btn-primary btn-sm px-3 fw-bold shadow-sm">승인</button>
+                                        <button class="btn btn-light bg-white border btn-sm px-3 fw-bold text-secondary shadow-sm">거절</button>
+                                    </div>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td class="px-4 py-4"><span class="badge bg-danger bg-opacity-10 text-danger fw-bold px-2.5 py-1 rounded">취소</span></td>
+                                <td class="px-4 py-4 fw-bold text-dark">이영희</td>
+                                <td class="px-4 py-4 text-secondary">2023-10-31</td>
+                                <td class="px-4 py-4 text-secondary">2023-10-24</td>
+                                <td class="px-4 py-4">
+                                    <div class="d-flex align-items-center gap-2 text-warning fw-bold small">
+                                        <div class="pulse-dot-orange"></div> 대기중
+                                    </div>
+                                </td>
+                                <td class="px-4 py-4 text-end">
+                                    <div class="d-flex justify-content-end gap-2">
+                                        <button class="btn btn-primary btn-sm px-3 fw-bold shadow-sm">승인</button>
+                                        <button class="btn btn-light bg-white border btn-sm px-3 fw-bold text-secondary shadow-sm">거절</button>
+                                    </div>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Q&A Section -->
+            <div class="fh-card shadow-sm border-0 overflow-hidden bg-white">
+                <div class="px-4 py-4 border-bottom border-light d-flex justify-content-between align-items-center">
+                    <div class="d-flex align-items-center gap-3">
+                        <h3 class="h6 fw-bold text-dark m-0">미답변 Q&A 목록</h3>
+                        <span class="badge bg-warning text-dark fw-black" style="font-size: 9px; padding: 3px 10px; letter-spacing: 0.05em;">UPDATE</span>
+                    </div>
+                </div>
+                <div class="divide-y">
+                    <div class="px-4 py-4 d-flex justify-content-between align-items-center hover-bg-light transition-all cursor-pointer">
+                        <div class="d-flex align-items-center gap-4">
+                            <div class="bg-light rounded-circle d-flex align-items-center justify-content-center" style="width: 44px; height: 44px;">
+                                <span class="material-symbols-outlined text-secondary opacity-50">person</span>
+                            </div>
+                            <div>
+                                <h4 class="small fw-bold text-dark mb-1">예약 시간 변경이 가능한가요?</h4>
+                                <div class="d-flex gap-2 text-secondary" style="font-size: 11px;">
+                                    <span class="fw-bold">작성자: 박지민</span>
+                                    <span class="opacity-25">|</span>
+                                    <span class="opacity-75">2023-10-25 09:30</span>
+                                </div>
+                            </div>
+                        </div>
+                        <button class="btn btn-light bg-primary bg-opacity-5 text-primary fw-bold small border-0 px-4 py-2 rounded-3 d-flex align-items-center gap-2">
+                            답변 달러 가기 <span class="material-symbols-outlined fs-6">reply</span>
+                        </button>
+                    </div>
+                    <div class="px-4 py-4 d-flex justify-content-between align-items-center hover-bg-light transition-all cursor-pointer border-top">
+                        <div class="d-flex align-items-center gap-4">
+                            <div class="bg-light rounded-circle d-flex align-items-center justify-content-center" style="width: 44px; height: 44px;">
+                                <span class="material-symbols-outlined text-secondary opacity-50">person</span>
+                            </div>
+                            <div>
+                                <h4 class="small fw-bold text-dark mb-1">단체 예약 할인 혜택 문의드립니다.</h4>
+                                <div class="d-flex gap-2 text-secondary" style="font-size: 11px;">
+                                    <span class="fw-bold">작성자: 최민호</span>
+                                    <span class="opacity-25">|</span>
+                                    <span class="opacity-75">2023-10-24 18:45</span>
+                                </div>
+                            </div>
+                        </div>
+                        <button class="btn btn-light bg-primary bg-opacity-5 text-primary fw-bold small border-0 px-4 py-2 rounded-3 d-flex align-items-center gap-2">
+                            답변 달러 가기 <span class="material-symbols-outlined fs-6">reply</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <!-- Floating Chatbot -->
+        <div class="position-fixed bottom-0 end-0 p-4" style="z-index: 1050;">
+            <button class="btn btn-primary rounded-circle shadow-lg d-flex align-items-center justify-content-center position-relative" style="width: 60px; height: 60px; border: 4px solid white;">
+                <span class="material-symbols-outlined fs-2">smart_toy</span>
+                <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger border border-white" style="font-size: 10px;">3</span>
+            </button>
+        </div>
+    </div>
+</body>
+</html>
